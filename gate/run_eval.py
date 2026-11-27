@@ -2,10 +2,13 @@
 
     python -m gate.run_eval --index --out reports/run_1.json
     python -m gate.run_eval --out reports/run_2.json
-    python -m gate.run_eval --out reports/run_3.json --baseline reports/run_1.json
+    python -m gate.run_eval --out reports/run_3.json --k 1 --baseline reports/run_1.json
+    python -m gate.run_eval --model qwen2.5:1.5b --out reports/run_1p5b.json \
+        --baseline reports/run_1.json
 
-Exit code 1 when a metric drops past the tolerance, which is what makes this usable
-in CI: a regression fails the job instead of landing in a dashboard nobody reads.
+Exit code 1 when a metric moves in the wrong direction past the tolerance, which is
+what makes this usable in CI: a regression fails the job instead of landing in a
+dashboard nobody reads.
 """
 import argparse
 import json
@@ -31,6 +34,8 @@ def main() -> int:
     parser.add_argument("--retrieve-k", type=int, default=12, help="candidates pulled before reranking")
     parser.add_argument("--budget", type=int, default=250, help="characters per context block")
     parser.add_argument("--max-tokens", type=int, default=96)
+    parser.add_argument("--model", default=None, help="Ollama model to use (default: the RAG project's own)")
+    parser.add_argument("--offset", type=int, default=0, help="skip N questions first (debugging)")
     parser.add_argument("--limit", type=int, default=0, help="stop after N questions (debugging)")
     parser.add_argument("--kind", default="all", choices=["all", "answerable", "unanswerable", "multihop"])
     parser.add_argument("--no-rerank", action="store_true")
@@ -43,10 +48,16 @@ def main() -> int:
     rows = corpus.questions()
     if args.kind != "all":
         rows = [row for row in rows if row["kind"] == args.kind]
+    if args.offset:
+        rows = rows[args.offset :]
     if args.limit:
         rows = rows[: args.limit]
 
-    gate = Gate(budget=args.budget, retrieve_k=args.retrieve_k)
+    # The model is an argument, not a constant: "the same pipeline, a smaller model" is
+    # the comparison most readers of a RAG repo actually want.
+    gate = Gate(budget=args.budget, retrieve_k=args.retrieve_k, model=args.model)
+    print(f"model: {gate.model}")
+
     corpus_info = None
     if args.index:
         paths = build_corpus(Path(args.corpus_dir))
@@ -66,6 +77,7 @@ def main() -> int:
     aggregate = metrics.aggregate(records)
     report = {
         "config": {
+            "model": gate.model,
             "k": args.k,
             "retrieve_k": args.retrieve_k,
             "budget": args.budget,
@@ -95,7 +107,12 @@ def main() -> int:
         comparison = metrics.compare(baseline["aggregate"], aggregate, args.tolerance)
         print(f"\nvs {Path(args.baseline).name} (tolerance {comparison['tolerance']}):")
         for row in comparison["rows"]:
-            mark = "REGRESSION" if row["regression"] else ""
+            if row["regression"]:
+                mark = "REGRESSION"
+            elif row["improvement"]:
+                mark = "improvement"
+            else:
+                mark = ""
             print(f"  {row['metric']:<32} {row['baseline']:.3f} -> {row['current']:.3f}  ({row['delta']:+.3f}) {mark}")
         print("gate:", "PASS" if comparison["passed"] else "FAIL")
         out.with_suffix(".compare.json").write_text(json.dumps(comparison, indent=2), encoding="utf-8")

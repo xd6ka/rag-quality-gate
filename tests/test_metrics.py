@@ -44,6 +44,24 @@ def test_abstention_detection():
     assert not metrics.is_abstention("The pressure rating is 10 bar [2].")
 
 
+def test_abstention_in_ordinary_words_counts():
+    # The 1.5B model refuses without using any of the phrases the 3B model prefers:
+    # "not specified" and "no specific ... mentioned". Both were scored as
+    # hallucinations until these patterns were added, which is the failure mode a
+    # regex-only abstention check has to be tested for.
+    assert metrics.is_abstention(
+        "It is not specified for any particular warranty period in the given documents. [1]"
+    )
+    assert metrics.is_abstention(
+        "The PX-36 carries no specific warranty period mentioned in the provided information."
+    )
+    assert metrics.is_abstention("The seal material is not given in the context.")
+    # A statement about the product is not a refusal just because it contains a
+    # specification word.
+    assert not metrics.is_abstention("The PX-12 is specified for continuous duty at 48 m3/h [1].")
+    assert not metrics.is_abstention("Its specification lists a 10 bar rating [2].")
+
+
 @pytest.mark.parametrize(
     "contexts, expected",
     [

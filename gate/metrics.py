@@ -15,7 +15,9 @@ from typing import Sequence
 
 ABSTENTION_PATTERNS = re.compile(
     r"(do not know|don't know|not stated|not mentioned|no information|"
-    r"cannot find|can't find|not in the (document|context)|does not contain)",
+    r"cannot find|can't find|not in the (document|context)|does not contain|"
+    r"is not specified|are not specified|not specified|no specific|"
+    r"cannot be determined|not provided|not given|does not state)",
     re.IGNORECASE,
 )
 

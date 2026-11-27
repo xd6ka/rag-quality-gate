@@ -17,7 +17,7 @@ CHROMA_PATH = os.getenv("CHROMA_PATH", str(PROJECT_ROOT / "chroma_db"))
 COLLECTION = os.getenv("CHROMA_COLLECTION", "quality_gate")
 
 
-def _prepare(budget: int | None, retrieve_k: int | None) -> None:
+def _prepare(budget: int | None, retrieve_k: int | None, model: str | None = None) -> None:
     """Environment must be set before project one's config module is imported."""
     if not RAG_ROOT.exists():
         raise RuntimeError(f"RAG project not found at {RAG_ROOT}; set RAG_ROOT")
@@ -27,17 +27,21 @@ def _prepare(budget: int | None, retrieve_k: int | None) -> None:
         os.environ["CONTEXT_BUDGET"] = str(budget)
     if retrieve_k is not None:
         os.environ["RETRIEVE_K"] = str(retrieve_k)
+    if model:
+        os.environ["LLM_MODEL"] = model
     if str(RAG_ROOT) not in sys.path:
         sys.path.insert(0, str(RAG_ROOT))
 
 
 class Gate:
-    def __init__(self, *, budget: int | None = 250, retrieve_k: int | None = 12):
-        _prepare(budget, retrieve_k)
+    def __init__(self, *, budget: int | None = 250, retrieve_k: int | None = 12, model: str | None = None):
+        _prepare(budget, retrieve_k, model)
+        from src.config import LLM_MODEL  # noqa: PLC0415
         from src.generation import answer_question  # noqa: PLC0415
         from src.retrieval import Retriever  # noqa: PLC0415
         from src.store import DocumentStore  # noqa: PLC0415
 
+        self.model = LLM_MODEL
         self._DocumentStore = DocumentStore
         self._answer_question = answer_question
         self._Retriever = Retriever

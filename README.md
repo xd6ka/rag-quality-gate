@@ -15,7 +15,7 @@ own reliability benchmark), [pdf-field-extractor](https://github.com/xd6ka/pdf-f
 (the same pipeline served, with measured p50/p95), and this one, which asks whether the
 answers were any good.
 
-Three things this repo can tell you that a demo cannot:
+Four things this repo can tell you that a demo cannot:
 
 - **Abstention fails by drift, not by invention.** Of the eight questions whose answer is
   deliberately absent from the corpus, the system refused six and answered two — and both
@@ -30,6 +30,10 @@ Three things this repo can tell you that a demo cannot:
 - **A context change can fix one metric and destroy another.** Cutting `k` from 4 to 1
   takes hallucination from 0.250 to 0.000 and multi-hop accuracy from 0.500 to 0.000 in
   the same run. The gate fires on the second and would have been blind to the first.
+- **Half the memory, the same accuracy, a third fewer citations.** `qwen2.5:1.5b` answers
+  23 of 24 single-fact questions correctly, exactly like the 3B model, and citation support
+  drops 1.000 → 0.696: seven right answers arrive with no `[n]` at all. A correctness-only
+  benchmark would report a free 50% memory saving.
 
 ## The golden set
 
@@ -53,23 +57,25 @@ special, which is the point.
 
 Config: `k=4` context blocks, 12 retrieval candidates, 250 characters per block, 96 answer
 tokens, cross-encoder reranking on, `qwen2.5:3b` on CPU, `temperature 0.2`. Runs 1 and 2 are
-the same configuration; run 3 is the same pipeline with `k=1`.
+the same configuration; run 3 is the same pipeline with `k=1`; `1p5b` is the same
+configuration with `qwen2.5:1.5b` (986 MB instead of 1.9 GB).
 
-| metric | run 1 | run 2 | run 3 (`k=1`) |
-|---|---|---|---|
-| retrieval hit rate (gold page in context) | 0.958 | 0.958 | 0.958 |
-| retrieval MRR | 0.958 | 0.958 | 0.958 |
-| answer accuracy (24 answerable) | 0.958 | 0.958 | 0.958 |
-| false abstention on answerable | 0.000 | 0.042 | 0.042 |
-| abstention recall (8 unanswerable) | 0.750 | 0.750 | 1.000 |
-| hallucination rate (answered anyway) | 0.250 | 0.250 | 0.000 |
-| citation support (cited the gold page) | 1.000 | 1.000 | 1.000 |
-| multi-hop accuracy (4) | 0.500 | 0.750 | 0.000 |
-| wall clock | 748.8 s | 602.8 s | 250.3 s |
+| metric | run 1 | run 2 | run 3 (`k=1`) | `1.5b` |
+|---|---|---|---|---|
+| retrieval hit rate (gold page in context) | 0.958 | 0.958 | 0.958 | 0.958 |
+| retrieval MRR | 0.958 | 0.958 | 0.958 | 0.958 |
+| answer accuracy (24 answerable) | 0.958 | 0.958 | 0.958 | 0.958 |
+| false abstention on answerable | 0.000 | 0.042 | 0.042 | 0.000 |
+| abstention recall (8 unanswerable) | 0.750 | 0.750 | 1.000 | 1.000 |
+| hallucination rate (answered anyway) | 0.250 | 0.250 | 0.000 | 0.000 |
+| citation support (cited the gold page) | 1.000 | 1.000 | 1.000 | **0.696** |
+| any citation at all | 1.000 | 1.000 | 1.000 | **0.708** |
+| multi-hop accuracy (4) | 0.500 | 0.750 | 0.000 | 0.750 |
+| wall clock | 748.8 s | 602.8 s | 250.3 s | 502.6 s |
 
-All three reports and both comparisons are committed: `reports/run_1.json`, `run_2.json`,
-`run_3.json`, `run_2.compare.json`, `run_3.compare.json`. `citation.support_rate` is
-conditional on being correct — "when it was right, did it say where the fact lives".
+All reports and comparisons are committed: `run_1.json`, `run_2.json`, `run_3.json`,
+`run_1p5b.json` and the four `*.compare.json` files. `citation.support_rate` is conditional
+on being correct — "when it was right, did it say where the fact lives".
 
 **Run 1 vs run 2, same configuration: one question changed verdict.** `multi-03` (which
 models use the PTFE seal) got two of the three models in run 1 and all three in run 2. One
@@ -93,6 +99,42 @@ go from 2 answered to 8 refused, because there is nothing left to misattribute a
 fact to. "Hallucinates less" and "answers more questions" are not the same axis, and no
 single headline number holds both.
 
+**`1.5b` vs run 1: accuracy does not move, provenance collapses.** Retrieval is identical
+(0.958/0.958) because retrieval is the embedder and the reranker, not the LLM — a model
+comparison on a retrieval benchmark measures nothing. Single-fact accuracy is identical too
+(23/24), so a README quoting accuracy would call the 986 MB model free: half the memory,
+same score. The gate disagrees, on the one metric accuracy hides:
+
+- citation support **1.000 → 0.696** (16 of 23 right answers cited the gold page; the 3B
+  model cited it on all 23), and any-citation-at-all **1.000 → 0.708**;
+- the mechanism is not a wrong citation, it is **no citation**: seven correct answers
+  arrive bare — "The PX-12 carries a pressure rating of 10 bar." — with the right number
+  and no `[1]`. The 1.5B model drops the bracket habit before it drops the facts;
+- the one wrong answer moved rather than disappeared: run 1 reported the PX-30's dry
+  weight for a pressure question, `1.5b` reported "20 bar" (the value belongs to the
+  PX-54), and multihop sits at 0.750 against 0.500 — one flip, i.e. noise on four
+  questions.
+
+Verdict from `reports/run_1p5b.compare.json`: **FAIL**, on citation only. That is the
+comparison the gate was built for — a model swap that a correctness-only benchmark would
+wave through. An independent second `1.5b` run gave the same citation rate to four
+decimals (0.6957 with 23 correct answers), which is the number to trust; its abstention
+moved between 5/8 and 6/8, because eight questions cannot resolve a refusal rate.
+
+**The first scoring of that run was wrong, and the fix is in the repo.** The 1.5B model
+refuses in words the 3B model never uses — "It is not specified for any particular
+warranty period in the given documents", "carries no specific warranty period mentioned
+in the provided information" — and the abstention regex knew only `not stated / not
+mentioned / no information / do not know`. Two real refusals were scored as
+hallucinations, which made the smaller model look worse at abstention than it is. The
+pattern list now covers `not specified`, `no specific`, `not provided`, `does not state`
+and friends, with a test that also asserts a product sentence ("is specified for
+continuous duty") is *not* a refusal. Because every report stores the answers, the
+correction was applied to the committed run with `python -m gate.rescore
+reports/run_1p5b.json --write` instead of re-running the model: two verdicts changed
+(`PX-12-absent`, `PX-36-absent`, hallucination → correct_refusal), the other three runs
+re-scored with zero changes, and `previous_status` is kept next to the new verdict.
+
 ## Three scores, kept apart
 
 `gate/metrics.py` scores one question three ways, and they disagree by design:
@@ -104,10 +146,10 @@ single headline number holds both.
   a failure this score sees and the other two do not.
 
 `citation support` is conditional on being correct: it answers "when it was right, did
-it say where the fact lives", not "how often is a citation right". In all three runs it is
-1.000 — the model never cited a block it had not been given, and on the 23 right answers
-it cited the page that states the fact. The failure mode this metric exists for did not
-happen here; `PX-30-pressure` fails one step earlier, at retrieval.
+it say where the fact lives", not "how often is a citation right". In the three 3B runs it
+is 1.000 — the model never cited a block it had not been given, and on the 23 right answers
+it cited the page that states the fact. `PX-30-pressure` fails one step earlier, at retrieval.
+The `1.5b` run is where this score earns its keep: same accuracy, 0.696 support.
 
 ## The gate
 
@@ -115,6 +157,8 @@ happen here; `PX-30-pressure` fails one step earlier, at retrieval.
 python -m gate.run_eval --out reports/run_1.json                              # baseline
 python -m gate.run_eval --out reports/run_3.json --k 1 \
     --baseline reports/run_1.json --tolerance 0.08                           # candidate
+python -m gate.run_eval --model qwen2.5:1.5b --out reports/run_1p5b.json \
+    --baseline reports/run_1.json                                            # candidate model
 ```
 
 Real output of the second command, trimmed:
@@ -131,7 +175,9 @@ gate: FAIL
 
 It writes `reports/run_3.compare.json` and exits `1`. That exit code is the product: a change
 that costs the ability to answer across documents fails the job instead of turning into a
-line in a dashboard nobody opens.
+line in a dashboard nobody opens. The `--model` swap is the same machinery with a different
+knob, and it fails for a different reason (citation, not multi-hop) — see the `1.5b` block
+above.
 
 **Metrics have a direction.** `abstention.hallucination_rate` and
 `answer.false_abstention_rate` are error rates, so a *rise* is the regression. The first
@@ -158,6 +204,11 @@ per metric, deltas are reported as `improvement` or `REGRESSION`, and
 - **Tolerance is a number, not a taste.** The gate's default (0.08) is compared against
   the measured run-to-run flip rate (1 of 36, 2.8%), and where the two disagree the README
   says which one to believe instead of tuning the threshold until the build is green.
+- **Reports store answers, so a scorer fix does not cost a re-run.** `gate/rescore.py`
+  re-derives every verdict from the text in the report, keeps `previous_status`, and was
+  used to correct two refusals the abstention regex had missed. A benchmark whose scorer
+  cannot be corrected retroactively invites you to quietly re-run until the number looks
+  right; this one leaves the diff in the file.
 
 ## Limits
 
@@ -170,26 +221,39 @@ per metric, deltas are reported as `improvement` or `REGRESSION`, and
 - Correctness is string containment, not entailment. `multi-02` ("which pump is the heaviest") fails in every run with
   "none of the pumps are described in terms of weight", while page 3 states a dry weight — a
   lexical scorer cannot tell that kind of near-miss from a bad answer.
+- Abstention is a regex, and a regex only knows the refusals someone thought of. Two
+  correct refusals from the 1.5B model were scored as hallucinations until the pattern list
+  gained `not specified` / `no specific`. More models means more phrasing, and every new
+  phrasing is a silent false positive until someone reads the transcripts.
 - Citation granularity is the page, not the sentence. Two facts on the same page are
   indistinguishable to the support check.
-- One model, one machine, no GPU, English corpus, `temperature 0.2` fixed. Nothing here
-  measures a hosted 70B model or a multilingual corpus.
-- The gate compares runs of the same pipeline under one changed knob (`k`). It has not been
-  used to gate a model swap, which is where the flip rate would matter most.
+- One machine, no GPU, English corpus, `temperature 0.2` fixed. Two model sizes were
+  compared (1.5B and 3B, both `qwen2.5`, Q4_K_M); nothing here measures a hosted 70B model,
+  a different family, a non-Q4 quantisation or a multilingual corpus. The `1.5b` report was
+  produced in three chunks of 12 questions (`--offset`/`--limit`) and merged, because the
+  single 10-minute process was killed by a device disconnect twice; the merge only
+  concatenates records and re-runs `metrics.aggregate`, and the chunk boundaries are
+  visible in `run_1p5b.json` as a `note` field.
+- The gate now compares both pipeline knobs (`k`) and model swaps, but each comparison
+  rests on one run per side: the flip rate of 2.8% tells you to distrust a delta smaller
+  than one question, not that three runs would not change the verdict.
 
 ## Reproduce
 
 ```bash
 python -m venv venv && venv\Scripts\activate
 pip install -r requirements.txt          # pytest only; the system under test is the RAG project's
-pytest -q                                # 18 scoring tests, no model, under a second
+pytest -q                                # 19 scoring tests, no model, under a second
 
 # real runs borrow the RAG project's interpreter (torch, chromadb, sentence-transformers)
 ..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --index --out reports\run_1.json
 ..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --out reports\run_2.json
 ..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --out reports\run_3.json --k 1 --baseline reports\run_1.json
+..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --model qwen2.5:1.5b --out reports\run_1p5b.json --baseline reports\run_1.json
+python -m gate.rescore reports\run_1p5b.json --write   # re-derive verdicts after a scorer fix
 ```
 
-Needs `ollama serve` with `qwen2.5:3b` pulled. `--index` writes the eight PDFs into
-`corpus/` and embeds them into this repo's own `chroma_db`, so the gate never touches
-the RAG project's collection.
+Needs `ollama serve` with `qwen2.5:3b` pulled (and `qwen2.5:1.5b` for the model comparison).
+`--index` writes the eight PDFs into `corpus/` and embeds them into this repo's own
+`chroma_db`, so the gate never touches the RAG project's collection. `--offset`/`--limit`
+run a slice of the set, which is how the `1.5b` report was produced in pieces.
