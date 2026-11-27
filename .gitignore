@@ -4,3 +4,5 @@ __pycache__/
 corpus/
 chroma_db/
 *.pyc
+chroma_ablation/
+reports/ablation_cells/

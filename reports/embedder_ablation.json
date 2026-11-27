@@ -1,0 +1,7156 @@
+{
+  "corpus_questions": 40,
+  "k": 4,
+  "cells": [
+    {
+      "embedder": "all-MiniLM-L6-v2",
+      "model_used": "all-MiniLM-L6-v2",
+      "mode": "dense",
+      "k": 4,
+      "retrieve_k": 24,
+      "chunks": 24,
+      "questions": 40,
+      "hit_rate": 0.75,
+      "mrr": 0.5583,
+      "missed": [
+        "PX-18-pressure",
+        "PX-18-weight",
+        "PX-24-pressure",
+        "PX-24-weight",
+        "PX-30-pressure",
+        "PX-30-weight",
+        "PX-36-pressure",
+        "PX-36-weight",
+        "PX-48-weight",
+        "PX-54-weight"
+      ],
+      "seconds": 1.7,
+      "records": [
+        {
+          "id": "PX-12-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.723
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.689
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.687
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.67
+            }
+          ]
+        },
+        {
+          "id": "PX-12-pressure",
+          "kind": "answerable",
+          "rank": 4,
+          "hit": true,
+          "mrr": 0.25,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 3,
+              "score": 0.675
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.625
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 1,
+              "score": 0.613
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.609
+            }
+          ]
+        },
+        {
+          "id": "PX-12-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.652
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 1,
+              "score": 0.629
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.6
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.596
+            }
+          ]
+        },
+        {
+          "id": "PX-12-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 3,
+              "score": 0.57
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.558
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.556
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.549
+            }
+          ]
+        },
+        {
+          "id": "PX-12-weight",
+          "kind": "answerable",
+          "rank": 4,
+          "hit": true,
+          "mrr": 0.25,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 1,
+              "score": 0.508
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.463
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.419
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 3,
+              "score": 0.418
+            }
+          ]
+        },
+        {
+          "id": "PX-18-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.717
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.701
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.694
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.69
+            }
+          ]
+        },
+        {
+          "id": "PX-18-pressure",
+          "kind": "answerable",
+          "rank": null,
+          "hit": false,
+          "mrr": 0.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.63
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 1,
+              "score": 0.61
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 3,
+              "score": 0.61
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.607
+            }
+          ]
+        },
+        {
+          "id": "PX-18-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.641
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 1,
+              "score": 0.637
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.614
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.591
+            }
+          ]
+        },
+        {
+          "id": "PX-18-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.596
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.568
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.552
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.538
+            }
+          ]
+        },
+        {
+          "id": "PX-18-weight",
+          "kind": "answerable",
+          "rank": null,
+          "hit": false,
+          "mrr": 0.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 1,
+              "score": 0.512
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.464
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.439
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 1,
+              "score": 0.432
+            }
+          ]
+        },
+        {
+          "id": "PX-24-flow",
+          "kind": "answerable",
+          "rank": 2,
+          "hit": true,
+          "mrr": 0.5,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.698
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.688
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.685
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.685
+            }
+          ]
+        },
+        {
+          "id": "PX-24-pressure",
+          "kind": "answerable",
+          "rank": null,
+          "hit": false,
+          "mrr": 0.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.667
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.648
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 3,
+              "score": 0.633
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 3,
+              "score": 0.624
+            }
+          ]
+        },
+        {
+          "id": "PX-24-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.623
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.62
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.614
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.612
+            }
+          ]
+        },
+        {
+          "id": "PX-24-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.607
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.565
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.561
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.556
+            }
+          ]
+        },
+        {
+          "id": "PX-24-weight",
+          "kind": "answerable",
+          "rank": null,
+          "hit": false,
+          "mrr": 0.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 1,
+              "score": 0.49
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.452
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 1,
+              "score": 0.448
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 1,
+              "score": 0.448
+            }
+          ]
+        },
+        {
+          "id": "PX-30-flow",
+          "kind": "answerable",
+          "rank": 3,
+          "hit": true,
+          "mrr": 0.3333333333333333,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.682
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.674
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.674
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.673
+            }
+          ]
+        },
+        {
+          "id": "PX-30-pressure",
+          "kind": "answerable",
+          "rank": null,
+          "hit": false,
+          "mrr": 0.0,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 3,
+              "score": 0.673
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.614
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.601
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 1,
+              "score": 0.601
+            }
+          ]
+        },
+        {
+          "id": "PX-30-head",
+          "kind": "answerable",
+          "rank": 3,
+          "hit": true,
+          "mrr": 0.3333333333333333,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.614
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.613
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.61
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.597
+            }
+          ]
+        },
+        {
+          "id": "PX-30-seal",
+          "kind": "answerable",
+          "rank": 2,
+          "hit": true,
+          "mrr": 0.5,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.57
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 3,
+              "score": 0.567
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.56
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.556
+            }
+          ]
+        },
+        {
+          "id": "PX-30-weight",
+          "kind": "answerable",
+          "rank": null,
+          "hit": false,
+          "mrr": 0.0,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 1,
+              "score": 0.508
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 1,
+              "score": 0.446
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.444
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.434
+            }
+          ]
+        },
+        {
+          "id": "PX-36-flow",
+          "kind": "answerable",
+          "rank": 3,
+          "hit": true,
+          "mrr": 0.3333333333333333,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.711
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.707
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.699
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.693
+            }
+          ]
+        },
+        {
+          "id": "PX-36-pressure",
+          "kind": "answerable",
+          "rank": null,
+          "hit": false,
+          "mrr": 0.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.66
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.64
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.631
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 3,
+              "score": 0.629
+            }
+          ]
+        },
+        {
+          "id": "PX-36-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.632
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.618
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.615
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.615
+            }
+          ]
+        },
+        {
+          "id": "PX-36-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.61
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.585
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.563
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.559
+            }
+          ]
+        },
+        {
+          "id": "PX-36-weight",
+          "kind": "answerable",
+          "rank": null,
+          "hit": false,
+          "mrr": 0.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 1,
+              "score": 0.523
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 1,
+              "score": 0.472
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.469
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.449
+            }
+          ]
+        },
+        {
+          "id": "PX-42-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.736
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.711
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.699
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.678
+            }
+          ]
+        },
+        {
+          "id": "PX-42-pressure",
+          "kind": "answerable",
+          "rank": 4,
+          "hit": true,
+          "mrr": 0.25,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.694
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 1,
+              "score": 0.661
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.657
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.645
+            }
+          ]
+        },
+        {
+          "id": "PX-42-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.639
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 1,
+              "score": 0.623
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.618
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.609
+            }
+          ]
+        },
+        {
+          "id": "PX-42-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.632
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.562
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.559
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.558
+            }
+          ]
+        },
+        {
+          "id": "PX-42-weight",
+          "kind": "answerable",
+          "rank": 2,
+          "hit": true,
+          "mrr": 0.5,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 1,
+              "score": 0.529
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.479
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.478
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 1,
+              "score": 0.468
+            }
+          ]
+        },
+        {
+          "id": "PX-48-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.732
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.714
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.712
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.686
+            }
+          ]
+        },
+        {
+          "id": "PX-48-pressure",
+          "kind": "answerable",
+          "rank": 3,
+          "hit": true,
+          "mrr": 0.3333333333333333,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.689
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.651
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.649
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.641
+            }
+          ]
+        },
+        {
+          "id": "PX-48-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.635
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.618
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.614
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.613
+            }
+          ]
+        },
+        {
+          "id": "PX-48-seal",
+          "kind": "answerable",
+          "rank": 2,
+          "hit": true,
+          "mrr": 0.5,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.594
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.588
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.588
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.579
+            }
+          ]
+        },
+        {
+          "id": "PX-48-weight",
+          "kind": "answerable",
+          "rank": null,
+          "hit": false,
+          "mrr": 0.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 1,
+              "score": 0.496
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 1,
+              "score": 0.481
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 1,
+              "score": 0.468
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.466
+            }
+          ]
+        },
+        {
+          "id": "PX-54-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.737
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.719
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.702
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.689
+            }
+          ]
+        },
+        {
+          "id": "PX-54-pressure",
+          "kind": "answerable",
+          "rank": 4,
+          "hit": true,
+          "mrr": 0.25,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 1,
+              "score": 0.658
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.656
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.643
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.634
+            }
+          ]
+        },
+        {
+          "id": "PX-54-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.632
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.622
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.616
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.614
+            }
+          ]
+        },
+        {
+          "id": "PX-54-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.611
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.572
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.56
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.559
+            }
+          ]
+        },
+        {
+          "id": "PX-54-weight",
+          "kind": "answerable",
+          "rank": null,
+          "hit": false,
+          "mrr": 0.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 1,
+              "score": 0.497
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 1,
+              "score": 0.488
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 1,
+              "score": 0.473
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.462
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "embedder": "all-MiniLM-L6-v2",
+      "model_used": "all-MiniLM-L6-v2",
+      "mode": "full",
+      "k": 4,
+      "retrieve_k": 24,
+      "chunks": 24,
+      "questions": 40,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "missed": [],
+      "seconds": 21.7,
+      "records": [
+        {
+          "id": "PX-12-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.723
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.663
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.687
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.67
+            }
+          ]
+        },
+        {
+          "id": "PX-12-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.609
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 3,
+              "score": 0.675
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.558
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.589
+            }
+          ]
+        },
+        {
+          "id": "PX-12-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.652
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.592
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.587
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.6
+            }
+          ]
+        },
+        {
+          "id": "PX-12-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 3,
+              "score": 0.57
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.549
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.558
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.556
+            }
+          ]
+        },
+        {
+          "id": "PX-12-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 3,
+              "score": 0.418
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.363
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 1,
+              "score": 0.508
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.375
+            }
+          ]
+        },
+        {
+          "id": "PX-18-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.717
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.694
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.661
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 1,
+              "score": 0.617
+            }
+          ]
+        },
+        {
+          "id": "PX-18-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.588
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.63
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.587
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.543
+            }
+          ]
+        },
+        {
+          "id": "PX-18-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.641
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.591
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.583
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.614
+            }
+          ]
+        },
+        {
+          "id": "PX-18-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.596
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.568
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.518
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.538
+            }
+          ]
+        },
+        {
+          "id": "PX-18-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.403
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 1,
+              "score": 0.512
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.39
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.381
+            }
+          ]
+        },
+        {
+          "id": "PX-24-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.688
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.673
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.698
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.668
+            }
+          ]
+        },
+        {
+          "id": "PX-24-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.593
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.667
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.565
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.6
+            }
+          ]
+        },
+        {
+          "id": "PX-24-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.623
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.612
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.595
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.606
+            }
+          ]
+        },
+        {
+          "id": "PX-24-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.607
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.546
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.565
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.541
+            }
+          ]
+        },
+        {
+          "id": "PX-24-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.419
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 1,
+              "score": 0.49
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.37
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 3,
+              "score": 0.391
+            }
+          ]
+        },
+        {
+          "id": "PX-30-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.674
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.674
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.673
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.655
+            }
+          ]
+        },
+        {
+          "id": "PX-30-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.584
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 3,
+              "score": 0.673
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 1,
+              "score": 0.601
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.586
+            }
+          ]
+        },
+        {
+          "id": "PX-30-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.61
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.588
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.614
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.597
+            }
+          ]
+        },
+        {
+          "id": "PX-30-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 3,
+              "score": 0.567
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.57
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.54
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.556
+            }
+          ]
+        },
+        {
+          "id": "PX-30-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 3,
+              "score": 0.415
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 1,
+              "score": 0.508
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.392
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.377
+            }
+          ]
+        },
+        {
+          "id": "PX-36-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.699
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.693
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.676
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 1,
+              "score": 0.601
+            }
+          ]
+        },
+        {
+          "id": "PX-36-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.604
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.66
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.616
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 1,
+              "score": 0.609
+            }
+          ]
+        },
+        {
+          "id": "PX-36-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.632
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.602
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.609
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.615
+            }
+          ]
+        },
+        {
+          "id": "PX-36-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.61
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.559
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.563
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.585
+            }
+          ]
+        },
+        {
+          "id": "PX-36-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.444
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 1,
+              "score": 0.523
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.407
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 3,
+              "score": 0.395
+            }
+          ]
+        },
+        {
+          "id": "PX-42-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.736
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.662
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.668
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.711
+            }
+          ]
+        },
+        {
+          "id": "PX-42-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.645
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.694
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.618
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.557
+            }
+          ]
+        },
+        {
+          "id": "PX-42-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.639
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.618
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.591
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.596
+            }
+          ]
+        },
+        {
+          "id": "PX-42-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.632
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.559
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.562
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.558
+            }
+          ]
+        },
+        {
+          "id": "PX-42-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.479
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.433
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 1,
+              "score": 0.529
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.39
+            }
+          ]
+        },
+        {
+          "id": "PX-48-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.732
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.686
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.714
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 1,
+              "score": 0.606
+            }
+          ]
+        },
+        {
+          "id": "PX-48-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.649
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.689
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.626
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.577
+            }
+          ]
+        },
+        {
+          "id": "PX-48-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.635
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.618
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.613
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.614
+            }
+          ]
+        },
+        {
+          "id": "PX-48-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.588
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.588
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.594
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.559
+            }
+          ]
+        },
+        {
+          "id": "PX-48-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.453
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.409
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.443
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 1,
+              "score": 0.496
+            }
+          ]
+        },
+        {
+          "id": "PX-54-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.737
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.719
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.688
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.689
+            }
+          ]
+        },
+        {
+          "id": "PX-54-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.634
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.656
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.617
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.582
+            }
+          ]
+        },
+        {
+          "id": "PX-54-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.632
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.622
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.616
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.614
+            }
+          ]
+        },
+        {
+          "id": "PX-54-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.611
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.554
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.56
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.559
+            }
+          ]
+        },
+        {
+          "id": "PX-54-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.435
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.433
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.424
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 1,
+              "score": 0.497
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "embedder": "all-MiniLM-L6-v2",
+      "model_used": "all-MiniLM-L6-v2",
+      "mode": "full",
+      "k": 4,
+      "retrieve_k": 12,
+      "chunks": 24,
+      "questions": 40,
+      "hit_rate": 0.9,
+      "mrr": 0.9,
+      "missed": [
+        "PX-18-weight",
+        "PX-24-weight",
+        "PX-30-pressure",
+        "PX-54-weight"
+      ],
+      "seconds": 15.2,
+      "records": [
+        {
+          "id": "PX-12-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.723
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.663
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.687
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.67
+            }
+          ]
+        },
+        {
+          "id": "PX-12-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.609
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 3,
+              "score": 0.675
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.589
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.596
+            }
+          ]
+        },
+        {
+          "id": "PX-12-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.652
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.592
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.587
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.6
+            }
+          ]
+        },
+        {
+          "id": "PX-12-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 3,
+              "score": 0.57
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.549
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.558
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.556
+            }
+          ]
+        },
+        {
+          "id": "PX-12-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 3,
+              "score": 0.418
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 1,
+              "score": 0.508
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.463
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 1,
+              "score": 0.404
+            }
+          ]
+        },
+        {
+          "id": "PX-18-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.717
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.694
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.661
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.69
+            }
+          ]
+        },
+        {
+          "id": "PX-18-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.588
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.63
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.587
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.589
+            }
+          ]
+        },
+        {
+          "id": "PX-18-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.641
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.591
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.583
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.614
+            }
+          ]
+        },
+        {
+          "id": "PX-18-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.596
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.568
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.518
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.538
+            }
+          ]
+        },
+        {
+          "id": "PX-18-weight",
+          "kind": "answerable",
+          "rank": null,
+          "hit": false,
+          "mrr": 0.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 1,
+              "score": 0.512
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.464
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 1,
+              "score": 0.416
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.425
+            }
+          ]
+        },
+        {
+          "id": "PX-24-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.688
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.673
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.698
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.668
+            }
+          ]
+        },
+        {
+          "id": "PX-24-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.593
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.667
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.6
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.618
+            }
+          ]
+        },
+        {
+          "id": "PX-24-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.623
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.612
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.595
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.606
+            }
+          ]
+        },
+        {
+          "id": "PX-24-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.607
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.546
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.565
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.541
+            }
+          ]
+        },
+        {
+          "id": "PX-24-weight",
+          "kind": "answerable",
+          "rank": null,
+          "hit": false,
+          "mrr": 0.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 1,
+              "score": 0.49
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.452
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 1,
+              "score": 0.442
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 1,
+              "score": 0.448
+            }
+          ]
+        },
+        {
+          "id": "PX-30-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.674
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.674
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.655
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.673
+            }
+          ]
+        },
+        {
+          "id": "PX-30-pressure",
+          "kind": "answerable",
+          "rank": null,
+          "hit": false,
+          "mrr": 0.0,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 3,
+              "score": 0.673
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.595
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 1,
+              "score": 0.601
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.586
+            }
+          ]
+        },
+        {
+          "id": "PX-30-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.61
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.588
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.614
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.597
+            }
+          ]
+        },
+        {
+          "id": "PX-30-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 3,
+              "score": 0.567
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.57
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.54
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.556
+            }
+          ]
+        },
+        {
+          "id": "PX-30-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 3,
+              "score": 0.415
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 1,
+              "score": 0.508
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.444
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 1,
+              "score": 0.431
+            }
+          ]
+        },
+        {
+          "id": "PX-36-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.699
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.693
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.676
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.676
+            }
+          ]
+        },
+        {
+          "id": "PX-36-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.604
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.66
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.616
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.599
+            }
+          ]
+        },
+        {
+          "id": "PX-36-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.632
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.602
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.609
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.615
+            }
+          ]
+        },
+        {
+          "id": "PX-36-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.61
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.559
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.563
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.585
+            }
+          ]
+        },
+        {
+          "id": "PX-36-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.444
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 1,
+              "score": 0.523
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.469
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 1,
+              "score": 0.44
+            }
+          ]
+        },
+        {
+          "id": "PX-42-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.736
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.711
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.662
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.668
+            }
+          ]
+        },
+        {
+          "id": "PX-42-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.645
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.694
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.618
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.598
+            }
+          ]
+        },
+        {
+          "id": "PX-42-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.639
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.618
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.591
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.596
+            }
+          ]
+        },
+        {
+          "id": "PX-42-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.632
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.559
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.562
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.558
+            }
+          ]
+        },
+        {
+          "id": "PX-42-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.479
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.433
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 1,
+              "score": 0.529
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.478
+            }
+          ]
+        },
+        {
+          "id": "PX-48-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.732
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.686
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.714
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.712
+            }
+          ]
+        },
+        {
+          "id": "PX-48-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.649
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.689
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.626
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.628
+            }
+          ]
+        },
+        {
+          "id": "PX-48-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.635
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.618
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.613
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.614
+            }
+          ]
+        },
+        {
+          "id": "PX-48-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.588
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.588
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.594
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.559
+            }
+          ]
+        },
+        {
+          "id": "PX-48-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.453
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.443
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 1,
+              "score": 0.496
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.466
+            }
+          ]
+        },
+        {
+          "id": "PX-54-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.737
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.719
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.688
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.689
+            }
+          ]
+        },
+        {
+          "id": "PX-54-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.634
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.656
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.617
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 1,
+              "score": 0.658
+            }
+          ]
+        },
+        {
+          "id": "PX-54-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.632
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.622
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.616
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.614
+            }
+          ]
+        },
+        {
+          "id": "PX-54-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.611
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.554
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.56
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.559
+            }
+          ]
+        },
+        {
+          "id": "PX-54-weight",
+          "kind": "answerable",
+          "rank": null,
+          "hit": false,
+          "mrr": 0.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 1,
+              "score": 0.497
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.462
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 1,
+              "score": 0.473
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 1,
+              "score": 0.452
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "embedder": "BAAI/bge-small-en-v1.5",
+      "model_used": "BAAI/bge-small-en-v1.5",
+      "mode": "dense",
+      "k": 4,
+      "retrieve_k": 24,
+      "chunks": 24,
+      "questions": 40,
+      "hit_rate": 0.875,
+      "mrr": 0.6979,
+      "missed": [
+        "PX-12-pressure",
+        "PX-18-pressure",
+        "PX-24-pressure",
+        "PX-36-pressure",
+        "PX-54-pressure"
+      ],
+      "seconds": 1.9,
+      "records": [
+        {
+          "id": "PX-12-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.806
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.805
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.796
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.794
+            }
+          ]
+        },
+        {
+          "id": "PX-12-pressure",
+          "kind": "answerable",
+          "rank": null,
+          "hit": false,
+          "mrr": 0.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 3,
+              "score": 0.79
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.744
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 1,
+              "score": 0.743
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.737
+            }
+          ]
+        },
+        {
+          "id": "PX-12-head",
+          "kind": "answerable",
+          "rank": 2,
+          "hit": true,
+          "mrr": 0.5,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 1,
+              "score": 0.78
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.772
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.762
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.76
+            }
+          ]
+        },
+        {
+          "id": "PX-12-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 3,
+              "score": 0.785
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.746
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.742
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.738
+            }
+          ]
+        },
+        {
+          "id": "PX-12-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 3,
+              "score": 0.774
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 1,
+              "score": 0.763
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.743
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.738
+            }
+          ]
+        },
+        {
+          "id": "PX-18-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.786
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.783
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.78
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 1,
+              "score": 0.78
+            }
+          ]
+        },
+        {
+          "id": "PX-18-pressure",
+          "kind": "answerable",
+          "rank": null,
+          "hit": false,
+          "mrr": 0.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.785
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 1,
+              "score": 0.738
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.73
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.728
+            }
+          ]
+        },
+        {
+          "id": "PX-18-head",
+          "kind": "answerable",
+          "rank": 2,
+          "hit": true,
+          "mrr": 0.5,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 1,
+              "score": 0.779
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.748
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.737
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.736
+            }
+          ]
+        },
+        {
+          "id": "PX-18-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.795
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.745
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.744
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.724
+            }
+          ]
+        },
+        {
+          "id": "PX-18-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.773
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 1,
+              "score": 0.758
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.724
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.719
+            }
+          ]
+        },
+        {
+          "id": "PX-24-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.805
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 1,
+              "score": 0.798
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.783
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.78
+            }
+          ]
+        },
+        {
+          "id": "PX-24-pressure",
+          "kind": "answerable",
+          "rank": null,
+          "hit": false,
+          "mrr": 0.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.789
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 1,
+              "score": 0.757
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.751
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.745
+            }
+          ]
+        },
+        {
+          "id": "PX-24-head",
+          "kind": "answerable",
+          "rank": 2,
+          "hit": true,
+          "mrr": 0.5,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 1,
+              "score": 0.79
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.768
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.746
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.742
+            }
+          ]
+        },
+        {
+          "id": "PX-24-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.786
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.76
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.756
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.746
+            }
+          ]
+        },
+        {
+          "id": "PX-24-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.772
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 1,
+              "score": 0.772
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.744
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.742
+            }
+          ]
+        },
+        {
+          "id": "PX-30-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.812
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 1,
+              "score": 0.804
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.791
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.79
+            }
+          ]
+        },
+        {
+          "id": "PX-30-pressure",
+          "kind": "answerable",
+          "rank": 3,
+          "hit": true,
+          "mrr": 0.3333333333333333,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 3,
+              "score": 0.788
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 1,
+              "score": 0.762
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.735
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.734
+            }
+          ]
+        },
+        {
+          "id": "PX-30-head",
+          "kind": "answerable",
+          "rank": 2,
+          "hit": true,
+          "mrr": 0.5,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 1,
+              "score": 0.794
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.778
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.761
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.755
+            }
+          ]
+        },
+        {
+          "id": "PX-30-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 3,
+              "score": 0.789
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.75
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.739
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.734
+            }
+          ]
+        },
+        {
+          "id": "PX-30-weight",
+          "kind": "answerable",
+          "rank": 2,
+          "hit": true,
+          "mrr": 0.5,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 1,
+              "score": 0.782
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 3,
+              "score": 0.774
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.728
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.721
+            }
+          ]
+        },
+        {
+          "id": "PX-36-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.803
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 1,
+              "score": 0.799
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.783
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.783
+            }
+          ]
+        },
+        {
+          "id": "PX-36-pressure",
+          "kind": "answerable",
+          "rank": null,
+          "hit": false,
+          "mrr": 0.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.786
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 1,
+              "score": 0.769
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.731
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.729
+            }
+          ]
+        },
+        {
+          "id": "PX-36-head",
+          "kind": "answerable",
+          "rank": 2,
+          "hit": true,
+          "mrr": 0.5,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 1,
+              "score": 0.797
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.77
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.749
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.747
+            }
+          ]
+        },
+        {
+          "id": "PX-36-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.792
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.745
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.737
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.735
+            }
+          ]
+        },
+        {
+          "id": "PX-36-weight",
+          "kind": "answerable",
+          "rank": 2,
+          "hit": true,
+          "mrr": 0.5,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 1,
+              "score": 0.776
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.772
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.722
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.716
+            }
+          ]
+        },
+        {
+          "id": "PX-42-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.844
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.815
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.81
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.805
+            }
+          ]
+        },
+        {
+          "id": "PX-42-pressure",
+          "kind": "answerable",
+          "rank": 3,
+          "hit": true,
+          "mrr": 0.3333333333333333,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.802
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 1,
+              "score": 0.78
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.77
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.741
+            }
+          ]
+        },
+        {
+          "id": "PX-42-head",
+          "kind": "answerable",
+          "rank": 2,
+          "hit": true,
+          "mrr": 0.5,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 1,
+              "score": 0.797
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.796
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.767
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.766
+            }
+          ]
+        },
+        {
+          "id": "PX-42-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.8
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.758
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.757
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.749
+            }
+          ]
+        },
+        {
+          "id": "PX-42-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.785
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 1,
+              "score": 0.77
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.748
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.742
+            }
+          ]
+        },
+        {
+          "id": "PX-48-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.817
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 1,
+              "score": 0.801
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.782
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.781
+            }
+          ]
+        },
+        {
+          "id": "PX-48-pressure",
+          "kind": "answerable",
+          "rank": 4,
+          "hit": true,
+          "mrr": 0.25,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.803
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 1,
+              "score": 0.761
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.739
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.738
+            }
+          ]
+        },
+        {
+          "id": "PX-48-head",
+          "kind": "answerable",
+          "rank": 2,
+          "hit": true,
+          "mrr": 0.5,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 1,
+              "score": 0.795
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.773
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.748
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.74
+            }
+          ]
+        },
+        {
+          "id": "PX-48-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.799
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.759
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 3,
+              "score": 0.746
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.74
+            }
+          ]
+        },
+        {
+          "id": "PX-48-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.786
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 1,
+              "score": 0.776
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.736
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 3,
+              "score": 0.723
+            }
+          ]
+        },
+        {
+          "id": "PX-54-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.818
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.802
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.798
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 1,
+              "score": 0.794
+            }
+          ]
+        },
+        {
+          "id": "PX-54-pressure",
+          "kind": "answerable",
+          "rank": null,
+          "hit": false,
+          "mrr": 0.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.798
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 1,
+              "score": 0.76
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.755
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 3,
+              "score": 0.743
+            }
+          ]
+        },
+        {
+          "id": "PX-54-head",
+          "kind": "answerable",
+          "rank": 2,
+          "hit": true,
+          "mrr": 0.5,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 1,
+              "score": 0.776
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.775
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.765
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.762
+            }
+          ]
+        },
+        {
+          "id": "PX-54-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.796
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.741
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.741
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 3,
+              "score": 0.737
+            }
+          ]
+        },
+        {
+          "id": "PX-54-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.788
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 1,
+              "score": 0.76
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.746
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.729
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "embedder": "BAAI/bge-small-en-v1.5",
+      "model_used": "BAAI/bge-small-en-v1.5",
+      "mode": "full",
+      "k": 4,
+      "retrieve_k": 24,
+      "chunks": 24,
+      "questions": 40,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "missed": [],
+      "seconds": 22.9,
+      "records": [
+        {
+          "id": "PX-12-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.806
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.794
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.796
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.782
+            }
+          ]
+        },
+        {
+          "id": "PX-12-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.724
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 3,
+              "score": 0.79
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.71
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.715
+            }
+          ]
+        },
+        {
+          "id": "PX-12-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.772
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.76
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.752
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.749
+            }
+          ]
+        },
+        {
+          "id": "PX-12-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 3,
+              "score": 0.785
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.746
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.738
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.735
+            }
+          ]
+        },
+        {
+          "id": "PX-12-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 3,
+              "score": 0.774
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.738
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.713
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.731
+            }
+          ]
+        },
+        {
+          "id": "PX-18-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.786
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.783
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.777
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 1,
+              "score": 0.78
+            }
+          ]
+        },
+        {
+          "id": "PX-18-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.705
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.785
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.703
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.697
+            }
+          ]
+        },
+        {
+          "id": "PX-18-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.748
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.736
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.737
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.724
+            }
+          ]
+        },
+        {
+          "id": "PX-18-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.795
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.724
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.718
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.744
+            }
+          ]
+        },
+        {
+          "id": "PX-18-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.773
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 1,
+              "score": 0.758
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.704
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.709
+            }
+          ]
+        },
+        {
+          "id": "PX-24-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.805
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.767
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.783
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.78
+            }
+          ]
+        },
+        {
+          "id": "PX-24-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.723
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.789
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.68
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.695
+            }
+          ]
+        },
+        {
+          "id": "PX-24-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.768
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.731
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.73
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.746
+            }
+          ]
+        },
+        {
+          "id": "PX-24-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.786
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.746
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.76
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.756
+            }
+          ]
+        },
+        {
+          "id": "PX-24-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.772
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.734
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.742
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.744
+            }
+          ]
+        },
+        {
+          "id": "PX-30-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.812
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.79
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.791
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.778
+            }
+          ]
+        },
+        {
+          "id": "PX-30-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.735
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 3,
+              "score": 0.788
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.713
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 1,
+              "score": 0.762
+            }
+          ]
+        },
+        {
+          "id": "PX-30-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.778
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.748
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.761
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.746
+            }
+          ]
+        },
+        {
+          "id": "PX-30-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 3,
+              "score": 0.789
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.75
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.717
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.728
+            }
+          ]
+        },
+        {
+          "id": "PX-30-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 3,
+              "score": 0.774
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.728
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.703
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.714
+            }
+          ]
+        },
+        {
+          "id": "PX-36-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.803
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.772
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.768
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 1,
+              "score": 0.799
+            }
+          ]
+        },
+        {
+          "id": "PX-36-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.727
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.786
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.689
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.689
+            }
+          ]
+        },
+        {
+          "id": "PX-36-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.77
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.729
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.725
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.734
+            }
+          ]
+        },
+        {
+          "id": "PX-36-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.792
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.728
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.745
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.735
+            }
+          ]
+        },
+        {
+          "id": "PX-36-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.772
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.709
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.682
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.722
+            }
+          ]
+        },
+        {
+          "id": "PX-42-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.844
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.815
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.804
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.801
+            }
+          ]
+        },
+        {
+          "id": "PX-42-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.77
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.802
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.735
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.728
+            }
+          ]
+        },
+        {
+          "id": "PX-42-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.796
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.767
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.766
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.759
+            }
+          ]
+        },
+        {
+          "id": "PX-42-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.8
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.735
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.757
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.758
+            }
+          ]
+        },
+        {
+          "id": "PX-42-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.785
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.74
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.742
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.735
+            }
+          ]
+        },
+        {
+          "id": "PX-48-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.817
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.773
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.781
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.777
+            }
+          ]
+        },
+        {
+          "id": "PX-48-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.738
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.803
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.699
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.687
+            }
+          ]
+        },
+        {
+          "id": "PX-48-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.773
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.738
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.738
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.736
+            }
+          ]
+        },
+        {
+          "id": "PX-48-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.799
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.759
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.728
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.735
+            }
+          ]
+        },
+        {
+          "id": "PX-48-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.786
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.736
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.709
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.716
+            }
+          ]
+        },
+        {
+          "id": "PX-54-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.818
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.802
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.781
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.792
+            }
+          ]
+        },
+        {
+          "id": "PX-54-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.742
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.798
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.721
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.716
+            }
+          ]
+        },
+        {
+          "id": "PX-54-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.775
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.76
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.748
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.762
+            }
+          ]
+        },
+        {
+          "id": "PX-54-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.796
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.741
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.724
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.737
+            }
+          ]
+        },
+        {
+          "id": "PX-54-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.788
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.746
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.721
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.729
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "embedder": "BAAI/bge-small-en-v1.5",
+      "model_used": "BAAI/bge-small-en-v1.5",
+      "mode": "full",
+      "k": 4,
+      "retrieve_k": 12,
+      "chunks": 24,
+      "questions": 40,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "missed": [],
+      "seconds": 12.9,
+      "records": [
+        {
+          "id": "PX-12-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.806
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.794
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.796
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.782
+            }
+          ]
+        },
+        {
+          "id": "PX-12-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.724
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 3,
+              "score": 0.79
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.715
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.723
+            }
+          ]
+        },
+        {
+          "id": "PX-12-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.772
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.76
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.752
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.749
+            }
+          ]
+        },
+        {
+          "id": "PX-12-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 3,
+              "score": 0.785
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.746
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.738
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.735
+            }
+          ]
+        },
+        {
+          "id": "PX-12-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-12.pdf",
+              "page": 3,
+              "score": 0.774
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.738
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.713
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.731
+            }
+          ]
+        },
+        {
+          "id": "PX-18-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.786
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.783
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.777
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.764
+            }
+          ]
+        },
+        {
+          "id": "PX-18-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.705
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.785
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.703
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.702
+            }
+          ]
+        },
+        {
+          "id": "PX-18-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.748
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.736
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.737
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.724
+            }
+          ]
+        },
+        {
+          "id": "PX-18-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.795
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.724
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.718
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.744
+            }
+          ]
+        },
+        {
+          "id": "PX-18-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.773
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.704
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.709
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 1,
+              "score": 0.758
+            }
+          ]
+        },
+        {
+          "id": "PX-24-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.805
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.767
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.78
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.783
+            }
+          ]
+        },
+        {
+          "id": "PX-24-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.723
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.789
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.701
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.7
+            }
+          ]
+        },
+        {
+          "id": "PX-24-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 2,
+              "score": 0.768
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.731
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.73
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.746
+            }
+          ]
+        },
+        {
+          "id": "PX-24-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.786
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.746
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.76
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.756
+            }
+          ]
+        },
+        {
+          "id": "PX-24-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.772
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.734
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.742
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.744
+            }
+          ]
+        },
+        {
+          "id": "PX-30-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.812
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.79
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.791
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.778
+            }
+          ]
+        },
+        {
+          "id": "PX-30-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.735
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 3,
+              "score": 0.788
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.713
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 1,
+              "score": 0.762
+            }
+          ]
+        },
+        {
+          "id": "PX-30-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.778
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.761
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.748
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.746
+            }
+          ]
+        },
+        {
+          "id": "PX-30-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 3,
+              "score": 0.789
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.75
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.717
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.728
+            }
+          ]
+        },
+        {
+          "id": "PX-30-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-30.pdf",
+              "page": 3,
+              "score": 0.774
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.728
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.703
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.714
+            }
+          ]
+        },
+        {
+          "id": "PX-36-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.803
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.772
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.783
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.768
+            }
+          ]
+        },
+        {
+          "id": "PX-36-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.727
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.786
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.689
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 2,
+              "score": 0.7
+            }
+          ]
+        },
+        {
+          "id": "PX-36-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.77
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.729
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.725
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.734
+            }
+          ]
+        },
+        {
+          "id": "PX-36-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.792
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.728
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.745
+            },
+            {
+              "source": "px-24.pdf",
+              "page": 3,
+              "score": 0.735
+            }
+          ]
+        },
+        {
+          "id": "PX-36-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.772
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.709
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.722
+            },
+            {
+              "source": "px-30.pdf",
+              "page": 3,
+              "score": 0.706
+            }
+          ]
+        },
+        {
+          "id": "PX-42-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.844
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.815
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.804
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.801
+            }
+          ]
+        },
+        {
+          "id": "PX-42-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.77
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.802
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.735
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.733
+            }
+          ]
+        },
+        {
+          "id": "PX-42-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.796
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.767
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.766
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 2,
+              "score": 0.759
+            }
+          ]
+        },
+        {
+          "id": "PX-42-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.8
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.735
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.757
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.758
+            }
+          ]
+        },
+        {
+          "id": "PX-42-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.785
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.74
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.742
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 3,
+              "score": 0.735
+            }
+          ]
+        },
+        {
+          "id": "PX-48-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.817
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.773
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.781
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.777
+            }
+          ]
+        },
+        {
+          "id": "PX-48-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.738
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.803
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.699
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.739
+            }
+          ]
+        },
+        {
+          "id": "PX-48-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.773
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.738
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.738
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 2,
+              "score": 0.736
+            }
+          ]
+        },
+        {
+          "id": "PX-48-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.799
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.759
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.728
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.735
+            }
+          ]
+        },
+        {
+          "id": "PX-48-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.786
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.736
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.709
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.716
+            }
+          ]
+        },
+        {
+          "id": "PX-54-flow",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.818
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.802
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.781
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.792
+            }
+          ]
+        },
+        {
+          "id": "PX-54-pressure",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.742
+            },
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.798
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.721
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.755
+            }
+          ]
+        },
+        {
+          "id": "PX-54-head",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 2,
+              "score": 0.775
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 2,
+              "score": 0.76
+            },
+            {
+              "source": "px-12.pdf",
+              "page": 2,
+              "score": 0.748
+            },
+            {
+              "source": "px-36.pdf",
+              "page": 2,
+              "score": 0.762
+            }
+          ]
+        },
+        {
+          "id": "PX-54-seal",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.796
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.741
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.724
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.737
+            }
+          ]
+        },
+        {
+          "id": "PX-54-weight",
+          "kind": "answerable",
+          "rank": 1,
+          "hit": true,
+          "mrr": 1.0,
+          "top": [
+            {
+              "source": "px-54.pdf",
+              "page": 3,
+              "score": 0.788
+            },
+            {
+              "source": "px-48.pdf",
+              "page": 3,
+              "score": 0.746
+            },
+            {
+              "source": "px-42.pdf",
+              "page": 3,
+              "score": 0.721
+            },
+            {
+              "source": "px-18.pdf",
+              "page": 3,
+              "score": 0.729
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "embedder": "all-MiniLM-L6-v2",
+      "mode": "dense",
+      "retrieve_k": 24,
+      "hit_rate": 0.75,
+      "mrr": 0.5583,
+      "missed": [
+        "PX-18-pressure",
+        "PX-18-weight",
+        "PX-24-pressure",
+        "PX-24-weight",
+        "PX-30-pressure",
+        "PX-30-weight",
+        "PX-36-pressure",
+        "PX-36-weight",
+        "PX-48-weight",
+        "PX-54-weight"
+      ],
+      "seconds": 1.7
+    },
+    {
+      "embedder": "all-MiniLM-L6-v2",
+      "mode": "full",
+      "retrieve_k": 24,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "missed": [],
+      "seconds": 21.7
+    },
+    {
+      "embedder": "all-MiniLM-L6-v2",
+      "mode": "full",
+      "retrieve_k": 12,
+      "hit_rate": 0.9,
+      "mrr": 0.9,
+      "missed": [
+        "PX-18-weight",
+        "PX-24-weight",
+        "PX-30-pressure",
+        "PX-54-weight"
+      ],
+      "seconds": 15.2
+    },
+    {
+      "embedder": "BAAI/bge-small-en-v1.5",
+      "mode": "dense",
+      "retrieve_k": 24,
+      "hit_rate": 0.875,
+      "mrr": 0.6979,
+      "missed": [
+        "PX-12-pressure",
+        "PX-18-pressure",
+        "PX-24-pressure",
+        "PX-36-pressure",
+        "PX-54-pressure"
+      ],
+      "seconds": 1.9
+    },
+    {
+      "embedder": "BAAI/bge-small-en-v1.5",
+      "mode": "full",
+      "retrieve_k": 24,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "missed": [],
+      "seconds": 22.9
+    },
+    {
+      "embedder": "BAAI/bge-small-en-v1.5",
+      "mode": "full",
+      "retrieve_k": 12,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "missed": [],
+      "seconds": 12.9
+    }
+  ]
+}

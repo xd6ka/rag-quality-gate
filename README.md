@@ -144,6 +144,43 @@ models instead of all three. One question bought four.
 The earlier 36-question fixture lives in `reports/legacy-36q/` and is not comparable with
 these numbers: the set, the labels and the band all changed.
 
+## The embedder is not the lever it looks like
+
+Retrieval only, no model: rank the gold page for the 50 questions that have a
+`source`/`page` label, under two embedders of the same size class (384 dimensions,
+~130 MB) and three configurations. `gate/embedder_ablation.py`, `k=4`:
+
+| embedder | dense top-4 (no reranker) | + cross-encoder, 24 candidates | + cross-encoder, 12 candidates |
+|---|---|---|---|
+| `all-MiniLM-L6-v2` (shipped) | 0.750 hit / 0.558 MRR | 1.000 / 1.000 | **0.900 / 0.900** |
+| `BAAI/bge-small-en-v1.5` | **0.875 / 0.698** | 1.000 / 1.000 | 1.000 / 1.000 |
+
+Read the columns left to right and the claim disappears and comes back. Alone, the
+challenger is better by five questions and +0.14 MRR. With the whole fixture in the
+candidate window, both are perfect — the cross-encoder reads (query, passage) jointly and
+erases the difference. At the pipeline's shipped window of 12 of 24 chunks, the difference
+returns exactly where it matters: 0.900 against 1.000, five questions.
+
+The shape of the error is the more useful finding. MiniLM's ten dense misses are
+`PX-18/24/30/36/48/54-weight` and four pressures — six of one column of a spec table; bge's
+five misses are all `pressure` — the other column of the same table. Neither embedder fails
+to read the document; each conflates one column of a table row with the other. Swapping
+embedders does not fix that, it moves it.
+
+Which is the argument against swapping at all here: `--retrieve-k 24` reaches 1.000/1.000
+with the model already installed, one environment variable, and no re-index; the new
+embedder reaches 1.000/1.000 only after re-embedding every chunk, and it still loses five
+questions at depth 12. The window is the lever, the embedder is a tuning knob with a
+re-indexing bill. The README keeps both because "we tried the better embedder" and "the
+better embedder was not the fix" are different claims, and only the second one is true
+here — with one caveat that belongs next to the number: `bge-small-en-v1.5` is documented
+to want a query instruction prefix (`Represent this sentence for searching relevant
+passages: `), and this pipeline's `embed_query` has no hook for it, so the challenger is
+measured slightly worse than it could be. That cuts both ways: an embedder that needs a
+prompt the pipeline cannot send is an embedder that needs a code change, not a config
+value.
+
+
 ## The gate: a band per metric, not one tolerance
 
 The first version compared every metric against a single tolerance of 0.08. That number is
@@ -303,6 +340,10 @@ sleep or a disconnect, and re-running 60 questions to recover slice 4 is not a p
 - Each comparison rests on one run per side, but the repeat is in the repo: two back-to-back
   depth-24 runs agree on all 60 verdicts, so the depth-12 → depth-24 delta is a config effect
   measured against a zero-noise control, not a comparison of two single samples.
+- The embedder ablation rests on 50 labelled questions and a fixture that is 24 chunks, i.e.
+  one index whose candidate window can hold the whole corpus. On a real corpus the dense
+  stage has to earn its place, and a 0.125 dense hit-rate gap would matter much more than it
+  does here.
 
 ## Reproduce
 
@@ -319,9 +360,13 @@ pytest -q                                # 23 scoring tests, no model, under a s
 ..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --model llama3.2:1b --retrieve-k 24 --out reports\run_llama1b.json --baseline reports\run_3b_2.json
 ..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --kind multihop --k 8 --out reports\multihop_k8.json
 python -m gate.rescore reports\run_1p5b.json --write
+
+# embedder ablation: retrieval only, one subprocess per model, about two minutes
+..\rag-document-assistant\venv\Scripts\python.exe -m gate.embedder_ablation --modes "dense:24,full:24,full:12" --out reports\embedder_ablation.json
 ```
 
 Needs `ollama serve` with the models pulled: `ollama pull qwen2.5:3b qwen2.5:1.5b
 qwen2.5:0.5b llama3.2:1b` (1.9 GB + 986 MB + 397 MB + 1.3 GB; the 0.5B run is four minutes,
 the 3B run twenty-two). `--index` writes the eight PDFs into `corpus/` and embeds them into
-this repo's own `chroma_db`, so the gate never touches the RAG project's collection.
+this repo's own `chroma_db`, so the gate never touches the RAG project's collection. The
+ablation embeds into `chroma_ablation/`, one collection per cell, and needs no model at all.

@@ -17,18 +17,30 @@ CHROMA_PATH = os.getenv("CHROMA_PATH", str(PROJECT_ROOT / "chroma_db"))
 COLLECTION = os.getenv("CHROMA_COLLECTION", "quality_gate")
 
 
-def _prepare(budget: int | None, retrieve_k: int | None, model: str | None = None) -> None:
+def _prepare(
+    budget: int | None,
+    retrieve_k: int | None,
+    model: str | None = None,
+    chroma_path: str | None = None,
+    collection: str | None = None,
+    embedding_model: str | None = None,
+) -> None:
     """Environment must be set before project one's config module is imported."""
     if not RAG_ROOT.exists():
         raise RuntimeError(f"RAG project not found at {RAG_ROOT}; set RAG_ROOT")
-    os.environ["CHROMA_PATH"] = CHROMA_PATH
-    os.environ["CHROMA_COLLECTION"] = COLLECTION
+    os.environ["CHROMA_PATH"] = chroma_path or CHROMA_PATH
+    os.environ["CHROMA_COLLECTION"] = collection or COLLECTION
     if budget is not None:
         os.environ["CONTEXT_BUDGET"] = str(budget)
     if retrieve_k is not None:
         os.environ["RETRIEVE_K"] = str(retrieve_k)
     if model:
         os.environ["LLM_MODEL"] = model
+    if embedding_model:
+        # Only takes effect if project one has not been imported yet: its config
+        # reads EMBEDDING_MODEL at import time. That is why the embedder ablation
+        # runs one subprocess per model instead of flipping a flag in a loop.
+        os.environ["EMBEDDING_MODEL"] = embedding_model
     if str(RAG_ROOT) not in sys.path:
         sys.path.insert(0, str(RAG_ROOT))
 
@@ -39,14 +51,24 @@ class Gate:
     # pipeline's default of 12, four questions had their gold page ranked 13th–16th by
     # the dense stage and never reached the cross-encoder, which would have put them
     # first — a 0.900 → 1.000 difference in hit rate for a one-number change.
-    def __init__(self, *, budget: int | None = 250, retrieve_k: int | None = 24, model: str | None = None):
-        _prepare(budget, retrieve_k, model)
-        from src.config import LLM_MODEL  # noqa: PLC0415
+    def __init__(
+        self,
+        *,
+        budget: int | None = 250,
+        retrieve_k: int | None = 24,
+        model: str | None = None,
+        chroma_path: str | None = None,
+        collection: str | None = None,
+        embedding_model: str | None = None,
+    ):
+        _prepare(budget, retrieve_k, model, chroma_path, collection, embedding_model)
+        from src.config import EMBEDDING_MODEL, LLM_MODEL  # noqa: PLC0415
         from src.generation import answer_question  # noqa: PLC0415
         from src.retrieval import Retriever  # noqa: PLC0415
         from src.store import DocumentStore  # noqa: PLC0415
 
         self.model = LLM_MODEL
+        self.embedding_model = EMBEDDING_MODEL
         self._DocumentStore = DocumentStore
         self._answer_question = answer_question
         self._Retriever = Retriever
@@ -64,6 +86,17 @@ class Gate:
 
     def chunks(self) -> int:
         return self._DocumentStore().count()
+
+    # -- retrieval only -------------------------------------------------------
+    def retrieve(self, question: str, *, k: int = 4, mmr: bool = True, cross_encoder: bool = True) -> list:
+        """The retrieval half of ``ask``, without a model call.
+
+        An embedder ablation needs ranks, not answers, and generating 60 answers
+        per cell would cost hours to change nothing about the number under test.
+        """
+        store = self._DocumentStore()
+        retriever = self._Retriever(store)
+        return retriever.retrieve(question, k=k, rerank=mmr, cross_encoder=cross_encoder)
 
     # -- one question ---------------------------------------------------------
     def ask(self, question: str, *, k: int = 4, rerank: bool = True, max_tokens: int = 96) -> dict:
