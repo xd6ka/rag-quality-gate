@@ -1,0 +1,6 @@
+# Runtime dependencies are project one's (torch, chromadb, sentence-transformers,
+# openai). This repo only needs pytest to test its own scoring code:
+#   python -m venv venv && venv\Scripts\pip install -r requirements.txt
+# and it borrows ..\rag-document-assistant\venv for a real run, the same way
+# rag-service's benchmarks do.
+pytest>=8.0

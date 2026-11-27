@@ -1,0 +1,108 @@
+"""Run the golden set through the pipeline, score it, and compare with a baseline.
+
+    python -m gate.run_eval --index --out reports/run_1.json
+    python -m gate.run_eval --out reports/run_2.json
+    python -m gate.run_eval --out reports/run_3.json --baseline reports/run_1.json
+
+Exit code 1 when a metric drops past the tolerance, which is what makes this usable
+in CI: a regression fails the job instead of landing in a dashboard nobody reads.
+"""
+import argparse
+import json
+import time
+from pathlib import Path
+
+from . import corpus, metrics
+from .pipeline import Gate
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+
+def build_corpus(directory: Path) -> list[Path]:
+    directory.mkdir(parents=True, exist_ok=True)
+    return corpus.write_corpus(directory)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Answer-quality gate for the RAG pipeline")
+    parser.add_argument("--corpus-dir", default=str(PROJECT_ROOT / "corpus"))
+    parser.add_argument("--index", action="store_true", help="write the fixture PDFs and (re)index them")
+    parser.add_argument("--k", type=int, default=4, help="chunks sent to the model")
+    parser.add_argument("--retrieve-k", type=int, default=12, help="candidates pulled before reranking")
+    parser.add_argument("--budget", type=int, default=250, help="characters per context block")
+    parser.add_argument("--max-tokens", type=int, default=96)
+    parser.add_argument("--limit", type=int, default=0, help="stop after N questions (debugging)")
+    parser.add_argument("--kind", default="all", choices=["all", "answerable", "unanswerable", "multihop"])
+    parser.add_argument("--no-rerank", action="store_true")
+    parser.add_argument("--out", default=str(PROJECT_ROOT / "reports" / "run.json"))
+    parser.add_argument("--baseline", default=None, help="earlier report to compare against")
+    parser.add_argument("--tolerance", type=float, default=0.08, help="allowed drop before it counts as a regression")
+    parser.add_argument("--flip-against", default=None, help="earlier report: report per-question flips only")
+    args = parser.parse_args()
+
+    rows = corpus.questions()
+    if args.kind != "all":
+        rows = [row for row in rows if row["kind"] == args.kind]
+    if args.limit:
+        rows = rows[: args.limit]
+
+    gate = Gate(budget=args.budget, retrieve_k=args.retrieve_k)
+    corpus_info = None
+    if args.index:
+        paths = build_corpus(Path(args.corpus_dir))
+        corpus_info = gate.index(Path(args.corpus_dir))
+        print(f"indexed {len(paths)} PDFs -> {corpus_info['chunks_total']} chunks")
+
+    started = time.perf_counter()
+    records = []
+    for number, row in enumerate(rows, start=1):
+        outcome = gate.ask(row["question"], k=args.k, rerank=not args.no_rerank, max_tokens=args.max_tokens)
+        record = metrics.score_record(row, outcome["contexts"], outcome["answer"], args.k)
+        record["retrieve_ms"] = outcome["retrieve_ms"]
+        record["generate_ms"] = outcome["generate_ms"]
+        records.append(record)
+        print(f"[{number:>2}/{len(rows)}] {record['status']:<16} {row['id']:<18} {outcome['generate_ms']:>7.0f} ms  {row['question'][:60]}")
+
+    aggregate = metrics.aggregate(records)
+    report = {
+        "config": {
+            "k": args.k,
+            "retrieve_k": args.retrieve_k,
+            "budget": args.budget,
+            "max_tokens": args.max_tokens,
+            "rerank": not args.no_rerank,
+            "questions": len(rows),
+        },
+        "corpus": corpus_info,
+        "seconds": round(time.perf_counter() - started, 1),
+        "aggregate": aggregate,
+        "records": records,
+    }
+
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"\nwritten {out}  ({report['seconds']} s)")
+    print(json.dumps(aggregate, indent=2))
+
+    if args.flip_against:
+        other = json.loads(Path(args.flip_against).read_text(encoding="utf-8"))
+        flips = metrics.flip_rate(other["records"], records)
+        print(f"\nflips vs {Path(args.flip_against).name}: {flips['count']} ({flips['share']}) {flips['flips']}")
+
+    if args.baseline:
+        baseline = json.loads(Path(args.baseline).read_text(encoding="utf-8"))
+        comparison = metrics.compare(baseline["aggregate"], aggregate, args.tolerance)
+        print(f"\nvs {Path(args.baseline).name} (tolerance {comparison['tolerance']}):")
+        for row in comparison["rows"]:
+            mark = "REGRESSION" if row["regression"] else ""
+            print(f"  {row['metric']:<32} {row['baseline']:.3f} -> {row['current']:.3f}  ({row['delta']:+.3f}) {mark}")
+        print("gate:", "PASS" if comparison["passed"] else "FAIL")
+        out.with_suffix(".compare.json").write_text(json.dumps(comparison, indent=2), encoding="utf-8")
+        return 0 if comparison["passed"] else 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+

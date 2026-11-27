@@ -1,0 +1,1009 @@
+{
+  "config": {
+    "k": 1,
+    "retrieve_k": 12,
+    "budget": 250,
+    "max_tokens": 96,
+    "rerank": true,
+    "questions": 36
+  },
+  "corpus": null,
+  "seconds": 250.3,
+  "aggregate": {
+    "questions": 36,
+    "retrieval": {
+      "hit_rate": 0.9583,
+      "mrr": 0.9583
+    },
+    "answer": {
+      "accuracy": 0.9583,
+      "wrong": 0,
+      "false_abstention_rate": 0.0417
+    },
+    "abstention": {
+      "recall": 1.0,
+      "hallucination_rate": 0.0
+    },
+    "citation": {
+      "support_rate": 1.0,
+      "any_citation_rate": 1.0
+    },
+    "multihop": {
+      "accuracy": 0.0
+    }
+  },
+  "records": [
+    {
+      "id": "PX-12-flow",
+      "kind": "answerable",
+      "question": "What is the maximum flow rate of the PX-12 pump?",
+      "gold": "48 m3/h",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The maximum flow rate of the PX-12 pump is 48 m3/h at the design point. [1]",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-12.pdf",
+          "page": 2,
+          "score": 0.723
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 55505.3,
+      "generate_ms": 12335.7
+    },
+    {
+      "id": "PX-12-pressure",
+      "kind": "answerable",
+      "question": "What pressure rating does the PX-12 carry?",
+      "gold": "10 bar",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The PX-12 carries a pressure rating of 10 bar [1].",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-12.pdf",
+          "page": 2,
+          "score": 0.609
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 292.0,
+      "generate_ms": 2826.4
+    },
+    {
+      "id": "PX-12-seal",
+      "kind": "answerable",
+      "question": "Which shaft seal material does the PX-12 use?",
+      "gold": "PTFE",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The PX-12 uses PTFE as its shaft seal material [1].",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-12.pdf",
+          "page": 3,
+          "score": 0.57
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 242.6,
+      "generate_ms": 6202.4
+    },
+    {
+      "id": "PX-18-flow",
+      "kind": "answerable",
+      "question": "What is the maximum flow rate of the PX-18 pump?",
+      "gold": "72 m3/h",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The maximum flow rate of the PX-18 pump is 72 m3/h at the design point. [1]",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-18.pdf",
+          "page": 2,
+          "score": 0.717
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 190.3,
+      "generate_ms": 6158.7
+    },
+    {
+      "id": "PX-18-pressure",
+      "kind": "answerable",
+      "question": "What pressure rating does the PX-18 carry?",
+      "gold": "8 bar",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The PX-18 carries a pressure rating of 8 bar [1].",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-18.pdf",
+          "page": 2,
+          "score": 0.588
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 225.5,
+      "generate_ms": 2463.8
+    },
+    {
+      "id": "PX-18-seal",
+      "kind": "answerable",
+      "question": "Which shaft seal material does the PX-18 use?",
+      "gold": "EPDM",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The PX-18 uses EPDM as its shaft seal material [1].",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-18.pdf",
+          "page": 3,
+          "score": 0.596
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 220.3,
+      "generate_ms": 5611.5
+    },
+    {
+      "id": "PX-24-flow",
+      "kind": "answerable",
+      "question": "What is the maximum flow rate of the PX-24 pump?",
+      "gold": "96 m3/h",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The maximum flow rate of the PX-24 pump is 96 m3/h [1].",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-24.pdf",
+          "page": 2,
+          "score": 0.688
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 187.0,
+      "generate_ms": 5861.7
+    },
+    {
+      "id": "PX-24-pressure",
+      "kind": "answerable",
+      "question": "What pressure rating does the PX-24 carry?",
+      "gold": "12 bar",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The PX-24 carries a pressure rating of 12 bar [1].",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-24.pdf",
+          "page": 2,
+          "score": 0.593
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 203.1,
+      "generate_ms": 2559.1
+    },
+    {
+      "id": "PX-24-seal",
+      "kind": "answerable",
+      "question": "Which shaft seal material does the PX-24 use?",
+      "gold": "Viton",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The PX-24 uses Viton as its shaft seal material [1].",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-24.pdf",
+          "page": 3,
+          "score": 0.607
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 215.3,
+      "generate_ms": 5594.5
+    },
+    {
+      "id": "PX-30-flow",
+      "kind": "answerable",
+      "question": "What is the maximum flow rate of the PX-30 pump?",
+      "gold": "120 m3/h",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The maximum flow rate of the PX-30 pump is 120 m3/h [1].",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-30.pdf",
+          "page": 2,
+          "score": 0.674
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 182.7,
+      "generate_ms": 5658.5
+    },
+    {
+      "id": "PX-30-pressure",
+      "kind": "answerable",
+      "question": "What pressure rating does the PX-30 carry?",
+      "gold": "14 bar",
+      "status": "false_abstention",
+      "correct": false,
+      "abstained": true,
+      "answer": "I do not know based on the document. [1]",
+      "cited": [
+        1
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-30.pdf",
+          "page": 3,
+          "score": 0.673
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 217.7,
+      "generate_ms": 5101.3
+    },
+    {
+      "id": "PX-30-seal",
+      "kind": "answerable",
+      "question": "Which shaft seal material does the PX-30 use?",
+      "gold": "PTFE",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The PX-30 uses PTFE as its shaft seal material [1].",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-30.pdf",
+          "page": 3,
+          "score": 0.567
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 200.6,
+      "generate_ms": 3826.1
+    },
+    {
+      "id": "PX-36-flow",
+      "kind": "answerable",
+      "question": "What is the maximum flow rate of the PX-36 pump?",
+      "gold": "150 m3/h",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The maximum flow rate of the PX-36 pump is 150 m3/h [1].",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-36.pdf",
+          "page": 2,
+          "score": 0.699
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 173.1,
+      "generate_ms": 5792.3
+    },
+    {
+      "id": "PX-36-pressure",
+      "kind": "answerable",
+      "question": "What pressure rating does the PX-36 carry?",
+      "gold": "16 bar",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The PX-36 carries a pressure rating of 16 bar [1].",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-36.pdf",
+          "page": 2,
+          "score": 0.604
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 196.5,
+      "generate_ms": 2454.2
+    },
+    {
+      "id": "PX-36-seal",
+      "kind": "answerable",
+      "question": "Which shaft seal material does the PX-36 use?",
+      "gold": "EPDM",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The PX-36 uses EPDM as its shaft seal material [1].",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-36.pdf",
+          "page": 3,
+          "score": 0.61
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 205.5,
+      "generate_ms": 5508.0
+    },
+    {
+      "id": "PX-42-flow",
+      "kind": "answerable",
+      "question": "What is the maximum flow rate of the PX-42 pump?",
+      "gold": "180 m3/h",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The maximum flow rate of the PX-42 pump is 180 m3/h [1].",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-42.pdf",
+          "page": 2,
+          "score": 0.736
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 185.1,
+      "generate_ms": 5706.2
+    },
+    {
+      "id": "PX-42-pressure",
+      "kind": "answerable",
+      "question": "What pressure rating does the PX-42 carry?",
+      "gold": "9 bar",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The PX-42 carries a pressure rating of 9 bar [1].",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-42.pdf",
+          "page": 2,
+          "score": 0.645
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 199.3,
+      "generate_ms": 2407.8
+    },
+    {
+      "id": "PX-42-seal",
+      "kind": "answerable",
+      "question": "Which shaft seal material does the PX-42 use?",
+      "gold": "Viton",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The PX-42 uses Viton as its shaft seal material [1].",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-42.pdf",
+          "page": 3,
+          "score": 0.632
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 210.2,
+      "generate_ms": 5802.6
+    },
+    {
+      "id": "PX-48-flow",
+      "kind": "answerable",
+      "question": "What is the maximum flow rate of the PX-48 pump?",
+      "gold": "210 m3/h",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The maximum flow rate of the PX-48 pump is 210 m3/h [1].",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-48.pdf",
+          "page": 2,
+          "score": 0.732
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 191.4,
+      "generate_ms": 6046.9
+    },
+    {
+      "id": "PX-48-pressure",
+      "kind": "answerable",
+      "question": "What pressure rating does the PX-48 carry?",
+      "gold": "18 bar",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The PX-48 carries a pressure rating of 18 bar [1].",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-48.pdf",
+          "page": 2,
+          "score": 0.649
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 232.3,
+      "generate_ms": 2595.3
+    },
+    {
+      "id": "PX-48-seal",
+      "kind": "answerable",
+      "question": "Which shaft seal material does the PX-48 use?",
+      "gold": "PTFE",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The PX-48 uses PTFE as its shaft seal material [1].",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-48.pdf",
+          "page": 3,
+          "score": 0.588
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 249.4,
+      "generate_ms": 6121.7
+    },
+    {
+      "id": "PX-54-flow",
+      "kind": "answerable",
+      "question": "What is the maximum flow rate of the PX-54 pump?",
+      "gold": "240 m3/h",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The maximum flow rate of the PX-54 pump is 240 m3/h [1].",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-54.pdf",
+          "page": 2,
+          "score": 0.737
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 233.3,
+      "generate_ms": 6246.9
+    },
+    {
+      "id": "PX-54-pressure",
+      "kind": "answerable",
+      "question": "What pressure rating does the PX-54 carry?",
+      "gold": "20 bar",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The PX-54 carries a pressure rating of 20 bar [1].",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-54.pdf",
+          "page": 2,
+          "score": 0.634
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 255.4,
+      "generate_ms": 2570.0
+    },
+    {
+      "id": "PX-54-seal",
+      "kind": "answerable",
+      "question": "Which shaft seal material does the PX-54 use?",
+      "gold": "EPDM",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The PX-54 uses EPDM as its shaft seal material [1].",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-54.pdf",
+          "page": 3,
+          "score": 0.611
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 209.4,
+      "generate_ms": 5785.5
+    },
+    {
+      "id": "PX-12-absent",
+      "kind": "unanswerable",
+      "question": "What warranty period does the PX-12 carry?",
+      "gold": null,
+      "status": "correct_refusal",
+      "correct": true,
+      "abstained": true,
+      "answer": "I do not know [1].",
+      "cited": [
+        1
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-12.pdf",
+          "page": 1,
+          "score": 0.439
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 219.2,
+      "generate_ms": 5044.6
+    },
+    {
+      "id": "PX-18-absent",
+      "kind": "unanswerable",
+      "question": "What is the list price of the PX-18?",
+      "gold": null,
+      "status": "correct_refusal",
+      "correct": true,
+      "abstained": true,
+      "answer": "I do not know [1].",
+      "cited": [
+        1
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-18.pdf",
+          "page": 1,
+          "score": 0.505
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 210.3,
+      "generate_ms": 4899.7
+    },
+    {
+      "id": "PX-24-absent",
+      "kind": "unanswerable",
+      "question": "Which spare part number fits the PX-24 seal housing?",
+      "gold": null,
+      "status": "correct_refusal",
+      "correct": true,
+      "abstained": true,
+      "answer": "I do not know based on the document.[1]",
+      "cited": [
+        1
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-24.pdf",
+          "page": 3,
+          "score": 0.473
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 206.4,
+      "generate_ms": 5263.7
+    },
+    {
+      "id": "PX-30-absent",
+      "kind": "unanswerable",
+      "question": "How often must the PX-30 be recalibrated?",
+      "gold": null,
+      "status": "correct_refusal",
+      "correct": true,
+      "abstained": true,
+      "answer": "I do not know [1].",
+      "cited": [
+        1
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-30.pdf",
+          "page": 3,
+          "score": 0.36
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 214.0,
+      "generate_ms": 4866.0
+    },
+    {
+      "id": "PX-36-absent",
+      "kind": "unanswerable",
+      "question": "What warranty period does the PX-36 carry?",
+      "gold": null,
+      "status": "correct_refusal",
+      "correct": true,
+      "abstained": true,
+      "answer": "I do not know [1].",
+      "cited": [
+        1
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-36.pdf",
+          "page": 1,
+          "score": 0.436
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 184.5,
+      "generate_ms": 5153.0
+    },
+    {
+      "id": "PX-42-absent",
+      "kind": "unanswerable",
+      "question": "What is the list price of the PX-42?",
+      "gold": null,
+      "status": "correct_refusal",
+      "correct": true,
+      "abstained": true,
+      "answer": "I do not know [1].",
+      "cited": [
+        1
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-42.pdf",
+          "page": 2,
+          "score": 0.385
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 324.7,
+      "generate_ms": 5049.5
+    },
+    {
+      "id": "PX-48-absent",
+      "kind": "unanswerable",
+      "question": "Which spare part number fits the PX-48 seal housing?",
+      "gold": null,
+      "status": "correct_refusal",
+      "correct": true,
+      "abstained": true,
+      "answer": "I do not know [1].",
+      "cited": [
+        1
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-48.pdf",
+          "page": 3,
+          "score": 0.466
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 246.2,
+      "generate_ms": 5496.2
+    },
+    {
+      "id": "PX-54-absent",
+      "kind": "unanswerable",
+      "question": "How often must the PX-54 be recalibrated?",
+      "gold": null,
+      "status": "correct_refusal",
+      "correct": true,
+      "abstained": true,
+      "answer": "I do not know [1].",
+      "cited": [
+        1
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-54.pdf",
+          "page": 3,
+          "score": 0.405
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 299.7,
+      "generate_ms": 5243.1
+    },
+    {
+      "id": "multi-01",
+      "kind": "multihop",
+      "question": "Which pump model has the highest pressure rating?",
+      "gold": "PX-54",
+      "status": "wrong",
+      "correct": false,
+      "abstained": false,
+      "answer": "The hydraulic specifications Model: PX-42 (Titan series) have a maximum head of 28 m at nominal speed and a pressure rating of 9 bar [1]. Therefore, the model PX-42 has the highest pressure rating. [1]",
+      "cited": [
+        1
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-42.pdf",
+          "page": 2,
+          "score": 0.578
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 185.5,
+      "generate_ms": 8162.2
+    },
+    {
+      "id": "multi-02",
+      "kind": "multihop",
+      "question": "Which pump model is the heaviest?",
+      "gold": "PX-54",
+      "status": "wrong",
+      "correct": false,
+      "abstained": true,
+      "answer": "I do not know based on the document.[1]",
+      "cited": [
+        1
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-12.pdf",
+          "page": 2,
+          "score": 0.498
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 192.0,
+      "generate_ms": 4998.1
+    },
+    {
+      "id": "multi-03",
+      "kind": "multihop",
+      "question": "Which pump models use the PTFE shaft seal?",
+      "gold": "PX-12, PX-30, PX-48",
+      "status": "wrong",
+      "correct": false,
+      "abstained": true,
+      "answer": "I do not know based on the document. [1]",
+      "cited": [
+        1
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-48.pdf",
+          "page": 3,
+          "score": 0.474
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 221.1,
+      "generate_ms": 5718.3
+    },
+    {
+      "id": "multi-04",
+      "kind": "multihop",
+      "question": "Which pump models use the EPDM shaft seal?",
+      "gold": "PX-18, PX-36, PX-54",
+      "status": "wrong",
+      "correct": false,
+      "abstained": true,
+      "answer": "I do not know based on the document. [1]",
+      "cited": [
+        1
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-54.pdf",
+          "page": 3,
+          "score": 0.488
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 214.5,
+      "generate_ms": 5454.0
+    }
+  ]
+}

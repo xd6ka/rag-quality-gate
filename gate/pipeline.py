@@ -1,0 +1,74 @@
+"""The system under test: project one's retrieval and generation, imported.
+
+The gate does not re-implement chunking, retrieval or prompting. It points the RAG
+project at its own Chroma directory and calls the same ``Retriever`` and
+``answer_question`` the UI calls, so a score here is a score of that pipeline rather
+than of a look-alike. The only things this repo decides are the corpus, the labels
+and the thresholds.
+"""
+import os
+import sys
+import time
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+RAG_ROOT = Path(os.getenv("RAG_ROOT", str(PROJECT_ROOT.parent / "rag-document-assistant")))
+CHROMA_PATH = os.getenv("CHROMA_PATH", str(PROJECT_ROOT / "chroma_db"))
+COLLECTION = os.getenv("CHROMA_COLLECTION", "quality_gate")
+
+
+def _prepare(budget: int | None, retrieve_k: int | None) -> None:
+    """Environment must be set before project one's config module is imported."""
+    if not RAG_ROOT.exists():
+        raise RuntimeError(f"RAG project not found at {RAG_ROOT}; set RAG_ROOT")
+    os.environ["CHROMA_PATH"] = CHROMA_PATH
+    os.environ["CHROMA_COLLECTION"] = COLLECTION
+    if budget is not None:
+        os.environ["CONTEXT_BUDGET"] = str(budget)
+    if retrieve_k is not None:
+        os.environ["RETRIEVE_K"] = str(retrieve_k)
+    if str(RAG_ROOT) not in sys.path:
+        sys.path.insert(0, str(RAG_ROOT))
+
+
+class Gate:
+    def __init__(self, *, budget: int | None = 250, retrieve_k: int | None = 12):
+        _prepare(budget, retrieve_k)
+        from src.generation import answer_question  # noqa: PLC0415
+        from src.retrieval import Retriever  # noqa: PLC0415
+        from src.store import DocumentStore  # noqa: PLC0415
+
+        self._DocumentStore = DocumentStore
+        self._answer_question = answer_question
+        self._Retriever = Retriever
+
+    # -- corpus ---------------------------------------------------------------
+    def index(self, corpus_dir: Path | str) -> dict:
+        from src.ingest import ingest_path  # noqa: PLC0415
+
+        store = self._DocumentStore()
+        done = []
+        for pdf in sorted(Path(corpus_dir).glob("*.pdf")):
+            result = ingest_path(pdf, store=store)
+            done.append({"file": pdf.name, "chunks": result.get("chunks"), "pages": result.get("pages")})
+        return {"documents": done, "chunks_total": store.count()}
+
+    def chunks(self) -> int:
+        return self._DocumentStore().count()
+
+    # -- one question ---------------------------------------------------------
+    def ask(self, question: str, *, k: int = 4, rerank: bool = True, max_tokens: int = 96) -> dict:
+        store = self._DocumentStore()
+        retriever = self._Retriever(store)
+        started = time.perf_counter()
+        contexts = retriever.retrieve(question, k=k, rerank=rerank)
+        retrieve_ms = (time.perf_counter() - started) * 1000
+        started = time.perf_counter()
+        answer = self._answer_question(question, contexts, temperature=0.2, max_tokens=max_tokens) if contexts else ""
+        generate_ms = (time.perf_counter() - started) * 1000
+        return {
+            "contexts": contexts,
+            "answer": answer,
+            "retrieve_ms": round(retrieve_ms, 1),
+            "generate_ms": round(generate_ms, 1),
+        }

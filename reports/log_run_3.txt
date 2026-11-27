@@ -1,0 +1,80 @@
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1438.89it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 105/105 [00:00<00:00, 1506.26it/s]
+[ 1/36] correct          PX-12-flow           12336 ms  What is the maximum flow rate of the PX-12 pump?
+[ 2/36] correct          PX-12-pressure        2826 ms  What pressure rating does the PX-12 carry?
+[ 3/36] correct          PX-12-seal            6202 ms  Which shaft seal material does the PX-12 use?
+[ 4/36] correct          PX-18-flow            6159 ms  What is the maximum flow rate of the PX-18 pump?
+[ 5/36] correct          PX-18-pressure        2464 ms  What pressure rating does the PX-18 carry?
+[ 6/36] correct          PX-18-seal            5612 ms  Which shaft seal material does the PX-18 use?
+[ 7/36] correct          PX-24-flow            5862 ms  What is the maximum flow rate of the PX-24 pump?
+[ 8/36] correct          PX-24-pressure        2559 ms  What pressure rating does the PX-24 carry?
+[ 9/36] correct          PX-24-seal            5594 ms  Which shaft seal material does the PX-24 use?
+[10/36] correct          PX-30-flow            5658 ms  What is the maximum flow rate of the PX-30 pump?
+[11/36] false_abstention PX-30-pressure        5101 ms  What pressure rating does the PX-30 carry?
+[12/36] correct          PX-30-seal            3826 ms  Which shaft seal material does the PX-30 use?
+[13/36] correct          PX-36-flow            5792 ms  What is the maximum flow rate of the PX-36 pump?
+[14/36] correct          PX-36-pressure        2454 ms  What pressure rating does the PX-36 carry?
+[15/36] correct          PX-36-seal            5508 ms  Which shaft seal material does the PX-36 use?
+[16/36] correct          PX-42-flow            5706 ms  What is the maximum flow rate of the PX-42 pump?
+[17/36] correct          PX-42-pressure        2408 ms  What pressure rating does the PX-42 carry?
+[18/36] correct          PX-42-seal            5803 ms  Which shaft seal material does the PX-42 use?
+[19/36] correct          PX-48-flow            6047 ms  What is the maximum flow rate of the PX-48 pump?
+[20/36] correct          PX-48-pressure        2595 ms  What pressure rating does the PX-48 carry?
+[21/36] correct          PX-48-seal            6122 ms  Which shaft seal material does the PX-48 use?
+[22/36] correct          PX-54-flow            6247 ms  What is the maximum flow rate of the PX-54 pump?
+[23/36] correct          PX-54-pressure        2570 ms  What pressure rating does the PX-54 carry?
+[24/36] correct          PX-54-seal            5786 ms  Which shaft seal material does the PX-54 use?
+[25/36] correct_refusal  PX-12-absent          5045 ms  What warranty period does the PX-12 carry?
+[26/36] correct_refusal  PX-18-absent          4900 ms  What is the list price of the PX-18?
+[27/36] correct_refusal  PX-24-absent          5264 ms  Which spare part number fits the PX-24 seal housing?
+[28/36] correct_refusal  PX-30-absent          4866 ms  How often must the PX-30 be recalibrated?
+[29/36] correct_refusal  PX-36-absent          5153 ms  What warranty period does the PX-36 carry?
+[30/36] correct_refusal  PX-42-absent          5050 ms  What is the list price of the PX-42?
+[31/36] correct_refusal  PX-48-absent          5496 ms  Which spare part number fits the PX-48 seal housing?
+[32/36] correct_refusal  PX-54-absent          5243 ms  How often must the PX-54 be recalibrated?
+[33/36] wrong            multi-01              8162 ms  Which pump model has the highest pressure rating?
+[34/36] wrong            multi-02              4998 ms  Which pump model is the heaviest?
+[35/36] wrong            multi-03              5718 ms  Which pump models use the PTFE shaft seal?
+[36/36] wrong            multi-04              5454 ms  Which pump models use the EPDM shaft seal?
+
+written reports\run_3.json  (250.3 s)
+{
+  "questions": 36,
+  "retrieval": {
+    "hit_rate": 0.9583,
+    "mrr": 0.9583
+  },
+  "answer": {
+    "accuracy": 0.9583,
+    "wrong": 0,
+    "false_abstention_rate": 0.0417
+  },
+  "abstention": {
+    "recall": 1.0,
+    "hallucination_rate": 0.0
+  },
+  "citation": {
+    "support_rate": 1.0,
+    "any_citation_rate": 1.0
+  },
+  "multihop": {
+    "accuracy": 0.0
+  }
+}
+
+vs run_1.json (tolerance 0.08):
+  retrieval.hit_rate               0.958 -> 0.958  (+0.000) 
+  retrieval.mrr                    0.958 -> 0.958  (+0.000) 
+  answer.accuracy                  0.958 -> 0.958  (+0.000) 
+  answer.false_abstention_rate     0.000 -> 0.042  (+0.042) 
+  abstention.recall                0.750 -> 1.000  (+0.250) 
+  abstention.hallucination_rate    0.250 -> 0.000  (-0.250) REGRESSION
+  citation.support_rate            1.000 -> 1.000  (+0.000) 
+  citation.any_citation_rate       1.000 -> 1.000  (+0.000) 
+  multihop.accuracy                0.500 -> 0.000  (-0.500) REGRESSION
+gate: FAIL

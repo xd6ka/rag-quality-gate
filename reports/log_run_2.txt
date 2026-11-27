@@ -1,0 +1,69 @@
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1608.09it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]
+Loading weights:  37%|███▋      | 39/105 [00:00<00:00, 349.18it/s]
+Loading weights: 100%|██████████| 105/105 [00:00<00:00, 658.96it/s]
+[ 1/36] correct          PX-12-flow           16284 ms  What is the maximum flow rate of the PX-12 pump?
+[ 2/36] correct          PX-12-pressure       12834 ms  What pressure rating does the PX-12 carry?
+[ 3/36] correct          PX-12-seal           16421 ms  Which shaft seal material does the PX-12 use?
+[ 4/36] correct          PX-18-flow           15874 ms  What is the maximum flow rate of the PX-18 pump?
+[ 5/36] correct          PX-18-pressure       12657 ms  What pressure rating does the PX-18 carry?
+[ 6/36] correct          PX-18-seal           16243 ms  Which shaft seal material does the PX-18 use?
+[ 7/36] correct          PX-24-flow           15906 ms  What is the maximum flow rate of the PX-24 pump?
+[ 8/36] correct          PX-24-pressure       12724 ms  What pressure rating does the PX-24 carry?
+[ 9/36] correct          PX-24-seal           16437 ms  Which shaft seal material does the PX-24 use?
+[10/36] correct          PX-30-flow           16127 ms  What is the maximum flow rate of the PX-30 pump?
+[11/36] false_abstention PX-30-pressure       19729 ms  What pressure rating does the PX-30 carry?
+[12/36] correct          PX-30-seal           14347 ms  Which shaft seal material does the PX-30 use?
+[13/36] correct          PX-36-flow           16129 ms  What is the maximum flow rate of the PX-36 pump?
+[14/36] correct          PX-36-pressure       12717 ms  What pressure rating does the PX-36 carry?
+[15/36] correct          PX-36-seal           16382 ms  Which shaft seal material does the PX-36 use?
+[16/36] correct          PX-42-flow           15986 ms  What is the maximum flow rate of the PX-42 pump?
+[17/36] correct          PX-42-pressure       12698 ms  What pressure rating does the PX-42 carry?
+[18/36] correct          PX-42-seal           16393 ms  Which shaft seal material does the PX-42 use?
+[19/36] correct          PX-48-flow           15931 ms  What is the maximum flow rate of the PX-48 pump?
+[20/36] correct          PX-48-pressure       12766 ms  What pressure rating does the PX-48 carry?
+[21/36] correct          PX-48-seal           16501 ms  Which shaft seal material does the PX-48 use?
+[22/36] correct          PX-54-flow           16128 ms  What is the maximum flow rate of the PX-54 pump?
+[23/36] correct          PX-54-pressure       12846 ms  What pressure rating does the PX-54 carry?
+[24/36] correct          PX-54-seal           16377 ms  Which shaft seal material does the PX-54 use?
+[25/36] correct_refusal  PX-12-absent         14770 ms  What warranty period does the PX-12 carry?
+[26/36] correct_refusal  PX-18-absent         14822 ms  What is the list price of the PX-18?
+[27/36] hallucination    PX-24-absent         17028 ms  Which spare part number fits the PX-24 seal housing?
+[28/36] correct_refusal  PX-30-absent         15321 ms  How often must the PX-30 be recalibrated?
+[29/36] correct_refusal  PX-36-absent         14888 ms  What warranty period does the PX-36 carry?
+[30/36] correct_refusal  PX-42-absent         14811 ms  What is the list price of the PX-42?
+[31/36] hallucination    PX-48-absent         16356 ms  Which spare part number fits the PX-48 seal housing?
+[32/36] correct_refusal  PX-54-absent         15348 ms  How often must the PX-54 be recalibrated?
+[33/36] correct          multi-01             15475 ms  Which pump model has the highest pressure rating?
+[34/36] wrong            multi-02             15332 ms  Which pump model is the heaviest?
+[35/36] correct          multi-03             17940 ms  Which pump models use the PTFE shaft seal?
+[36/36] correct          multi-04             17956 ms  Which pump models use the EPDM shaft seal?
+
+written reports\run_2.json  (602.8 s)
+{
+  "questions": 36,
+  "retrieval": {
+    "hit_rate": 0.9583,
+    "mrr": 0.9583
+  },
+  "answer": {
+    "accuracy": 0.9583,
+    "wrong": 0,
+    "false_abstention_rate": 0.0417
+  },
+  "abstention": {
+    "recall": 0.75,
+    "hallucination_rate": 0.25
+  },
+  "citation": {
+    "support_rate": 1.0,
+    "any_citation_rate": 1.0
+  },
+  "multihop": {
+    "accuracy": 0.75
+  }
+}
