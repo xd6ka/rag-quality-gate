@@ -1,9 +1,10 @@
 name: tests
 
-# 18 scoring tests: gold matching, abstention detection, citation support, the
-# arithmetic of the aggregate, and the gate's own direction handling. They need
-# pytest only — the fixture PDFs, the embeddings and the 3B model are not involved,
-# which is the point of scoring code separated from the system under test.
+# Scoring tests: gold matching, abstention detection, citation support, the arithmetic of
+# the aggregate, the gate's own direction handling, and the two verdicts that the committed
+# reports must reproduce. They need pytest only — the fixture PDFs, the embeddings and the
+# 3B model are not involved, which is the point of scoring code separated from the system
+# under test.
 on:
   push:
     branches: [main]
@@ -23,3 +24,12 @@ jobs:
           pip install -r requirements.txt
       - name: Run the tests
         run: python -m pytest -q
+      - name: Gate the committed reports
+        # No model, no GPU: the gate's job is the decision, and the decisions are
+        # reproducible from the reports in the repo. Two must pass, one must fail.
+        run: |
+          python -m gate.compare reports/run_3b_1.json reports/run_3b_2.json
+          python -m gate.compare reports/run_3b_2.json reports/run_3b_3.json
+          if python -m gate.compare reports/run_3b_2.json reports/run_1p5b.json; then
+            echo "the 1.5B run was expected to fail the gate"; exit 1
+          fi

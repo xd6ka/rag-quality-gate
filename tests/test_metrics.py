@@ -267,3 +267,39 @@ def test_corpus_pdfs_are_deterministic(tmp_path):
     for left, right in zip(first, second):
         assert left.read_bytes() == right.read_bytes()
 
+
+def test_committed_reports_reproduce_the_two_verdicts():
+    """The gate's own decisions are part of the deliverable, so they are pinned.
+
+    Two committed runs, two answers that a reader can check against the README: the
+    deeper-recall run must pass against its predecessor, and the 1.5B run must fail on
+    citation. If a scorer change or an edited report moves either verdict, this fails
+    before the badge does.
+    """
+    import json
+    from pathlib import Path
+
+    reports = Path(__file__).resolve().parents[1] / "reports"
+    load = lambda name: json.loads((reports / name).read_text(encoding="utf-8"))  # noqa: E731
+
+    baseline, deeper, smaller = (load(name) for name in
+                                 ("run_3b_1.json", "run_3b_2.json", "run_1p5b.json"))
+
+    improved = metrics.compare(baseline["aggregate"], deeper["aggregate"],
+                               band=metrics.band(baseline["records"]))
+    assert improved["passed"] is True
+    assert improved["regressions"] == []
+    assert improved["improvements"] == ["retrieval.hit_rate", "retrieval.mrr",
+                                        "answer.accuracy", "answer.false_abstention_rate"]
+
+    smaller_model = metrics.compare(deeper["aggregate"], smaller["aggregate"],
+                                    band=metrics.band(deeper["records"]))
+    assert smaller_model["passed"] is False
+    assert smaller_model["regressions"] == ["citation.support_rate", "citation.any_citation_rate"]
+
+    # 40 answerable questions in both runs, and the accuracy does not move: the whole
+    # point is that the smaller model is not worse at answering, only at sourcing.
+    assert deeper["aggregate"]["answer"]["accuracy"] == smaller["aggregate"]["answer"]["accuracy"] == 1.0
+    assert smaller["aggregate"]["citation"]["support_rate"] == pytest.approx(0.55)
+
+

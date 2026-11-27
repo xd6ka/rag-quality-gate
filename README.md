@@ -81,22 +81,31 @@ reranking plus MMR, `qwen2.5:3b` on CPU, `temperature 0.2`, 60 questions. `depth
 pipeline's own default; `depth 24` is the same run with `--retrieve-k 24`. `1.5b` is the same
 configuration as `depth 24` with the 986 MB model.
 
-| metric | depth 12 (3B) | depth 24 (3B) | `1.5b` |
-|---|---|---|---|
-| retrieval hit rate (gold page in context) | 0.900 | **1.000** | 1.000 |
-| retrieval MRR | 0.900 | **1.000** | 1.000 |
-| answer accuracy (40 answerable) | 0.900 | **1.000** | 1.000 |
-| false abstention on answerable | 0.100 | **0.000** | 0.000 |
-| abstention recall (10 unanswerable) | 0.700 | 0.700 | **0.900** |
-| hallucination rate (answered anyway) | 0.300 | 0.300 | **0.100** |
-| citation support (cited the gold page) | 1.000 | 1.000 | **0.550** |
-| any citation at all | 1.000 | 1.000 | **0.575** |
-| multi-hop accuracy (10) | 0.600 | 0.500 | 0.500 |
-| wall clock | 1319.8 s | 1362.6 s | 787.0 s |
+| metric | depth 12 (3B) | depth 24 (3B) | depth 24 repeat | `1.5b` |
+|---|---|---|---|---|
+| retrieval hit rate (gold page in context) | 0.900 | **1.000** | 1.000 | 1.000 |
+| retrieval MRR | 0.900 | **1.000** | 1.000 | 1.000 |
+| answer accuracy (40 answerable) | 0.900 | **1.000** | 1.000 | 1.000 |
+| false abstention on answerable | 0.100 | **0.000** | 0.000 | 0.000 |
+| abstention recall (10 unanswerable) | 0.700 | 0.700 | 0.700 | **0.900** |
+| hallucination rate (answered anyway) | 0.300 | 0.300 | 0.300 | **0.100** |
+| citation support (cited the gold page) | 1.000 | 1.000 | 1.000 | **0.550** |
+| any citation at all | 1.000 | 1.000 | 1.000 | **0.575** |
+| multi-hop accuracy (10) | 0.600 | 0.500 | 0.500 | 0.500 |
+| wall clock | 1319.8 s | 1362.6 s | 1344.8 s | 787.0 s |
 
-Reports committed: `run_3b_1.json`, `run_3b_2.json`, `run_1p5b.json`, `multihop_k8.json`,
-and the comparisons `run_3b_2.compare.json`, `run_1p5b.compare.json`. `citation.support_rate`
-is conditional on being correct — "when it was right, did it say where the fact lives".
+Reports committed: `run_3b_1.json`, `run_3b_2.json`, `run_3b_3.json`, `run_1p5b.json`,
+`multihop_k8.json`, and the comparisons `run_3b_2.compare.json`, `run_3b_3.compare.json`,
+`run_1p5b.compare.json`. `citation.support_rate` is conditional on being correct — "when it
+was right, did it say where the fact lives".
+
+**The repeat run reproduced all sixty verdicts.** `run_3b_3.json` is the same command as
+`run_3b_2`, four slices later, and `run_3b_3.compare.json` reports **0 flips**: same
+answers, same ranks, same citations. On this machine and this prompt, decoding is
+deterministic enough that the fixture has no sampling noise to measure — which turns the
+multi-hop 0.600 → 0.500 loss into a real effect rather than a coin toss: the deeper recall
+changes which four blocks reach the model, and `multi-05` then names two of three PTFE
+models instead of all three. One question bought four.
 
 The earlier 36-question fixture lives in `reports/legacy-36q/` and is not comparable with
 these numbers: the set, the labels and the band all changed.
@@ -118,11 +127,15 @@ questions:
 | `citation.support_rate` / `any_citation_rate` | 40 correct / 40 answered | 0.056 |
 | `multihop.accuracy` | 10 | 0.200 |
 
-Two questions, not one: a same-configuration rerun of the earlier 36-question set flipped
-exactly one question (`multi-03`), and a metric that moves by a single question is inside
-its own noise. With the band, the noisy comparison reads honestly — the depth-12 → depth-24
-run *loses* one multi-hop question (0.600 → 0.500, band 0.200) while gaining four answerable
-ones, and the gate prints that line as noise rather than a regression:
+Two questions, not one: the measured run-to-run noise on this fixture is **0 of 60** (the
+depth-24 pair is identical verdict by verdict), and the earlier 36-question configuration
+flipped one question. So two is not "the noise level" — it is deliberately wider than the
+noise this machine produces, because a rerun on another laptop, or a model swap with
+`temperature 0.2`, is not the same experiment as two back-to-back runs, and a band that
+only covers back-to-back runs would be a band that pretends to know more than it does.
+With it, the noisy comparison reads honestly — the depth-12 → depth-24 run *loses* one
+multi-hop question (0.600 → 0.500, band 0.200) while gaining four answerable ones, and the
+gate prints that line as noise inside the band rather than a regression:
 
 ```
 vs run_3b_1.json (band = 2.0 questions of each metric's resolution):
@@ -252,17 +265,16 @@ sleep or a disconnect, and re-running 60 questions to recover slice 4 is not a p
 - One machine, no GPU, English corpus, `temperature 0.2` fixed. Two model sizes were compared
   (1.5B and 3B, both `qwen2.5`, Q4_K_M); nothing here measures a hosted 70B model, another
   family, another quantisation or a multilingual corpus.
-- Each comparison rests on one run per side, and the two 3B runs are also the only repeat
-  measurement: the depth-12 → depth-24 pair changed five verdicts, four of them by design and
-  one (`multi-05`) by sampling. A same-configuration rerun at 60 questions would separate
-  those two causes, and has not been done.
+- Each comparison rests on one run per side, but the repeat is in the repo: two back-to-back
+  depth-24 runs agree on all 60 verdicts, so the depth-12 → depth-24 delta is a config effect
+  measured against a zero-noise control, not a comparison of two single samples.
 
 ## Reproduce
 
 ```bash
 python -m venv venv && venv\Scripts\activate
 pip install -r requirements.txt          # pytest only; the system under test is the RAG project's
-pytest -q                                # 21 scoring tests, no model, under a second
+pytest -q                                # 22 scoring tests, no model, under a second
 
 # real runs borrow the RAG project's interpreter (torch, chromadb, sentence-transformers)
 ..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --index --out reports\run_3b_1.json
