@@ -303,3 +303,27 @@ def test_committed_reports_reproduce_the_two_verdicts():
     assert smaller["aggregate"]["citation"]["support_rate"] == pytest.approx(0.55)
 
 
+def test_the_two_small_models_fail_in_opposite_directions():
+    """The size ladder is the finding, so its two extremes are pinned, not the ranking.
+
+    0.5B refuses nothing (hallucination 1.000): there are no refusals to measure.
+    llama3.2:1b refuses seven answerable questions but cites every right answer.
+    Neither statement is a ranking; both would disappear silently if a report were
+    regenerated with a different prompt.
+    """
+    import json
+    from pathlib import Path
+
+    reports = Path(__file__).resolve().parents[1] / "reports"
+    load = lambda name: json.loads((reports / name).read_text(encoding="utf-8"))["aggregate"]  # noqa: E731
+
+    tiny = load("run_0p5b.json")
+    assert tiny["abstention"]["recall"] == 0.0
+    assert tiny["abstention"]["hallucination_rate"] == 1.0
+    assert tiny["answer"]["accuracy"] < 0.6
+
+    one_b = load("run_llama1b.json")
+    assert one_b["citation"]["support_rate"] == 1.0          # the bracket habit survives
+    assert one_b["answer"]["false_abstention_rate"] > 0.15    # the answering does not
+
+
