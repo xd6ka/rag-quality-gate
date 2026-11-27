@@ -1,5 +1,7 @@
 # rag-quality-gate
 
+[![tests](https://github.com/xd6ka/rag-quality-gate/actions/workflows/tests.yml/badge.svg)](https://github.com/xd6ka/rag-quality-gate/actions/workflows/tests.yml)
+
 An answer-quality gate for the RAG pipeline from
 [rag-document-assistant](https://github.com/xd6ka/rag-document-assistant): a labelled
 golden set, three scores that are usually conflated — retrieval rank, answer

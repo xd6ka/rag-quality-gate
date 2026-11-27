@@ -1,0 +1,25 @@
+name: tests
+
+# 18 scoring tests: gold matching, abstention detection, citation support, the
+# arithmetic of the aggregate, and the gate's own direction handling. They need
+# pytest only — the fixture PDFs, the embeddings and the 3B model are not involved,
+# which is the point of scoring code separated from the system under test.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run the tests
+        run: python -m pytest -q
