@@ -1,0 +1,674 @@
+{
+  "config": {
+    "model": "qwen2.5:3b",
+    "k": 8,
+    "retrieve_k": 24,
+    "budget": 250,
+    "max_tokens": 96,
+    "rerank": true,
+    "questions": 10
+  },
+  "corpus": null,
+  "seconds": 395.2,
+  "aggregate": {
+    "questions": 10,
+    "retrieval": {
+      "hit_rate": 0.0,
+      "mrr": 0.0
+    },
+    "answer": {
+      "accuracy": 0.0,
+      "wrong": 0,
+      "false_abstention_rate": 0.0
+    },
+    "abstention": {
+      "recall": 0.0,
+      "hallucination_rate": 0.0
+    },
+    "citation": {
+      "support_rate": 0.0,
+      "any_citation_rate": 0.0
+    },
+    "multihop": {
+      "accuracy": 0.5
+    }
+  },
+  "records": [
+    {
+      "id": "multi-01",
+      "kind": "multihop",
+      "question": "Which pump model has the highest pressure rating?",
+      "gold": "PX-54",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The PX-54 (Titan series) has the highest pressure rating of 20 bar [4].",
+      "cited": [
+        4
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-42.pdf",
+          "page": 2,
+          "score": 0.578
+        },
+        {
+          "source": "px-18.pdf",
+          "page": 2,
+          "score": 0.575
+        },
+        {
+          "source": "px-36.pdf",
+          "page": 2,
+          "score": 0.552
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 2,
+          "score": 0.586
+        },
+        {
+          "source": "px-12.pdf",
+          "page": 2,
+          "score": 0.576
+        },
+        {
+          "source": "px-48.pdf",
+          "page": 2,
+          "score": 0.576
+        },
+        {
+          "source": "px-30.pdf",
+          "page": 2,
+          "score": 0.56
+        },
+        {
+          "source": "px-24.pdf",
+          "page": 2,
+          "score": 0.54
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 40453.7,
+      "generate_ms": 45840.4,
+      "previous_status": "correct"
+    },
+    {
+      "id": "multi-02",
+      "kind": "multihop",
+      "question": "Which pump model is the heaviest?",
+      "gold": "PX-54",
+      "status": "wrong",
+      "correct": false,
+      "abstained": true,
+      "answer": "I do not know [1].",
+      "cited": [
+        1
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-12.pdf",
+          "page": 2,
+          "score": 0.498
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 2,
+          "score": 0.485
+        },
+        {
+          "source": "px-18.pdf",
+          "page": 2,
+          "score": 0.499
+        },
+        {
+          "source": "px-42.pdf",
+          "page": 2,
+          "score": 0.489
+        },
+        {
+          "source": "px-48.pdf",
+          "page": 2,
+          "score": 0.484
+        },
+        {
+          "source": "px-36.pdf",
+          "page": 2,
+          "score": 0.475
+        },
+        {
+          "source": "px-24.pdf",
+          "page": 2,
+          "score": 0.461
+        },
+        {
+          "source": "px-30.pdf",
+          "page": 2,
+          "score": 0.475
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 606.0,
+      "generate_ms": 31536.2,
+      "previous_status": "wrong"
+    },
+    {
+      "id": "multi-03",
+      "kind": "multihop",
+      "question": "Which pump model is the lightest?",
+      "gold": "PX-12",
+      "status": "wrong",
+      "correct": false,
+      "abstained": false,
+      "answer": "None of the given pumps have a weight specification in the provided document. [1]",
+      "cited": [
+        1
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-18.pdf",
+          "page": 2,
+          "score": 0.442
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 2,
+          "score": 0.436
+        },
+        {
+          "source": "px-12.pdf",
+          "page": 2,
+          "score": 0.442
+        },
+        {
+          "source": "px-42.pdf",
+          "page": 2,
+          "score": 0.442
+        },
+        {
+          "source": "px-48.pdf",
+          "page": 2,
+          "score": 0.432
+        },
+        {
+          "source": "px-36.pdf",
+          "page": 2,
+          "score": 0.41
+        },
+        {
+          "source": "px-24.pdf",
+          "page": 2,
+          "score": 0.401
+        },
+        {
+          "source": "px-30.pdf",
+          "page": 2,
+          "score": 0.411
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 478.8,
+      "generate_ms": 32707.4,
+      "previous_status": "wrong"
+    },
+    {
+      "id": "multi-04",
+      "kind": "multihop",
+      "question": "Which pump model has the highest maximum flow rate?",
+      "gold": "PX-54",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The PX-54 (Titan series) has the highest maximum flow rate of 240 m3/h at the design point [4].",
+      "cited": [
+        4
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-42.pdf",
+          "page": 2,
+          "score": 0.603
+        },
+        {
+          "source": "px-18.pdf",
+          "page": 2,
+          "score": 0.618
+        },
+        {
+          "source": "px-24.pdf",
+          "page": 2,
+          "score": 0.577
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 2,
+          "score": 0.614
+        },
+        {
+          "source": "px-12.pdf",
+          "page": 2,
+          "score": 0.619
+        },
+        {
+          "source": "px-48.pdf",
+          "page": 2,
+          "score": 0.604
+        },
+        {
+          "source": "px-36.pdf",
+          "page": 2,
+          "score": 0.587
+        },
+        {
+          "source": "px-30.pdf",
+          "page": 2,
+          "score": 0.593
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 477.0,
+      "generate_ms": 32934.6,
+      "previous_status": "correct"
+    },
+    {
+      "id": "multi-05",
+      "kind": "multihop",
+      "question": "Which pump models use the PTFE shaft seal?",
+      "gold": "PX-12, PX-30, PX-48",
+      "status": "wrong",
+      "correct": false,
+      "abstained": false,
+      "answer": "The PX-48 and PX-12 use PTFE shaft seals [1][2].",
+      "cited": [
+        1,
+        2
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-48.pdf",
+          "page": 3,
+          "score": 0.474
+        },
+        {
+          "source": "px-12.pdf",
+          "page": 3,
+          "score": 0.502
+        },
+        {
+          "source": "px-30.pdf",
+          "page": 3,
+          "score": 0.494
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 3,
+          "score": 0.377
+        },
+        {
+          "source": "px-42.pdf",
+          "page": 3,
+          "score": 0.379
+        },
+        {
+          "source": "px-24.pdf",
+          "page": 3,
+          "score": 0.388
+        },
+        {
+          "source": "px-18.pdf",
+          "page": 3,
+          "score": 0.389
+        },
+        {
+          "source": "px-36.pdf",
+          "page": 3,
+          "score": 0.365
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 531.2,
+      "generate_ms": 35575.9,
+      "previous_status": "wrong"
+    },
+    {
+      "id": "multi-06",
+      "kind": "multihop",
+      "question": "Which pump models use the EPDM shaft seal?",
+      "gold": "PX-18, PX-36, PX-54",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "PX-54 [1], PX-18 [2], PX-36 [3]",
+      "cited": [
+        1,
+        2,
+        3
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-54.pdf",
+          "page": 3,
+          "score": 0.488
+        },
+        {
+          "source": "px-18.pdf",
+          "page": 3,
+          "score": 0.501
+        },
+        {
+          "source": "px-36.pdf",
+          "page": 3,
+          "score": 0.48
+        },
+        {
+          "source": "px-42.pdf",
+          "page": 3,
+          "score": 0.386
+        },
+        {
+          "source": "px-12.pdf",
+          "page": 3,
+          "score": 0.398
+        },
+        {
+          "source": "px-24.pdf",
+          "page": 3,
+          "score": 0.39
+        },
+        {
+          "source": "px-48.pdf",
+          "page": 3,
+          "score": 0.373
+        },
+        {
+          "source": "px-30.pdf",
+          "page": 3,
+          "score": 0.388
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 534.2,
+      "generate_ms": 34488.0,
+      "previous_status": "correct"
+    },
+    {
+      "id": "multi-07",
+      "kind": "multihop",
+      "question": "Which pump models use the Viton shaft seal?",
+      "gold": "PX-24, PX-42",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The PX-42 and PX-24 use the Viton shaft seal [1][2].",
+      "cited": [
+        1,
+        2
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-42.pdf",
+          "page": 3,
+          "score": 0.392
+        },
+        {
+          "source": "px-24.pdf",
+          "page": 3,
+          "score": 0.397
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 3,
+          "score": 0.33
+        },
+        {
+          "source": "px-18.pdf",
+          "page": 3,
+          "score": 0.344
+        },
+        {
+          "source": "px-12.pdf",
+          "page": 3,
+          "score": 0.351
+        },
+        {
+          "source": "px-48.pdf",
+          "page": 3,
+          "score": 0.328
+        },
+        {
+          "source": "px-36.pdf",
+          "page": 3,
+          "score": 0.312
+        },
+        {
+          "source": "px-36.pdf",
+          "page": 2,
+          "score": 0.415
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 475.1,
+      "generate_ms": 35930.4,
+      "previous_status": "correct"
+    },
+    {
+      "id": "multi-08",
+      "kind": "multihop",
+      "question": "Which pump model has an EPDM shaft seal and IP66 ingress protection?",
+      "gold": "PX-36",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The PX-36 has an EPDM shaft seal and IP66 ingress protection [1].",
+      "cited": [
+        1
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-36.pdf",
+          "page": 3,
+          "score": 0.536
+        },
+        {
+          "source": "px-18.pdf",
+          "page": 3,
+          "score": 0.553
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 3,
+          "score": 0.55
+        },
+        {
+          "source": "px-24.pdf",
+          "page": 3,
+          "score": 0.44
+        },
+        {
+          "source": "px-42.pdf",
+          "page": 3,
+          "score": 0.421
+        },
+        {
+          "source": "px-30.pdf",
+          "page": 3,
+          "score": 0.448
+        },
+        {
+          "source": "px-48.pdf",
+          "page": 3,
+          "score": 0.44
+        },
+        {
+          "source": "px-12.pdf",
+          "page": 3,
+          "score": 0.46
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 575.8,
+      "generate_ms": 35247.8,
+      "previous_status": "correct"
+    },
+    {
+      "id": "multi-09",
+      "kind": "multihop",
+      "question": "Which pump models carry a pressure rating above 15 bar?",
+      "gold": "PX-36, PX-48, PX-54",
+      "status": "wrong",
+      "correct": false,
+      "abstained": false,
+      "answer": "PX-42 [5]\nPX-54 [6]",
+      "cited": [
+        5,
+        6
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-30.pdf",
+          "page": 2,
+          "score": 0.512
+        },
+        {
+          "source": "px-48.pdf",
+          "page": 2,
+          "score": 0.548
+        },
+        {
+          "source": "px-12.pdf",
+          "page": 2,
+          "score": 0.543
+        },
+        {
+          "source": "px-36.pdf",
+          "page": 2,
+          "score": 0.492
+        },
+        {
+          "source": "px-42.pdf",
+          "page": 2,
+          "score": 0.537
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 2,
+          "score": 0.558
+        },
+        {
+          "source": "px-18.pdf",
+          "page": 2,
+          "score": 0.55
+        },
+        {
+          "source": "px-24.pdf",
+          "page": 2,
+          "score": 0.493
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 539.5,
+      "generate_ms": 31948.7,
+      "previous_status": "wrong"
+    },
+    {
+      "id": "multi-10",
+      "kind": "multihop",
+      "question": "Which pump models weigh more than 150 kg?",
+      "gold": "PX-48, PX-54",
+      "status": "wrong",
+      "correct": false,
+      "abstained": false,
+      "answer": "The PX-42 weighs more than 150 kg [7]. [7]",
+      "cited": [
+        7
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-36.pdf",
+          "page": 2,
+          "score": 0.386
+        },
+        {
+          "source": "px-36.pdf",
+          "page": 1,
+          "score": 0.311
+        },
+        {
+          "source": "px-18.pdf",
+          "page": 1,
+          "score": 0.355
+        },
+        {
+          "source": "px-18.pdf",
+          "page": 2,
+          "score": 0.432
+        },
+        {
+          "source": "px-12.pdf",
+          "page": 2,
+          "score": 0.427
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 2,
+          "score": 0.387
+        },
+        {
+          "source": "px-42.pdf",
+          "page": 3,
+          "score": 0.19
+        },
+        {
+          "source": "px-12.pdf",
+          "page": 1,
+          "score": 0.357
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 448.9,
+      "generate_ms": 33597.0,
+      "previous_status": "wrong"
+    }
+  ],
+  "rescored": "verdicts recomputed from the stored answers; no model call"
+}

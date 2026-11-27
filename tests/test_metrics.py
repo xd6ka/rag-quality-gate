@@ -121,6 +121,24 @@ def test_multihop_requires_every_token_not_just_the_first():
     assert complete["status"] == "correct"
 
 
+def test_multihop_superlative_needs_the_model_in_the_claim_sentence():
+    row = {"id": "multi-03", "kind": "multihop", "question": "which pump is the lightest?",
+           "gold": "PX-12", "must_include": ["PX-12"], "anchor": "lightest",
+           "source": None, "page": None}
+    # A wrong claim that mentions the right model further down the answer used to pass
+    # on a bare substring check; a reader would score it wrong, and so does the gate now.
+    wrong_claim = metrics.score_record(
+        row, ctx(),
+        "The PX-54 is the lightest among the models listed. It is heavier than the PX-12.",
+        k=4,
+    )
+    right_claim = metrics.score_record(
+        row, ctx(), "The PX-12 is the lightest pump in the set [1].", k=4,
+    )
+    assert wrong_claim["status"] == "wrong"
+    assert right_claim["status"] == "correct"
+
+
 def test_aggregate_separates_the_three_scores():
     rows = [
         {"kind": "answerable", "status": "correct", "correct": True, "hit": True, "mrr": 1.0, "supported": True, "abstained": False, "cited": [1]},
@@ -152,6 +170,43 @@ def test_compare_flags_only_drops_past_the_tolerance():
     assert loose["regressions"] == ["retrieval.hit_rate"]
     assert set(strict["regressions"]) == {"answer.accuracy", "retrieval.hit_rate"}
     assert loose["passed"] is False
+
+
+def test_band_follows_each_metrics_resolution():
+    rows = []
+    for kind, status, abstained in [
+        ("answerable", "correct", False), ("answerable", "correct", False),
+        ("answerable", "correct", False), ("answerable", "wrong", False),
+        ("answerable", "correct", False), ("answerable", "correct", False),
+        ("answerable", "correct", False), ("answerable", "correct", False),
+        ("unanswerable", "correct_refusal", True), ("unanswerable", "hallucination", False),
+        ("unanswerable", "correct_refusal", True), ("unanswerable", "correct_refusal", True),
+        ("multihop", "correct", False), ("multihop", "wrong", False),
+    ]:
+        rows.append({"kind": kind, "status": status, "abstained": abstained,
+                     "correct": status in {"correct", "correct_refusal"}})
+
+    table = metrics.band(rows, questions=1.0)
+    # 8 answerable (7 correct, 7 answered), 4 unanswerable, 2 multi-hop
+    assert table["answer.accuracy"] == pytest.approx(0.125)
+    assert table["abstention.recall"] == pytest.approx(0.25)
+    assert table["multihop.accuracy"] == pytest.approx(0.5)
+    assert table["citation.support_rate"] == pytest.approx(1 / 7, abs=1e-4)
+    assert table["citation.any_citation_rate"] == pytest.approx(1 / 8, abs=1e-4)
+
+    # The same 0.2 delta is inside the band for answerable questions (0.125 per question)
+    # and outside it for multi-hop (0.5 per question): the band is the metric's own
+    # resolution, not one number for the whole gate.
+    baseline = {"answer": {"accuracy": 0.8, "false_abstention_rate": 0.0},
+                "retrieval": {"hit_rate": 0.9, "mrr": 0.9},
+                "abstention": {"recall": 0.75, "hallucination_rate": 0.25},
+                "citation": {"support_rate": 1.0, "any_citation_rate": 1.0},
+                "multihop": {"accuracy": 0.5}}
+    current = {**baseline, "answer": {"accuracy": 0.6, "false_abstention_rate": 0.0},
+               "multihop": {"accuracy": 0.0}}
+    result = metrics.compare(baseline, current, band=table)
+    assert result["regressions"] == ["answer.accuracy"]
+    assert result["passed"] is False
 
 
 def test_compare_judges_error_rates_in_the_right_direction():
@@ -188,17 +243,21 @@ def test_flip_rate_counts_questions_that_changed_pass_state():
 
 def test_corpus_has_three_kinds_and_a_gold_page_for_every_answerable_question():
     rows = corpus.questions()
-    assert len(rows) == 36
+    assert len(rows) == 60
+    assert len({row["id"] for row in rows}) == 60, "question ids must be unique"
     kinds = [row["kind"] for row in rows]
-    assert kinds.count("answerable") == 24
-    assert kinds.count("unanswerable") == 8
-    assert kinds.count("multihop") == 4
+    assert kinds.count("answerable") == 40
+    assert kinds.count("unanswerable") == 10
+    assert kinds.count("multihop") == 10
     for row in rows:
         if row["kind"] == "answerable":
             pump = next(p for p in corpus.PUMPS if p["model"] == row["model"])
             page = corpus.page_two(pump) if row["page"] == 2 else corpus.page_three(pump)
             text = " ".join(line[3] for line in page)
             assert row["gold"] in text
+            # and the fact is *not* on the other page, or the citation score means nothing
+            other = corpus.page_three(pump) if row["page"] == 2 else corpus.page_two(pump)
+            assert row["gold"] not in " ".join(line[3] for line in other)
 
 
 def test_corpus_pdfs_are_deterministic(tmp_path):

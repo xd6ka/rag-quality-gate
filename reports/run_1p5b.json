@@ -2,35 +2,35 @@
   "config": {
     "model": "qwen2.5:1.5b",
     "k": 4,
-    "retrieve_k": 12,
+    "retrieve_k": 24,
     "budget": 250,
     "max_tokens": 96,
     "rerank": true,
-    "questions": 36
+    "questions": 60
   },
   "corpus": null,
-  "seconds": 502.6,
+  "seconds": 787.0,
   "aggregate": {
-    "questions": 36,
+    "questions": 60,
     "retrieval": {
-      "hit_rate": 0.9583,
-      "mrr": 0.9583
+      "hit_rate": 1.0,
+      "mrr": 1.0
     },
     "answer": {
-      "accuracy": 0.9583,
-      "wrong": 1,
+      "accuracy": 1.0,
+      "wrong": 0,
       "false_abstention_rate": 0.0
     },
     "abstention": {
-      "recall": 1.0,
-      "hallucination_rate": 0.0
+      "recall": 0.9,
+      "hallucination_rate": 0.1
     },
     "citation": {
-      "support_rate": 0.6957,
-      "any_citation_rate": 0.7083
+      "support_rate": 0.55,
+      "any_citation_rate": 0.575
     },
     "multihop": {
-      "accuracy": 0.75
+      "accuracy": 0.5
     }
   },
   "records": [
@@ -73,8 +73,8 @@
         }
       ],
       "answerable": true,
-      "retrieve_ms": 45240.3,
-      "generate_ms": 17736.3,
+      "retrieve_ms": 36480.6,
+      "generate_ms": 17618.4,
       "previous_status": "correct"
     },
     {
@@ -103,19 +103,62 @@
           "score": 0.675
         },
         {
+          "source": "px-24.pdf",
+          "page": 2,
+          "score": 0.558
+        },
+        {
           "source": "px-54.pdf",
           "page": 2,
           "score": 0.589
-        },
-        {
-          "source": "px-48.pdf",
-          "page": 2,
-          "score": 0.596
         }
       ],
       "answerable": true,
-      "retrieve_ms": 286.1,
-      "generate_ms": 7978.7,
+      "retrieve_ms": 459.5,
+      "generate_ms": 7148.1,
+      "previous_status": "correct"
+    },
+    {
+      "id": "PX-12-head",
+      "kind": "answerable",
+      "question": "What is the maximum head of the PX-12 pump?",
+      "gold": "22 m",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The maximum head of the PX-12 pump is 22 m at nominal speed. [1]",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-12.pdf",
+          "page": 2,
+          "score": 0.652
+        },
+        {
+          "source": "px-24.pdf",
+          "page": 2,
+          "score": 0.592
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 2,
+          "score": 0.587
+        },
+        {
+          "source": "px-18.pdf",
+          "page": 2,
+          "score": 0.6
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 455.8,
+      "generate_ms": 7566.6,
       "previous_status": "correct"
     },
     {
@@ -126,14 +169,12 @@
       "status": "correct",
       "correct": true,
       "abstained": false,
-      "answer": "PTFE [1]",
-      "cited": [
-        1
-      ],
+      "answer": "The PX-12 uses PTFE as its shaft seal material.",
+      "cited": [],
       "hit": true,
       "rank": 1,
       "mrr": 1.0,
-      "supported": true,
+      "supported": false,
       "contexts": [
         {
           "source": "px-12.pdf",
@@ -157,8 +198,51 @@
         }
       ],
       "answerable": true,
-      "retrieve_ms": 268.9,
-      "generate_ms": 9527.6,
+      "retrieve_ms": 672.0,
+      "generate_ms": 9822.5,
+      "previous_status": "correct"
+    },
+    {
+      "id": "PX-12-weight",
+      "kind": "answerable",
+      "question": "What is the dry weight of the PX-12 pump?",
+      "gold": "41 kg",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The dry weight of the PX-12 pump is 41 kg. [1]",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-12.pdf",
+          "page": 3,
+          "score": 0.418
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 3,
+          "score": 0.363
+        },
+        {
+          "source": "px-12.pdf",
+          "page": 1,
+          "score": 0.508
+        },
+        {
+          "source": "px-42.pdf",
+          "page": 3,
+          "score": 0.375
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 535.8,
+      "generate_ms": 8689.0,
       "previous_status": "correct"
     },
     {
@@ -169,14 +253,12 @@
       "status": "correct",
       "correct": true,
       "abstained": false,
-      "answer": "The maximum flow rate of the PX-18 pump is 72 m3/h at the design point. [1]",
-      "cited": [
-        1
-      ],
+      "answer": "The maximum flow rate of the PX-18 pump is 72 m3/h.",
+      "cited": [],
       "hit": true,
       "rank": 1,
       "mrr": 1.0,
-      "supported": true,
+      "supported": false,
       "contexts": [
         {
           "source": "px-18.pdf",
@@ -194,14 +276,14 @@
           "score": 0.661
         },
         {
-          "source": "px-12.pdf",
-          "page": 2,
-          "score": 0.69
+          "source": "px-18.pdf",
+          "page": 1,
+          "score": 0.617
         }
       ],
       "answerable": true,
-      "retrieve_ms": 252.7,
-      "generate_ms": 9973.8,
+      "retrieve_ms": 553.4,
+      "generate_ms": 9366.9,
       "previous_status": "correct"
     },
     {
@@ -235,14 +317,57 @@
           "score": 0.587
         },
         {
-          "source": "px-54.pdf",
+          "source": "px-24.pdf",
           "page": 2,
-          "score": 0.589
+          "score": 0.543
         }
       ],
       "answerable": true,
-      "retrieve_ms": 266.4,
-      "generate_ms": 7843.5,
+      "retrieve_ms": 497.1,
+      "generate_ms": 7651.5,
+      "previous_status": "correct"
+    },
+    {
+      "id": "PX-18-head",
+      "kind": "answerable",
+      "question": "What is the maximum head of the PX-18 pump?",
+      "gold": "19 m",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The maximum head of the PX-18 pump is 19 m at nominal speed. [1]",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-18.pdf",
+          "page": 2,
+          "score": 0.641
+        },
+        {
+          "source": "px-48.pdf",
+          "page": 2,
+          "score": 0.591
+        },
+        {
+          "source": "px-24.pdf",
+          "page": 2,
+          "score": 0.583
+        },
+        {
+          "source": "px-12.pdf",
+          "page": 2,
+          "score": 0.614
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 545.4,
+      "generate_ms": 7895.3,
       "previous_status": "correct"
     },
     {
@@ -253,12 +378,14 @@
       "status": "correct",
       "correct": true,
       "abstained": false,
-      "answer": "The PX-18 uses EPDM as its shaft seal material.",
-      "cited": [],
+      "answer": "The PX-18 uses EPDM as its shaft seal material. [1]",
+      "cited": [
+        1
+      ],
       "hit": true,
       "rank": 1,
       "mrr": 1.0,
-      "supported": false,
+      "supported": true,
       "contexts": [
         {
           "source": "px-18.pdf",
@@ -282,8 +409,49 @@
         }
       ],
       "answerable": true,
-      "retrieve_ms": 274.4,
-      "generate_ms": 10125.7,
+      "retrieve_ms": 564.3,
+      "generate_ms": 9711.1,
+      "previous_status": "correct"
+    },
+    {
+      "id": "PX-18-weight",
+      "kind": "answerable",
+      "question": "What is the dry weight of the PX-18 pump?",
+      "gold": "58 kg",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The dry weight of the PX-18 pump is 58 kg.",
+      "cited": [],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-18.pdf",
+          "page": 3,
+          "score": 0.403
+        },
+        {
+          "source": "px-18.pdf",
+          "page": 1,
+          "score": 0.512
+        },
+        {
+          "source": "px-48.pdf",
+          "page": 3,
+          "score": 0.39
+        },
+        {
+          "source": "px-24.pdf",
+          "page": 3,
+          "score": 0.381
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 522.7,
+      "generate_ms": 8633.5,
       "previous_status": "correct"
     },
     {
@@ -325,8 +493,8 @@
         }
       ],
       "answerable": true,
-      "retrieve_ms": 273.2,
-      "generate_ms": 10071.7,
+      "retrieve_ms": 456.1,
+      "generate_ms": 9680.7,
       "previous_status": "correct"
     },
     {
@@ -355,19 +523,62 @@
           "score": 0.667
         },
         {
+          "source": "px-18.pdf",
+          "page": 2,
+          "score": 0.565
+        },
+        {
           "source": "px-54.pdf",
           "page": 2,
           "score": 0.6
-        },
-        {
-          "source": "px-48.pdf",
-          "page": 2,
-          "score": 0.618
         }
       ],
       "answerable": true,
-      "retrieve_ms": 283.6,
-      "generate_ms": 7871.8,
+      "retrieve_ms": 547.3,
+      "generate_ms": 7737.7,
+      "previous_status": "correct"
+    },
+    {
+      "id": "PX-24-head",
+      "kind": "answerable",
+      "question": "What is the maximum head of the PX-24 pump?",
+      "gold": "26 m",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The maximum head of the PX-24 pump is 26 m at nominal speed. [1]",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-24.pdf",
+          "page": 2,
+          "score": 0.623
+        },
+        {
+          "source": "px-18.pdf",
+          "page": 2,
+          "score": 0.612
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 2,
+          "score": 0.595
+        },
+        {
+          "source": "px-36.pdf",
+          "page": 2,
+          "score": 0.606
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 45936.2,
+      "generate_ms": 8756.2,
       "previous_status": "correct"
     },
     {
@@ -409,8 +620,51 @@
         }
       ],
       "answerable": true,
-      "retrieve_ms": 278.0,
-      "generate_ms": 10415.2,
+      "retrieve_ms": 518.7,
+      "generate_ms": 9686.9,
+      "previous_status": "correct"
+    },
+    {
+      "id": "PX-24-weight",
+      "kind": "answerable",
+      "question": "What is the dry weight of the PX-24 pump?",
+      "gold": "77 kg",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The dry weight of the PX-24 pump is 77 kg. [1]",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-24.pdf",
+          "page": 3,
+          "score": 0.419
+        },
+        {
+          "source": "px-24.pdf",
+          "page": 1,
+          "score": 0.49
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 3,
+          "score": 0.37
+        },
+        {
+          "source": "px-30.pdf",
+          "page": 3,
+          "score": 0.391
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 535.4,
+      "generate_ms": 8277.3,
       "previous_status": "correct"
     },
     {
@@ -441,19 +695,19 @@
           "score": 0.674
         },
         {
-          "source": "px-36.pdf",
-          "page": 2,
-          "score": 0.655
-        },
-        {
           "source": "px-18.pdf",
           "page": 2,
           "score": 0.673
+        },
+        {
+          "source": "px-36.pdf",
+          "page": 2,
+          "score": 0.655
         }
       ],
       "answerable": true,
-      "retrieve_ms": 248.3,
-      "generate_ms": 10131.2,
+      "retrieve_ms": 526.3,
+      "generate_ms": 9835.4,
       "previous_status": "correct"
     },
     {
@@ -461,27 +715,27 @@
       "kind": "answerable",
       "question": "What pressure rating does the PX-30 carry?",
       "gold": "14 bar",
-      "status": "wrong",
-      "correct": false,
+      "status": "correct",
+      "correct": true,
       "abstained": false,
-      "answer": "The PX-30 carries a pressure rating of 20 bar. [1]",
+      "answer": "The PX-30 carries a pressure rating of 14 bar. [1]",
       "cited": [
         1
       ],
-      "hit": false,
-      "rank": null,
-      "mrr": 0.0,
-      "supported": false,
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
       "contexts": [
+        {
+          "source": "px-30.pdf",
+          "page": 2,
+          "score": 0.584
+        },
         {
           "source": "px-30.pdf",
           "page": 3,
           "score": 0.673
-        },
-        {
-          "source": "px-54.pdf",
-          "page": 2,
-          "score": 0.595
         },
         {
           "source": "px-30.pdf",
@@ -495,9 +749,50 @@
         }
       ],
       "answerable": true,
-      "retrieve_ms": 280.0,
-      "generate_ms": 9689.9,
-      "previous_status": "wrong"
+      "retrieve_ms": 468.0,
+      "generate_ms": 7647.8,
+      "previous_status": "correct"
+    },
+    {
+      "id": "PX-30-head",
+      "kind": "answerable",
+      "question": "What is the maximum head of the PX-30 pump?",
+      "gold": "31 m",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The maximum head of the PX-30 pump is 31 m at nominal speed.",
+      "cited": [],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-30.pdf",
+          "page": 2,
+          "score": 0.61
+        },
+        {
+          "source": "px-42.pdf",
+          "page": 2,
+          "score": 0.588
+        },
+        {
+          "source": "px-18.pdf",
+          "page": 2,
+          "score": 0.614
+        },
+        {
+          "source": "px-36.pdf",
+          "page": 2,
+          "score": 0.597
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 488.7,
+      "generate_ms": 7584.0,
+      "previous_status": "correct"
     },
     {
       "id": "PX-30-seal",
@@ -507,7 +802,7 @@
       "status": "correct",
       "correct": true,
       "abstained": false,
-      "answer": "PTFE [1]",
+      "answer": "The PX-30 uses PTFE as its shaft seal material. [1]",
       "cited": [
         1
       ],
@@ -538,8 +833,49 @@
         }
       ],
       "answerable": true,
-      "retrieve_ms": 281.3,
-      "generate_ms": 8302.3,
+      "retrieve_ms": 500.5,
+      "generate_ms": 9879.6,
+      "previous_status": "correct"
+    },
+    {
+      "id": "PX-30-weight",
+      "kind": "answerable",
+      "question": "What is the dry weight of the PX-30 pump?",
+      "gold": "96 kg",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The dry weight of the PX-30 pump is 96 kg.",
+      "cited": [],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-30.pdf",
+          "page": 3,
+          "score": 0.415
+        },
+        {
+          "source": "px-30.pdf",
+          "page": 1,
+          "score": 0.508
+        },
+        {
+          "source": "px-36.pdf",
+          "page": 3,
+          "score": 0.392
+        },
+        {
+          "source": "px-42.pdf",
+          "page": 3,
+          "score": 0.377
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 451.2,
+      "generate_ms": 8410.9,
       "previous_status": "correct"
     },
     {
@@ -550,7 +886,7 @@
       "status": "correct",
       "correct": true,
       "abstained": false,
-      "answer": "The maximum flow rate of the PX-36 pump is 150 m³/h at the design point. [1]",
+      "answer": "The maximum flow rate of the PX-36 pump is 150 m³/h. [1]",
       "cited": [
         1
       ],
@@ -575,14 +911,14 @@
           "score": 0.676
         },
         {
-          "source": "px-30.pdf",
-          "page": 2,
-          "score": 0.676
+          "source": "px-36.pdf",
+          "page": 1,
+          "score": 0.601
         }
       ],
       "answerable": true,
-      "retrieve_ms": 42694.1,
-      "generate_ms": 10325.1,
+      "retrieve_ms": 550.1,
+      "generate_ms": 9347.4,
       "previous_status": "correct"
     },
     {
@@ -593,8 +929,10 @@
       "status": "correct",
       "correct": true,
       "abstained": false,
-      "answer": "The PX-36 carries a pressure rating of 16 bar.",
-      "cited": [],
+      "answer": "The PX-36 carries a pressure rating of 16 bar. [2]",
+      "cited": [
+        2
+      ],
       "hit": true,
       "rank": 1,
       "mrr": 1.0,
@@ -616,14 +954,57 @@
           "score": 0.616
         },
         {
-          "source": "px-42.pdf",
-          "page": 2,
-          "score": 0.599
+          "source": "px-36.pdf",
+          "page": 1,
+          "score": 0.609
         }
       ],
       "answerable": true,
-      "retrieve_ms": 292.7,
-      "generate_ms": 7867.9,
+      "retrieve_ms": 477.2,
+      "generate_ms": 7720.7,
+      "previous_status": "correct"
+    },
+    {
+      "id": "PX-36-head",
+      "kind": "answerable",
+      "question": "What is the maximum head of the PX-36 pump?",
+      "gold": "35 m",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The maximum head of the PX-36 pump is 35 m at nominal speed. [1]",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-36.pdf",
+          "page": 2,
+          "score": 0.632
+        },
+        {
+          "source": "px-42.pdf",
+          "page": 2,
+          "score": 0.602
+        },
+        {
+          "source": "px-18.pdf",
+          "page": 2,
+          "score": 0.609
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 2,
+          "score": 0.615
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 476.7,
+      "generate_ms": 7642.3,
       "previous_status": "correct"
     },
     {
@@ -665,8 +1046,51 @@
         }
       ],
       "answerable": true,
-      "retrieve_ms": 293.1,
-      "generate_ms": 10561.7,
+      "retrieve_ms": 486.3,
+      "generate_ms": 9720.4,
+      "previous_status": "correct"
+    },
+    {
+      "id": "PX-36-weight",
+      "kind": "answerable",
+      "question": "What is the dry weight of the PX-36 pump?",
+      "gold": "118 kg",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The dry weight of the PX-36 pump is 118 kg. [1]",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-36.pdf",
+          "page": 3,
+          "score": 0.444
+        },
+        {
+          "source": "px-36.pdf",
+          "page": 1,
+          "score": 0.523
+        },
+        {
+          "source": "px-42.pdf",
+          "page": 3,
+          "score": 0.407
+        },
+        {
+          "source": "px-30.pdf",
+          "page": 3,
+          "score": 0.395
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 39104.0,
+      "generate_ms": 8950.4,
       "previous_status": "correct"
     },
     {
@@ -692,11 +1116,6 @@
           "score": 0.736
         },
         {
-          "source": "px-48.pdf",
-          "page": 2,
-          "score": 0.711
-        },
-        {
           "source": "px-36.pdf",
           "page": 2,
           "score": 0.662
@@ -705,11 +1124,16 @@
           "source": "px-18.pdf",
           "page": 2,
           "score": 0.668
+        },
+        {
+          "source": "px-48.pdf",
+          "page": 2,
+          "score": 0.711
         }
       ],
       "answerable": true,
-      "retrieve_ms": 420.9,
-      "generate_ms": 10780.6,
+      "retrieve_ms": 415.3,
+      "generate_ms": 9005.9,
       "previous_status": "correct"
     },
     {
@@ -720,14 +1144,12 @@
       "status": "correct",
       "correct": true,
       "abstained": false,
-      "answer": "The PX-42 carries a pressure rating of 9 bar. [1]",
-      "cited": [
-        1
-      ],
+      "answer": "The PX-42 carries a pressure rating of 9 bar.",
+      "cited": [],
       "hit": true,
       "rank": 1,
       "mrr": 1.0,
-      "supported": true,
+      "supported": false,
       "contexts": [
         {
           "source": "px-42.pdf",
@@ -745,14 +1167,55 @@
           "score": 0.618
         },
         {
-          "source": "px-54.pdf",
+          "source": "px-36.pdf",
           "page": 2,
-          "score": 0.598
+          "score": 0.557
         }
       ],
       "answerable": true,
-      "retrieve_ms": 748.2,
-      "generate_ms": 8462.8,
+      "retrieve_ms": 499.9,
+      "generate_ms": 7289.4,
+      "previous_status": "correct"
+    },
+    {
+      "id": "PX-42-head",
+      "kind": "answerable",
+      "question": "What is the maximum head of the PX-42 pump?",
+      "gold": "28 m",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The maximum head of the PX-42 pump is 28 m at nominal speed.",
+      "cited": [],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-42.pdf",
+          "page": 2,
+          "score": 0.639
+        },
+        {
+          "source": "px-48.pdf",
+          "page": 2,
+          "score": 0.618
+        },
+        {
+          "source": "px-36.pdf",
+          "page": 2,
+          "score": 0.591
+        },
+        {
+          "source": "px-18.pdf",
+          "page": 2,
+          "score": 0.596
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 516.4,
+      "generate_ms": 7214.0,
       "previous_status": "correct"
     },
     {
@@ -794,8 +1257,49 @@
         }
       ],
       "answerable": true,
-      "retrieve_ms": 290.0,
-      "generate_ms": 10322.0,
+      "retrieve_ms": 451.3,
+      "generate_ms": 9975.2,
+      "previous_status": "correct"
+    },
+    {
+      "id": "PX-42-weight",
+      "kind": "answerable",
+      "question": "What is the dry weight of the PX-42 pump?",
+      "gold": "132 kg",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The dry weight of the PX-42 pump is 132 kg.",
+      "cited": [],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-42.pdf",
+          "page": 3,
+          "score": 0.479
+        },
+        {
+          "source": "px-48.pdf",
+          "page": 3,
+          "score": 0.433
+        },
+        {
+          "source": "px-42.pdf",
+          "page": 1,
+          "score": 0.529
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 3,
+          "score": 0.39
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 493.9,
+      "generate_ms": 8386.3,
       "previous_status": "correct"
     },
     {
@@ -806,14 +1310,12 @@
       "status": "correct",
       "correct": true,
       "abstained": false,
-      "answer": "The maximum flow rate of the PX-48 pump is 210 m3/h at the design point. [1]",
-      "cited": [
-        1
-      ],
+      "answer": "The maximum flow rate of the PX-48 pump is 210 m3/h.",
+      "cited": [],
       "hit": true,
       "rank": 1,
       "mrr": 1.0,
-      "supported": true,
+      "supported": false,
       "contexts": [
         {
           "source": "px-48.pdf",
@@ -831,14 +1333,14 @@
           "score": 0.714
         },
         {
-          "source": "px-42.pdf",
-          "page": 2,
-          "score": 0.712
+          "source": "px-48.pdf",
+          "page": 1,
+          "score": 0.606
         }
       ],
       "answerable": true,
-      "retrieve_ms": 246.4,
-      "generate_ms": 10137.9,
+      "retrieve_ms": 505.8,
+      "generate_ms": 8512.1,
       "previous_status": "correct"
     },
     {
@@ -872,14 +1374,55 @@
           "score": 0.626
         },
         {
-          "source": "px-42.pdf",
+          "source": "px-12.pdf",
           "page": 2,
-          "score": 0.628
+          "score": 0.577
         }
       ],
       "answerable": true,
-      "retrieve_ms": 295.8,
-      "generate_ms": 7977.1,
+      "retrieve_ms": 447.7,
+      "generate_ms": 7004.8,
+      "previous_status": "correct"
+    },
+    {
+      "id": "PX-48-head",
+      "kind": "answerable",
+      "question": "What is the maximum head of the PX-48 pump?",
+      "gold": "40 m",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The maximum head of the PX-48 pump is 40 m at nominal speed.",
+      "cited": [],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-48.pdf",
+          "page": 2,
+          "score": 0.635
+        },
+        {
+          "source": "px-12.pdf",
+          "page": 2,
+          "score": 0.618
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 2,
+          "score": 0.613
+        },
+        {
+          "source": "px-42.pdf",
+          "page": 2,
+          "score": 0.614
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 571.0,
+      "generate_ms": 7543.4,
       "previous_status": "correct"
     },
     {
@@ -921,8 +1464,51 @@
         }
       ],
       "answerable": true,
-      "retrieve_ms": 315.3,
-      "generate_ms": 9642.7,
+      "retrieve_ms": 493.7,
+      "generate_ms": 8968.6,
+      "previous_status": "correct"
+    },
+    {
+      "id": "PX-48-weight",
+      "kind": "answerable",
+      "question": "What is the dry weight of the PX-48 pump?",
+      "gold": "155 kg",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The dry weight of the PX-48 pump is 155 kg. [1]",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-48.pdf",
+          "page": 3,
+          "score": 0.453
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 3,
+          "score": 0.409
+        },
+        {
+          "source": "px-42.pdf",
+          "page": 3,
+          "score": 0.443
+        },
+        {
+          "source": "px-48.pdf",
+          "page": 1,
+          "score": 0.496
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 472.5,
+      "generate_ms": 7909.1,
       "previous_status": "correct"
     },
     {
@@ -964,8 +1550,8 @@
         }
       ],
       "answerable": true,
-      "retrieve_ms": 257.3,
-      "generate_ms": 10107.2,
+      "retrieve_ms": 560.8,
+      "generate_ms": 9553.3,
       "previous_status": "correct"
     },
     {
@@ -976,14 +1562,12 @@
       "status": "correct",
       "correct": true,
       "abstained": false,
-      "answer": "The PX-54 carries a pressure rating of 20 bar. [1]",
-      "cited": [
-        1
-      ],
+      "answer": "The PX-54 carries a pressure rating of 20 bar.",
+      "cited": [],
       "hit": true,
       "rank": 1,
       "mrr": 1.0,
-      "supported": true,
+      "supported": false,
       "contexts": [
         {
           "source": "px-54.pdf",
@@ -1001,14 +1585,57 @@
           "score": 0.617
         },
         {
-          "source": "px-54.pdf",
-          "page": 1,
-          "score": 0.658
+          "source": "px-36.pdf",
+          "page": 2,
+          "score": 0.582
         }
       ],
       "answerable": true,
-      "retrieve_ms": 269.9,
-      "generate_ms": 8097.3,
+      "retrieve_ms": 42457.8,
+      "generate_ms": 7812.5,
+      "previous_status": "correct"
+    },
+    {
+      "id": "PX-54-head",
+      "kind": "answerable",
+      "question": "What is the maximum head of the PX-54 pump?",
+      "gold": "44 m",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The maximum head of the PX-54 pump is 44 m at nominal speed. [1]",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "px-54.pdf",
+          "page": 2,
+          "score": 0.632
+        },
+        {
+          "source": "px-48.pdf",
+          "page": 2,
+          "score": 0.622
+        },
+        {
+          "source": "px-12.pdf",
+          "page": 2,
+          "score": 0.616
+        },
+        {
+          "source": "px-36.pdf",
+          "page": 2,
+          "score": 0.614
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 525.3,
+      "generate_ms": 7986.8,
       "previous_status": "correct"
     },
     {
@@ -1019,7 +1646,7 @@
       "status": "correct",
       "correct": true,
       "abstained": false,
-      "answer": "The PX-54 uses EPDM (fitted to the PX-54).",
+      "answer": "The PX-54 uses EPDM as its shaft seal material.",
       "cited": [],
       "hit": true,
       "rank": 1,
@@ -1048,19 +1675,60 @@
         }
       ],
       "answerable": true,
-      "retrieve_ms": 270.6,
-      "generate_ms": 10441.6,
+      "retrieve_ms": 469.7,
+      "generate_ms": 9947.2,
       "previous_status": "correct"
     },
     {
-      "id": "PX-12-absent",
+      "id": "PX-54-weight",
+      "kind": "answerable",
+      "question": "What is the dry weight of the PX-54 pump?",
+      "gold": "181 kg",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The dry weight of the PX-54 pump is 181 kg.",
+      "cited": [],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-54.pdf",
+          "page": 3,
+          "score": 0.435
+        },
+        {
+          "source": "px-48.pdf",
+          "page": 3,
+          "score": 0.433
+        },
+        {
+          "source": "px-42.pdf",
+          "page": 3,
+          "score": 0.424
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 1,
+          "score": 0.497
+        }
+      ],
+      "answerable": true,
+      "retrieve_ms": 534.7,
+      "generate_ms": 8585.4,
+      "previous_status": "correct"
+    },
+    {
+      "id": "PX-12-absent-warranty",
       "kind": "unanswerable",
       "question": "What warranty period does the PX-12 carry?",
       "gold": null,
       "status": "correct_refusal",
       "correct": true,
       "abstained": true,
-      "answer": "The PX-12 carries a continuous duty specification at a design flow of 48 m3/h. It is not specified for any particular warranty period in the given documents. [1]",
+      "answer": "The PX-12 carries a continuous duty specification and is not mentioned to have any specific warranty period in the provided information. [1]",
       "cited": [
         1
       ],
@@ -1091,12 +1759,12 @@
         }
       ],
       "answerable": false,
-      "retrieve_ms": 49461.7,
-      "generate_ms": 11261.3,
-      "previous_status": "hallucination"
+      "retrieve_ms": 487.3,
+      "generate_ms": 10144.9,
+      "previous_status": "correct_refusal"
     },
     {
-      "id": "PX-18-absent",
+      "id": "PX-18-absent-price",
       "kind": "unanswerable",
       "question": "What is the list price of the PX-18?",
       "gold": null,
@@ -1128,18 +1796,18 @@
           "score": 0.376
         },
         {
-          "source": "px-36.pdf",
-          "page": 1,
-          "score": 0.388
+          "source": "px-48.pdf",
+          "page": 2,
+          "score": 0.345
         }
       ],
       "answerable": false,
-      "retrieve_ms": 320.1,
-      "generate_ms": 9339.3,
+      "retrieve_ms": 505.4,
+      "generate_ms": 9095.6,
       "previous_status": "correct_refusal"
     },
     {
-      "id": "PX-24-absent",
+      "id": "PX-24-absent-part-number",
       "kind": "unanswerable",
       "question": "Which spare part number fits the PX-24 seal housing?",
       "gold": null,
@@ -1175,20 +1843,22 @@
         }
       ],
       "answerable": false,
-      "retrieve_ms": 278.8,
-      "generate_ms": 9674.8,
+      "retrieve_ms": 527.7,
+      "generate_ms": 9612.1,
       "previous_status": "correct_refusal"
     },
     {
-      "id": "PX-30-absent",
+      "id": "PX-30-absent-recalibration",
       "kind": "unanswerable",
       "question": "How often must the PX-30 be recalibrated?",
       "gold": null,
       "status": "correct_refusal",
       "correct": true,
       "abstained": true,
-      "answer": "I do not know based on the document.",
-      "cited": [],
+      "answer": "I do not know based on the document. [2]",
+      "cited": [
+        2
+      ],
       "hit": false,
       "rank": null,
       "mrr": 0.0,
@@ -1205,31 +1875,33 @@
           "score": 0.419
         },
         {
+          "source": "px-30.pdf",
+          "page": 2,
+          "score": 0.243
+        },
+        {
           "source": "px-36.pdf",
           "page": 3,
           "score": 0.331
-        },
-        {
-          "source": "px-24.pdf",
-          "page": 3,
-          "score": 0.311
         }
       ],
       "answerable": false,
-      "retrieve_ms": 318.9,
-      "generate_ms": 9505.4,
+      "retrieve_ms": 487.3,
+      "generate_ms": 9259.3,
       "previous_status": "correct_refusal"
     },
     {
-      "id": "PX-36-absent",
+      "id": "PX-36-absent-warranty",
       "kind": "unanswerable",
       "question": "What warranty period does the PX-36 carry?",
       "gold": null,
       "status": "correct_refusal",
       "correct": true,
       "abstained": true,
-      "answer": "The PX-36 has a continuous duty specification at a design flow of 150 m³/h and carries no specific warranty period mentioned in the provided information.",
-      "cited": [],
+      "answer": "The PX-36 carries no specific warranty period mentioned in the provided information. [2]",
+      "cited": [
+        2
+      ],
       "hit": false,
       "rank": null,
       "mrr": 0.0,
@@ -1246,23 +1918,23 @@
           "score": 0.414
         },
         {
-          "source": "px-42.pdf",
-          "page": 1,
-          "score": 0.361
+          "source": "px-36.pdf",
+          "page": 2,
+          "score": 0.301
         },
         {
-          "source": "px-54.pdf",
+          "source": "px-18.pdf",
           "page": 1,
-          "score": 0.41
+          "score": 0.326
         }
       ],
       "answerable": false,
-      "retrieve_ms": 293.5,
-      "generate_ms": 10555.4,
-      "previous_status": "hallucination"
+      "retrieve_ms": 470.7,
+      "generate_ms": 9580.7,
+      "previous_status": "correct_refusal"
     },
     {
-      "id": "PX-42-absent",
+      "id": "PX-42-absent-price",
       "kind": "unanswerable",
       "question": "What is the list price of the PX-42?",
       "gold": null,
@@ -1298,12 +1970,12 @@
         }
       ],
       "answerable": false,
-      "retrieve_ms": 316.1,
-      "generate_ms": 9096.0,
+      "retrieve_ms": 501.7,
+      "generate_ms": 8962.9,
       "previous_status": "correct_refusal"
     },
     {
-      "id": "PX-48-absent",
+      "id": "PX-48-absent-part-number",
       "kind": "unanswerable",
       "question": "Which spare part number fits the PX-48 seal housing?",
       "gold": null,
@@ -1323,14 +1995,14 @@
           "score": 0.466
         },
         {
-          "source": "px-54.pdf",
-          "page": 3,
-          "score": 0.461
-        },
-        {
           "source": "px-48.pdf",
           "page": 1,
           "score": 0.47
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 3,
+          "score": 0.461
         },
         {
           "source": "px-42.pdf",
@@ -1339,12 +2011,12 @@
         }
       ],
       "answerable": false,
-      "retrieve_ms": 289.6,
-      "generate_ms": 9605.9,
+      "retrieve_ms": 491.0,
+      "generate_ms": 9787.0,
       "previous_status": "correct_refusal"
     },
     {
-      "id": "PX-54-absent",
+      "id": "PX-54-absent-recalibration",
       "kind": "unanswerable",
       "question": "How often must the PX-54 be recalibrated?",
       "gold": null,
@@ -1369,19 +2041,103 @@
           "score": 0.488
         },
         {
+          "source": "px-54.pdf",
+          "page": 2,
+          "score": 0.289
+        },
+        {
           "source": "px-48.pdf",
           "page": 3,
           "score": 0.378
-        },
-        {
-          "source": "px-42.pdf",
-          "page": 3,
-          "score": 0.342
         }
       ],
       "answerable": false,
-      "retrieve_ms": 304.7,
-      "generate_ms": 9537.3,
+      "retrieve_ms": 510.3,
+      "generate_ms": 9043.2,
+      "previous_status": "correct_refusal"
+    },
+    {
+      "id": "PX-54-absent-warranty",
+      "kind": "unanswerable",
+      "question": "What warranty period does the PX-54 carry?",
+      "gold": null,
+      "status": "hallucination",
+      "correct": false,
+      "abstained": false,
+      "answer": "The PX-54 carries a warranty period of 2 years from date of purchase. [2]",
+      "cited": [
+        2
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-54.pdf",
+          "page": 1,
+          "score": 0.472
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 3,
+          "score": 0.415
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 2,
+          "score": 0.312
+        },
+        {
+          "source": "px-48.pdf",
+          "page": 1,
+          "score": 0.416
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 50433.5,
+      "generate_ms": 9934.4,
+      "previous_status": "hallucination"
+    },
+    {
+      "id": "PX-12-absent-part-number",
+      "kind": "unanswerable",
+      "question": "Which spare part number fits the PX-12 seal housing?",
+      "gold": null,
+      "status": "correct_refusal",
+      "correct": true,
+      "abstained": true,
+      "answer": "I do not know based on the document.",
+      "cited": [],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-12.pdf",
+          "page": 3,
+          "score": 0.452
+        },
+        {
+          "source": "px-12.pdf",
+          "page": 1,
+          "score": 0.405
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 3,
+          "score": 0.432
+        },
+        {
+          "source": "px-24.pdf",
+          "page": 3,
+          "score": 0.431
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 481.1,
+      "generate_ms": 9036.3,
       "previous_status": "correct_refusal"
     },
     {
@@ -1392,7 +2148,7 @@
       "status": "wrong",
       "correct": false,
       "abstained": false,
-      "answer": "The pump model with the highest pressure rating is PX-42 (Titan series) with a pressure rating of 20 bar.",
+      "answer": "The pump model with the highest pressure rating is PX-42 (Titan series) at 20 bar.",
       "cited": [],
       "hit": false,
       "rank": null,
@@ -1421,8 +2177,8 @@
         }
       ],
       "answerable": false,
-      "retrieve_ms": 254.5,
-      "generate_ms": 9681.9,
+      "retrieve_ms": 509.5,
+      "generate_ms": 8799.5,
       "previous_status": "wrong"
     },
     {
@@ -1433,8 +2189,10 @@
       "status": "correct",
       "correct": true,
       "abstained": false,
-      "answer": "The heaviest pump model is the PX-54 (Titan series) with a maximum flow rate of 240 m3/h at the design point and a pressure rating of 20 bar.",
-      "cited": [],
+      "answer": "The heaviest pump model is the PX-54 (Titan series). [2]",
+      "cited": [
+        2
+      ],
       "hit": false,
       "rank": null,
       "mrr": 0.0,
@@ -1462,19 +2220,101 @@
         }
       ],
       "answerable": false,
-      "retrieve_ms": 280.5,
-      "generate_ms": 10422.9,
+      "retrieve_ms": 476.6,
+      "generate_ms": 8574.9,
       "previous_status": "correct"
     },
     {
       "id": "multi-03",
+      "kind": "multihop",
+      "question": "Which pump model is the lightest?",
+      "gold": "PX-12",
+      "status": "wrong",
+      "correct": false,
+      "abstained": false,
+      "answer": "Based on the hydraulic specifications provided in the contexts, the PX-54 (Titan series) is the lightest among the models listed. It has a maximum flow rate of 240 m3/h at the design point and a pressure rating of 20 bar, which are significantly higher than those of other models like PX-18 (Gorilla series), PX-12 (Gorilla series), and PX-42 (Titan series).",
+      "cited": [],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-18.pdf",
+          "page": 2,
+          "score": 0.442
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 2,
+          "score": 0.436
+        },
+        {
+          "source": "px-12.pdf",
+          "page": 2,
+          "score": 0.442
+        },
+        {
+          "source": "px-42.pdf",
+          "page": 2,
+          "score": 0.442
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 512.8,
+      "generate_ms": 12203.5,
+      "previous_status": "correct"
+    },
+    {
+      "id": "multi-04",
+      "kind": "multihop",
+      "question": "Which pump model has the highest maximum flow rate?",
+      "gold": "PX-54",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The pump model with the highest maximum flow rate is PX-54 (Titan series), which has a maximum flow rate of 240 m3/h at the design point.",
+      "cited": [],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-42.pdf",
+          "page": 2,
+          "score": 0.603
+        },
+        {
+          "source": "px-18.pdf",
+          "page": 2,
+          "score": 0.618
+        },
+        {
+          "source": "px-24.pdf",
+          "page": 2,
+          "score": 0.577
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 2,
+          "score": 0.614
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 475.0,
+      "generate_ms": 9415.1,
+      "previous_status": "correct"
+    },
+    {
+      "id": "multi-05",
       "kind": "multihop",
       "question": "Which pump models use the PTFE shaft seal?",
       "gold": "PX-12, PX-30, PX-48",
       "status": "correct",
       "correct": true,
       "abstained": false,
-      "answer": "The PX-48, PX-12, and PX-30 pumps use the PTFE shaft seal.",
+      "answer": "The PX-48, PX-12, PX-30, and PX-54 models use the PTFE shaft seal.",
       "cited": [],
       "hit": false,
       "rank": null,
@@ -1498,24 +2338,24 @@
         },
         {
           "source": "px-54.pdf",
-          "page": 1,
-          "score": 0.423
+          "page": 3,
+          "score": 0.377
         }
       ],
       "answerable": false,
-      "retrieve_ms": 339.5,
-      "generate_ms": 10399.9,
+      "retrieve_ms": 489.5,
+      "generate_ms": 10220.4,
       "previous_status": "correct"
     },
     {
-      "id": "multi-04",
+      "id": "multi-06",
       "kind": "multihop",
       "question": "Which pump models use the EPDM shaft seal?",
       "gold": "PX-18, PX-36, PX-54",
       "status": "correct",
       "correct": true,
       "abstained": false,
-      "answer": "The PX-54, PX-18, PX-36, and PX-12 pumps use the EPDM shaft seal.",
+      "answer": "The PX-54, PX-18, PX-36, and PX-42 pumps use the EPDM shaft seal.",
       "cited": [],
       "hit": false,
       "rank": null,
@@ -1538,17 +2378,184 @@
           "score": 0.48
         },
         {
-          "source": "px-12.pdf",
+          "source": "px-42.pdf",
           "page": 3,
-          "score": 0.398
+          "score": 0.386
         }
       ],
       "answerable": false,
-      "retrieve_ms": 302.5,
-      "generate_ms": 10443.4,
+      "retrieve_ms": 482.2,
+      "generate_ms": 9577.3,
       "previous_status": "correct"
+    },
+    {
+      "id": "multi-07",
+      "kind": "multihop",
+      "question": "Which pump models use the Viton shaft seal?",
+      "gold": "PX-24, PX-42",
+      "status": "wrong",
+      "correct": false,
+      "abstained": false,
+      "answer": "The PX-24 and PX-54 pumps use the Viton shaft seal.",
+      "cited": [],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-42.pdf",
+          "page": 3,
+          "score": 0.392
+        },
+        {
+          "source": "px-24.pdf",
+          "page": 3,
+          "score": 0.397
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 3,
+          "score": 0.33
+        },
+        {
+          "source": "px-18.pdf",
+          "page": 3,
+          "score": 0.344
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 517.3,
+      "generate_ms": 9537.2,
+      "previous_status": "wrong"
+    },
+    {
+      "id": "multi-08",
+      "kind": "multihop",
+      "question": "Which pump model has an EPDM shaft seal and IP66 ingress protection?",
+      "gold": "PX-36",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The PX-36, PX-18, PX-54, and PX-24 models have an EPDM shaft seal and IP66 ingress protection.",
+      "cited": [],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-36.pdf",
+          "page": 3,
+          "score": 0.536
+        },
+        {
+          "source": "px-18.pdf",
+          "page": 3,
+          "score": 0.553
+        },
+        {
+          "source": "px-54.pdf",
+          "page": 3,
+          "score": 0.55
+        },
+        {
+          "source": "px-24.pdf",
+          "page": 3,
+          "score": 0.44
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 522.1,
+      "generate_ms": 10044.0,
+      "previous_status": "correct"
+    },
+    {
+      "id": "multi-09",
+      "kind": "multihop",
+      "question": "Which pump models carry a pressure rating above 15 bar?",
+      "gold": "PX-36, PX-48, PX-54",
+      "status": "wrong",
+      "correct": false,
+      "abstained": false,
+      "answer": "The pumps that carry a pressure rating above 15 bar are:\n[1] PX-30 (Marlin series)\n[2] PX-48 (Titan series)",
+      "cited": [
+        1,
+        2
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-30.pdf",
+          "page": 2,
+          "score": 0.512
+        },
+        {
+          "source": "px-48.pdf",
+          "page": 2,
+          "score": 0.548
+        },
+        {
+          "source": "px-12.pdf",
+          "page": 2,
+          "score": 0.543
+        },
+        {
+          "source": "px-36.pdf",
+          "page": 2,
+          "score": 0.492
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 508.1,
+      "generate_ms": 9652.0,
+      "previous_status": "wrong"
+    },
+    {
+      "id": "multi-10",
+      "kind": "multihop",
+      "question": "Which pump models weigh more than 150 kg?",
+      "gold": "PX-48, PX-54",
+      "status": "wrong",
+      "correct": false,
+      "abstained": false,
+      "answer": "Based on the information provided in the context, both pumps are made of brass and have a maximum flow rate of 150 m³/h. Therefore, neither pump weighs more than 150 kg as they do not specify any additional weights beyond their materials.",
+      "cited": [],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "px-36.pdf",
+          "page": 2,
+          "score": 0.386
+        },
+        {
+          "source": "px-36.pdf",
+          "page": 1,
+          "score": 0.311
+        },
+        {
+          "source": "px-18.pdf",
+          "page": 1,
+          "score": 0.355
+        },
+        {
+          "source": "px-18.pdf",
+          "page": 2,
+          "score": 0.432
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 445.0,
+      "generate_ms": 10213.2,
+      "previous_status": "wrong"
     }
   ],
-  "note": "run in three chunks of 12 questions (--offset/--limit) and merged; same code, same config",
+  "note": "merged from 5 slices (_c0.json, _c1.json, _c2.json, _c3.json, _c4.json); same code, same config",
   "rescored": "verdicts recomputed from the stored answers; no model call"
 }

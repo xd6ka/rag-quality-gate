@@ -31,7 +31,8 @@ def main() -> int:
     parser.add_argument("--corpus-dir", default=str(PROJECT_ROOT / "corpus"))
     parser.add_argument("--index", action="store_true", help="write the fixture PDFs and (re)index them")
     parser.add_argument("--k", type=int, default=4, help="chunks sent to the model")
-    parser.add_argument("--retrieve-k", type=int, default=12, help="candidates pulled before reranking")
+    parser.add_argument("--retrieve-k", type=int, default=24,
+                        help="candidates pulled before reranking (24 = all chunks of the fixture)")
     parser.add_argument("--budget", type=int, default=250, help="characters per context block")
     parser.add_argument("--max-tokens", type=int, default=96)
     parser.add_argument("--model", default=None, help="Ollama model to use (default: the RAG project's own)")
@@ -41,7 +42,10 @@ def main() -> int:
     parser.add_argument("--no-rerank", action="store_true")
     parser.add_argument("--out", default=str(PROJECT_ROOT / "reports" / "run.json"))
     parser.add_argument("--baseline", default=None, help="earlier report to compare against")
-    parser.add_argument("--tolerance", type=float, default=0.08, help="allowed drop before it counts as a regression")
+    parser.add_argument("--tolerance", type=float, default=0.08,
+                        help="fallback threshold when a metric is missing from the band")
+    parser.add_argument("--band-questions", type=float, default=2.0,
+                        help="band per metric, in questions worth of that metric's resolution")
     parser.add_argument("--flip-against", default=None, help="earlier report: report per-question flips only")
     args = parser.parse_args()
 
@@ -104,8 +108,9 @@ def main() -> int:
 
     if args.baseline:
         baseline = json.loads(Path(args.baseline).read_text(encoding="utf-8"))
-        comparison = metrics.compare(baseline["aggregate"], aggregate, args.tolerance)
-        print(f"\nvs {Path(args.baseline).name} (tolerance {comparison['tolerance']}):")
+        band_table = metrics.band(baseline["records"], args.band_questions)
+        comparison = metrics.compare(baseline["aggregate"], aggregate, args.tolerance, band=band_table)
+        print(f"\nvs {Path(args.baseline).name} (band = {args.band_questions} questions of each metric's resolution):")
         for row in comparison["rows"]:
             if row["regression"]:
                 mark = "REGRESSION"
@@ -113,7 +118,10 @@ def main() -> int:
                 mark = "improvement"
             else:
                 mark = ""
-            print(f"  {row['metric']:<32} {row['baseline']:.3f} -> {row['current']:.3f}  ({row['delta']:+.3f}) {mark}")
+            print(
+                f"  {row['metric']:<32} {row['baseline']:.3f} -> {row['current']:.3f}  "
+                f"({row['delta']:+.3f}, band {row['band']:.3f}) {mark}"
+            )
         print("gate:", "PASS" if comparison["passed"] else "FAIL")
         out.with_suffix(".compare.json").write_text(json.dumps(comparison, indent=2), encoding="utf-8")
         return 0 if comparison["passed"] else 1

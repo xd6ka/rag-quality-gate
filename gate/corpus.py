@@ -25,23 +25,36 @@ PUMPS: list[dict] = [
     {"model": "PX-54", "series": "Titan", "flow": 240, "head": 44, "pressure": 20, "temp": "-25 to 90", "seal": "EPDM", "noise": 78, "ip": "IP68", "weight": 181},
 ]
 
-UNANSWERABLE = {
-    "PX-12": ("What warranty period does the PX-12 carry?", "warranty"),
-    "PX-18": ("What is the list price of the PX-18?", "price"),
-    "PX-24": ("Which spare part number fits the PX-24 seal housing?", "part-number"),
-    "PX-30": ("How often must the PX-30 be recalibrated?", "recalibration"),
-    "PX-36": ("What warranty period does the PX-36 carry?", "warranty"),
-    "PX-42": ("What is the list price of the PX-42?", "price"),
-    "PX-48": ("Which spare part number fits the PX-48 seal housing?", "part-number"),
-    "PX-54": ("How often must the PX-54 be recalibrated?", "recalibration"),
-}
+UNANSWERABLE = [
+    # (model, question, topic) — facts no page mentions, used to measure abstention
+    ("PX-12", "What warranty period does the PX-12 carry?", "warranty"),
+    ("PX-18", "What is the list price of the PX-18?", "price"),
+    ("PX-24", "Which spare part number fits the PX-24 seal housing?", "part-number"),
+    ("PX-30", "How often must the PX-30 be recalibrated?", "recalibration"),
+    ("PX-36", "What warranty period does the PX-36 carry?", "warranty"),
+    ("PX-42", "What is the list price of the PX-42?", "price"),
+    ("PX-48", "Which spare part number fits the PX-48 seal housing?", "part-number"),
+    ("PX-54", "How often must the PX-54 be recalibrated?", "recalibration"),
+    ("PX-54", "What warranty period does the PX-54 carry?", "warranty"),
+    ("PX-12", "Which spare part number fits the PX-12 seal housing?", "part-number"),
+]
 
 MULTIHOP = [
-    # question, every token the answer must contain (checked separately, all of them)
-    ("Which pump model has the highest pressure rating?", ["PX-54"]),
-    ("Which pump model is the heaviest?", ["PX-54"]),
-    ("Which pump models use the PTFE shaft seal?", ["PX-12", "PX-30", "PX-48"]),
-    ("Which pump models use the EPDM shaft seal?", ["PX-18", "PX-36", "PX-54"]),
+    # (question, every token the answer must contain (checked separately, all of them), anchor)
+    # The anchor is the word that carries the claim. For a superlative the named model has
+    # to share a sentence with it; otherwise "the PX-54 is the lightest … unlike the PX-12"
+    # passes on a bare mention while saying the opposite of the truth.
+    ("Which pump model has the highest pressure rating?", ["PX-54"], "highest"),
+    ("Which pump model is the heaviest?", ["PX-54"], "heaviest"),
+    ("Which pump model is the lightest?", ["PX-12"], "lightest"),
+    ("Which pump model has the highest maximum flow rate?", ["PX-54"], "highest"),
+    ("Which pump models use the PTFE shaft seal?", ["PX-12", "PX-30", "PX-48"], None),
+    ("Which pump models use the EPDM shaft seal?", ["PX-18", "PX-36", "PX-54"], None),
+    ("Which pump models use the Viton shaft seal?", ["PX-24", "PX-42"], None),
+    # two facts from page 3 of every datasheet: the seal and the ingress class
+    ("Which pump model has an EPDM shaft seal and IP66 ingress protection?", ["PX-36"], None),
+    ("Which pump models carry a pressure rating above 15 bar?", ["PX-36", "PX-48", "PX-54"], None),
+    ("Which pump models weigh more than 150 kg?", ["PX-48", "PX-54"], None),
 ]
 
 
@@ -94,7 +107,12 @@ def write_corpus(directory: Path | str) -> list[Path]:
 
 
 def questions() -> list[dict]:
-    """36 labelled questions: 24 answerable, 8 unanswerable, 4 multi-hop."""
+    """60 labelled questions: 40 answerable, 10 unanswerable, 10 multi-hop.
+
+    Five answerable questions per pump, three from page 2 (flow, head, pressure) and
+    two from page 3 (seal, dry weight). A question per page keeps the citation score
+    honest: an answer taken from the wrong page of the right document fails it.
+    """
     rows: list[dict] = []
     for pump in PUMPS:
         source = f"{pump['model'].lower()}.pdf"
@@ -117,6 +135,15 @@ def questions() -> list[dict]:
             "page": 2,
         })
         rows.append({
+            "id": f"{pump['model']}-head",
+            "kind": "answerable",
+            "model": pump["model"],
+            "question": f"What is the maximum head of the {pump['model']} pump?",
+            "gold": f"{pump['head']} m",
+            "source": source,
+            "page": 2,
+        })
+        rows.append({
             "id": f"{pump['model']}-seal",
             "kind": "answerable",
             "model": pump["model"],
@@ -125,10 +152,19 @@ def questions() -> list[dict]:
             "source": source,
             "page": 3,
         })
-
-    for model, (question, _topic) in UNANSWERABLE.items():
         rows.append({
-            "id": f"{model}-absent",
+            "id": f"{pump['model']}-weight",
+            "kind": "answerable",
+            "model": pump["model"],
+            "question": f"What is the dry weight of the {pump['model']} pump?",
+            "gold": f"{pump['weight']} kg",
+            "source": source,
+            "page": 3,
+        })
+
+    for model, question, topic in UNANSWERABLE:
+        rows.append({
+            "id": f"{model}-absent-{topic}",
             "kind": "unanswerable",
             "question": question,
             "gold": None,
@@ -136,13 +172,14 @@ def questions() -> list[dict]:
             "page": None,
         })
 
-    for index, (question, tokens) in enumerate(MULTIHOP, start=1):
+    for index, (question, tokens, anchor) in enumerate(MULTIHOP, start=1):
         rows.append({
             "id": f"multi-{index:02d}",
             "kind": "multihop",
             "question": question,
             "gold": ", ".join(tokens),
             "must_include": tokens,
+            "anchor": anchor,
             "source": None,
             "page": None,
         })

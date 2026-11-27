@@ -44,6 +44,29 @@ def fact_in(answer: str, gold: str | None) -> bool:
     return gold_n in answer_n
 
 
+def claims(answer: str, token: str | None, anchor: str | None) -> bool:
+    """Does the answer make the claim, or merely mention the token?
+
+    For a superlative question ("which pump is the lightest?") the round-trip
+    mention is not enough: ``The PX-54 is the lightest ... higher than the PX-12``
+    contains the right token in the wrong sentence and used to score as correct.
+    A token counts only if it shares a sentence with the anchor word, which is the
+    same test a reader applies.
+    """
+    if not token:
+        return False
+    present = fact_in(answer, token)
+    if not present or not anchor:
+        return present
+    sentences = [part for part in re.split(r"[.!?\n;]+", normalize(answer)) if part.strip()]
+    anchor_n = normalize(anchor)
+    for sentence in sentences:
+        if anchor_n in sentence and fact_in(sentence, token):
+            return True
+    return False
+
+
+
 def citations(answer: str) -> list[int]:
     """Block numbers cited in the answer, in order, 1-based, de-duplicated."""
     seen: list[int] = []
@@ -93,9 +116,10 @@ def score_record(row: dict, contexts: Sequence, answer: str, k: int) -> dict:
         status = "correct_refusal" if abstained else "hallucination"
     else:  # multihop: every required token must be present, not just one of them
         tokens = row.get("must_include") or [row.get("gold")]
+        anchor = row.get("anchor")
         status = (
             "correct"
-            if (not abstained and all(fact_in(answer, token) for token in tokens if token))
+            if (not abstained and all(claims(answer, token, anchor) for token in tokens if token))
             else "wrong"
         )
 
@@ -209,8 +233,49 @@ def flip_rate(first: Sequence[dict], second: Sequence[dict]) -> dict:
     }
 
 
-def compare(baseline: dict, current: dict, tolerance: float) -> dict:
-    """Per-metric delta against the baseline, judged in each metric's own direction."""
+def denominators(records: Sequence[dict]) -> dict:
+    """How many questions each metric is computed over — its resolution.
+
+    One question moves ``multihop.accuracy`` by 0.25 and ``abstention.recall`` by 0.125,
+    so a single tolerance across all metrics is the wrong instrument: it is either tight
+    enough to fire on one flipped multi-hop question or loose enough to hide a real drop
+    in abstention. The gate reads this table and sets a band per metric instead.
+    """
+    answerable = [r for r in records if r["kind"] == "answerable"]
+    absent = [r for r in records if r["kind"] == "unanswerable"]
+    multi = [r for r in records if r["kind"] == "multihop"]
+    correct = [r for r in answerable if r["status"] == "correct"]
+    answered = [r for r in answerable if not r["abstained"]]
+    return {
+        "retrieval.hit_rate": len(answerable),
+        "retrieval.mrr": len(answerable),
+        "answer.accuracy": len(answerable),
+        "answer.false_abstention_rate": len(answerable),
+        "abstention.recall": len(absent),
+        "abstention.hallucination_rate": len(absent),
+        "citation.support_rate": len(correct),
+        "citation.any_citation_rate": len(answered),
+        "multihop.accuracy": len(multi),
+    }
+
+
+def band(records: Sequence[dict], questions: float = 2.0) -> dict:
+    """Per-metric tolerance: ``questions`` questions worth of resolution.
+
+    The default of two questions is a rule, not a taste: identical runs on this fixture
+    flipped one question, so a drop smaller than two questions is inside the noise the
+    fixture itself produces.
+    """
+    table = denominators(records)
+    return {path: (round(questions / count, 4) if count else 1.0) for path, count in table.items()}
+
+
+def compare(baseline: dict, current: dict, tolerance: float = 0.08, band: dict | None = None) -> dict:
+    """Per-metric delta against the baseline, judged in each metric's own direction.
+
+    ``band`` gives the threshold per metric (see :func:`band`); ``tolerance`` is the
+    fallback for metrics missing from it.
+    """
     rows = []
     regressions = []
     improvements = []
@@ -218,15 +283,17 @@ def compare(baseline: dict, current: dict, tolerance: float) -> dict:
         before = metric_value(baseline, path)
         after = metric_value(current, path)
         delta = round(after - before, 4)
+        limit = (band or {}).get(path, tolerance)
         lower_better = path in LOWER_IS_BETTER
-        worse = delta > tolerance if lower_better else delta < -tolerance
-        better = delta < -tolerance if lower_better else delta > tolerance
+        worse = delta > limit if lower_better else delta < -limit
+        better = delta < -limit if lower_better else delta > limit
         rows.append(
             {
                 "metric": path,
                 "baseline": before,
                 "current": after,
                 "delta": delta,
+                "band": limit,
                 "lower_is_better": lower_better,
                 "regression": worse,
                 "improvement": better,
@@ -237,7 +304,8 @@ def compare(baseline: dict, current: dict, tolerance: float) -> dict:
         elif better:
             improvements.append(path)
     return {
-        "tolerance": tolerance,
+        "tolerance": tolerance if band is None else None,
+        "band": band,
         "rows": rows,
         "regressions": regressions,
         "improvements": improvements,

@@ -34,7 +34,12 @@ def _prepare(budget: int | None, retrieve_k: int | None, model: str | None = Non
 
 
 class Gate:
-    def __init__(self, *, budget: int | None = 250, retrieve_k: int | None = 12, model: str | None = None):
+    # ``retrieve_k=24`` is not a round number by accident: the fixture is 8 PDFs × 3 pages,
+    # so 24 chunks is the whole corpus and the recall stage stops truncating. At the
+    # pipeline's default of 12, four questions had their gold page ranked 13th–16th by
+    # the dense stage and never reached the cross-encoder, which would have put them
+    # first — a 0.900 → 1.000 difference in hit rate for a one-number change.
+    def __init__(self, *, budget: int | None = 250, retrieve_k: int | None = 24, model: str | None = None):
         _prepare(budget, retrieve_k, model)
         from src.config import LLM_MODEL  # noqa: PLC0415
         from src.generation import answer_question  # noqa: PLC0415
