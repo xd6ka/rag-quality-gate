@@ -370,3 +370,7 @@ qwen2.5:0.5b llama3.2:1b` (1.9 GB + 986 MB + 397 MB + 1.3 GB; the 0.5B run is fo
 the 3B run twenty-two). `--index` writes the eight PDFs into `corpus/` and embeds them into
 this repo's own `chroma_db`, so the gate never touches the RAG project's collection. The
 ablation embeds into `chroma_ablation/`, one collection per cell, and needs no model at all.
+
+## Licence
+
+MIT. See `LICENSE`.
