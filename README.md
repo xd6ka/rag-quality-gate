@@ -342,6 +342,47 @@ document. Fixing that is a retrieval change (per-document quotas, or a query per
 a two-step retrieve-then-retrieve), and this repo can say so because the runs are committed:
 `reports/real_multihop.json`, `reports/real_multihop_k8.json`.
 
+**The first of those three was tried.** The pipeline grew a `SOURCE_QUOTA` knob
+(`query_per_source`: the best *n* chunks of *each* document instead of one global top-24),
+it was measured on the same three questions at `k=4`, and the result is
+`reports/real_multihop_quota3.json`:
+
+| | no quota, `k=4` | quota 3, `k=4` |
+|---|---|---|
+| two-fact accuracy | 1/3 | **1/3** |
+| wall clock | 156 s | 261 s |
+
+The quota did exactly what it says. The second paper is now in the prompt: the RAG-vs-DPR
+blocks became `rag p7`, `rag p8`, `dpr p12`, `crag p7`, and the HyDE-vs-Lost ones became
+`hyde p5`, `dpr p6`, `dpr p8`, `hyde p6`. What it does not do is put the *fact* in the
+prompt, because of where the two numbers actually sit:
+
+| number | paper, page | dense rank inside its own document | cross-encoder, within that document's own pool |
+|---|---|---|---|
+| `59.1%` | DPR p5 | 11 | 3rd of 11 |
+| `20-point` | Lost-in-the-Middle p16 | 23 | **1st of 23** |
+| `4.3%` | RAG p2 | 7 | — |
+| `50%` | HyDE p5 | 5 | — |
+
+A quota of 3 asks each paper for its best three chunks by embedding similarity, and the
+evidence page is 11th and 23rd by that measure — so it is not among them. The quota
+guarantees a paper's *presence*, not its *evidence*. Raising it to 24 (192 candidates,
+~15 s of cross-encoder per question) did not fix it either: the pages enter the pool and
+then lose to chunks that merely resemble the two-part question, which is what a
+cross-encoder trained on single-passage questions does when handed two intents at once.
+
+So the run got slower (261 s against 156 s — four papers in the prompt is more prefill than
+one) and no more correct, and the answers changed shape without becoming grounded: the
+RAG-vs-DPR question went from *"89.7%"* to *"76.1%"*, the HyDE one from *"more than 0.2"* to
+*"by 4.1 points"*, both invented. A wrong answer in a new costume is not progress, and it is
+only visible because the two runs are kept side by side.
+
+The numbers point at the intent split rather than the budget: querying each clause
+separately moves its own page — `20-point` from 23rd to 3rd inside Lost-in-the-Middle,
+`59.1%` from 11th to 5th inside DPR, `4.3%` from 7th to 1st inside RAG. That is where the
+next change belongs: split the question, retrieve per clause, keep clause-local ranks.
+This section stays as the record of why that is the next thing and not the last one.
+
 
 ## The gate: a band per metric, not one tolerance
 
@@ -516,6 +557,11 @@ sleep or a disconnect, and re-running 60 questions to recover slice 4 is not a p
   fails on real papers" is a claim about two failures, each of which is readable in the
   committed report. The k=4 vs k=8 comparison is three questions at two settings, enough to
   show that doubling context did not add the missing paper, not enough to bound the effect.
+  The per-document quota is the same three questions at a third setting (`k=4`, quota 3),
+  so "1/3 → 1/3 with four papers in the prompt" is a statement about those three
+  questions: one of them is same-paper by construction, and the other two moved from one
+  wrong answer to another. The ranks in the diagnosis table are measured, not estimated,
+  and they are the part meant to be reusable.
 - The two corpora are not comparable runs: `budget` is 900 characters instead of 250 and
   `retrieve_k=24` is drawn from 1,005 chunks instead of from the whole corpus. The page-level
   citation check also means something different at 154 pages than at 24: a neighbouring page
@@ -531,7 +577,7 @@ sleep or a disconnect, and re-running 60 questions to recover slice 4 is not a p
 ```bash
 python -m venv venv && venv\Scripts\activate
 pip install -r requirements.txt          # pytest only; the system under test is the RAG project's
-pytest -q                                # 28 tests: 25 scoring, no model; 3 re-read the arXiv labels
+pytest -q                                # 29 tests: 26 scoring, no model; 3 re-read the arXiv labels
 
 # real runs borrow the RAG project's interpreter (torch, chromadb, sentence-transformers)
 ..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --index --out reports\run_3b_1.json
@@ -551,6 +597,7 @@ python -m gate.rescore reports\run_1p5b.json --write
 ..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --set real --index --out reports\real_run_3b.json
 ..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --set real --kind multihop --out reports\real_multihop.json
 ..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --set real --kind multihop --k 8 --out reports\real_multihop_k8.json
+..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --set real --kind multihop --source-quota 3 --out reports\real_multihop_quota3.json
 ..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --set real --budget 250 --out reports\real_run_3b_b250.json
 python -m gate.compare reports\real_run_3b.json reports\real_run_3b_b250.json --out reports\real_run_3b_b250.compare.json
 python -m gate.rescore reports\real_run_3b.json --diff                            # scorer changed? re-score, don't re-run

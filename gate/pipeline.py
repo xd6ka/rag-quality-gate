@@ -24,6 +24,7 @@ def _prepare(
     chroma_path: str | None = None,
     collection: str | None = None,
     embedding_model: str | None = None,
+    source_quota: int | None = None,
 ) -> None:
     """Environment must be set before project one's config module is imported."""
     if not RAG_ROOT.exists():
@@ -34,6 +35,9 @@ def _prepare(
         os.environ["CONTEXT_BUDGET"] = str(budget)
     if retrieve_k is not None:
         os.environ["RETRIEVE_K"] = str(retrieve_k)
+    if source_quota is not None:
+        # Chunks per document in the candidate pool; 0 restores the global top-k.
+        os.environ["SOURCE_QUOTA"] = str(source_quota)
     if model:
         os.environ["LLM_MODEL"] = model
     if embedding_model:
@@ -60,15 +64,17 @@ class Gate:
         chroma_path: str | None = None,
         collection: str | None = None,
         embedding_model: str | None = None,
+        source_quota: int | None = None,
     ):
-        _prepare(budget, retrieve_k, model, chroma_path, collection, embedding_model)
-        from src.config import EMBEDDING_MODEL, LLM_MODEL  # noqa: PLC0415
+        _prepare(budget, retrieve_k, model, chroma_path, collection, embedding_model, source_quota)
+        from src.config import EMBEDDING_MODEL, LLM_MODEL, SOURCE_QUOTA  # noqa: PLC0415
         from src.generation import answer_question  # noqa: PLC0415
         from src.retrieval import Retriever  # noqa: PLC0415
         from src.store import DocumentStore  # noqa: PLC0415
 
         self.model = LLM_MODEL
         self.embedding_model = EMBEDDING_MODEL
+        self.source_quota = SOURCE_QUOTA
         self._DocumentStore = DocumentStore
         self._answer_question = answer_question
         self._Retriever = Retriever

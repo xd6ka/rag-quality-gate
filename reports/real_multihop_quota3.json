@@ -1,0 +1,170 @@
+{
+  "config": {
+    "corpus_set": "real",
+    "chroma": "C:\\Users\\HP\\OneDrive\\Desktop\\my projects\\rag-quality-gate\\chroma_real",
+    "collection": "real",
+    "model": "qwen2.5:3b",
+    "k": 4,
+    "retrieve_k": 24,
+    "budget": 900,
+    "source_quota": 3,
+    "max_tokens": 96,
+    "rerank": true,
+    "questions": 3
+  },
+  "corpus": null,
+  "seconds": 261.2,
+  "aggregate": {
+    "questions": 3,
+    "retrieval": {
+      "hit_rate": null,
+      "mrr": null
+    },
+    "answer": {
+      "accuracy": null,
+      "wrong": 0,
+      "false_abstention_rate": null
+    },
+    "abstention": {
+      "recall": null,
+      "hallucination_rate": null
+    },
+    "citation": {
+      "support_rate": null,
+      "any_citation_rate": null
+    },
+    "multihop": {
+      "accuracy": 0.3333
+    }
+  },
+  "records": [
+    {
+      "id": "multi-rag-vs-dpr",
+      "kind": "multihop",
+      "question": "Two papers, two numbers: how close is RAG to state-of-the-art on FEVER, and what top-20 accuracy does DPR report on Natural Questions?",
+      "gold": "4.3% and 59.1%",
+      "status": "wrong",
+      "correct": false,
+      "abstained": false,
+      "answer": "RAG is closer to state-of-the-art on FEVER than DPR in Natural Questions [4][3]. DPR reports a Top-20 accuracy of 76.1% for Natural Questions [3].",
+      "cited": [
+        4,
+        3
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "rag-lewis-2020.pdf",
+          "page": 7,
+          "score": 0.512
+        },
+        {
+          "source": "rag-lewis-2020.pdf",
+          "page": 8,
+          "score": 0.548
+        },
+        {
+          "source": "dpr-karpukhin-2020.pdf",
+          "page": 12,
+          "score": 0.382
+        },
+        {
+          "source": "crag-2024.pdf",
+          "page": 7,
+          "score": 0.445
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 52921.0,
+      "generate_ms": 77983.9
+    },
+    {
+      "id": "multi-hyde-vs-lost",
+      "kind": "multihop",
+      "question": "By how much does Contriever underperform BM25 on TREC-Covid in HyDE, and how large is the accuracy disparity between the best and worst position reported for the 13B model?",
+      "gold": "50% and 20 points",
+      "status": "wrong",
+      "correct": false,
+      "abstained": false,
+      "answer": "[1] Contriever underperforms BM25 by 4.1 points on TREC-Covid in HyDE. [1] The accuracy disparity between the best and worst position reported for the 13B model is not directly provided in the given context. [1]",
+      "cited": [
+        1
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "hyde-2022.pdf",
+          "page": 5,
+          "score": 0.544
+        },
+        {
+          "source": "dpr-karpukhin-2020.pdf",
+          "page": 6,
+          "score": 0.577
+        },
+        {
+          "source": "dpr-karpukhin-2020.pdf",
+          "page": 8,
+          "score": 0.451
+        },
+        {
+          "source": "hyde-2022.pdf",
+          "page": 6,
+          "score": 0.525
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 2598.1,
+      "generate_ms": 63357.1
+    },
+    {
+      "id": "multi-graphrag-two-rows",
+      "kind": "multihop",
+      "question": "In GraphRAG's comparison, what comprehensiveness win rate do intermediate-level summaries reach on Podcast, and low-level community summaries on News?",
+      "gold": "57% and 64%",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "Intermediate-level summaries in the Podcast dataset achieved a comprehensiveness win rate of 57% (p<.001) [2]. Low-level community summaries in the News dataset achieved a comprehensiveness win rate of 64% (p<.001) [1][2].",
+      "cited": [
+        2,
+        1
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "graphrag-2024.pdf",
+          "page": 10,
+          "score": 0.817
+        },
+        {
+          "source": "graphrag-2024.pdf",
+          "page": 10,
+          "score": 0.821
+        },
+        {
+          "source": "graphrag-2024.pdf",
+          "page": 9,
+          "score": 0.687
+        },
+        {
+          "source": "lost-in-the-middle-2023.pdf",
+          "page": 18,
+          "score": 0.385
+        }
+      ],
+      "answerable": false,
+      "retrieve_ms": 2269.3,
+      "generate_ms": 62010.6
+    }
+  ]
+}
