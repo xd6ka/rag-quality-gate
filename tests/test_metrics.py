@@ -33,6 +33,24 @@ def test_short_gold_matches_on_word_boundary():
     assert not metrics.fact_in("Nothing is stated about that [1].", "no")
 
 
+def test_short_gold_ending_in_a_symbol_is_not_a_word_boundary():
+    """`\\b57%\\b` cannot match anything: "%" is already a non-word character.
+
+    Four answers in the real-corpus run quoted the source verbatim — "57%", "30%",
+    "90%", "10%" — and were scored wrong because the boundary was demanded on both
+    ends of a string that ends in a symbol. The fixture never caught it: its golds are
+    units ("10 bar"), which are longer than three characters and take the substring path.
+    """
+    assert metrics.fact_in("achieves 57% (p<.001)", "57%")
+    assert metrics.fact_in("increase accuracy by over 30% [1]", "30%")
+    assert metrics.fact_in("agreement higher than 90% with GPT-4", "90%")
+    assert metrics.fact_in("underperforms by more than 50%", "50%")
+    # A different number that merely starts the same way is still wrong.
+    assert not metrics.fact_in("accuracy of 157%", "57%")
+    # "57 %" and "57%" are the same fact; the pipeline's prompt sometimes spaces them.
+    assert metrics.fact_in("achieves 57 % (p<.001)", "57%")
+
+
 def test_citations_are_deduped_and_ordered():
     assert metrics.citations("Answer [2]. More [1][2][3].") == [2, 1, 3]
     assert metrics.citations("No citations here") == []
@@ -231,6 +249,26 @@ def test_compare_judges_error_rates_in_the_right_direction():
     back = metrics.compare(current, baseline, tolerance=0.08)
     assert set(back["regressions"]) == {"abstention.hallucination_rate", "abstention.recall"}
     assert back["passed"] is False
+
+
+def test_a_metric_without_questions_is_null_not_zero():
+    """Re-scored real-corpus report: 21 answerable, 4 unanswerable, no multi-hop rows.
+
+    Printing `multihop: 0.000` would claim the model failed every multi-hop question;
+    there were none. The gate skips the metric instead of comparing a blank.
+    """
+    rows = [
+        {"kind": "answerable", "status": "correct", "correct": True, "hit": True, "mrr": 1.0,
+         "supported": True, "abstained": False, "cited": [1]},
+    ]
+    agg = metrics.aggregate(rows)
+    assert agg["multihop"]["accuracy"] is None
+
+    comparison = metrics.compare({"multihop": {"accuracy": None},"answer": {"accuracy": 1.0}},
+                                 {"multihop": {"accuracy": 0.5}, "answer": {"accuracy": 1.0}})
+    assert "multihop.accuracy" in comparison["skipped"]
+    assert comparison["regressions"] == []
+    assert comparison["passed"] is True
 
 
 def test_flip_rate_counts_questions_that_changed_pass_state():

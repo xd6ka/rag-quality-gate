@@ -2,7 +2,16 @@ venv/
 __pycache__/
 .pytest_cache/
 corpus/
+# The eight arXiv papers are downloaded, not committed: 12 MB of third-party PDFs in a
+# repo is a redistribution question nobody wants to answer. `python -m gate.real_corpus
+# --download` restores them, and tests/test_real_corpus.py skips while they are absent.
+corpus_real/
 chroma_db/
+chroma_real/
 *.pyc
 chroma_ablation/
 reports/ablation_cells/
+# run logs are scratch; the JSON next to them is the artifact
+reports/*.log
+reports/*.err
+reports/.real_run.lock

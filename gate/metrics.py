@@ -27,20 +27,27 @@ def normalize(text: str) -> str:
     text = unicodedata.normalize("NFKD", text or "")
     text = text.replace("–", "-").replace("—", "-").replace("−", "-")
     text = re.sub(r"\s+", " ", text)
+    # "57 %" and "57%" are the same fact; so are "10 bar" and "10  bar" after collapsing.
+    text = re.sub(r"(\d)\s*(%)", r"\1\2", text)
     return text.strip().lower()
 
 
 def fact_in(answer: str, gold: str | None) -> bool:
     """Is the gold fact literally in the answer?
 
-    Short golds ("yes", "no") are matched on word boundaries: a substring check
-    would score "no" inside "not" and turn every refusal into a pass.
+    Short golds ("yes", "no", "57%") are matched on word boundaries: a substring check
+    would score "no" inside "not" and turn every refusal into a pass. The boundary is
+    only required where the gold's own edge is a word character — ``\\b57%\\b`` can
+    never match, because ``%`` is already a non-word character, and that cost four
+    correct percentage answers their pass before it was fixed.
     """
     if not gold:
         return False
     answer_n, gold_n = normalize(answer), normalize(gold)
     if len(gold_n) <= 3:
-        return re.search(rf"\b{re.escape(gold_n)}\b", answer_n) is not None
+        left = r"\b" if re.match(r"\w", gold_n) else ""
+        right = r"\b" if re.search(r"\w$", gold_n) else ""
+        return re.search(rf"{left}{re.escape(gold_n)}{right}", answer_n) is not None
     return gold_n in answer_n
 
 
@@ -81,19 +88,28 @@ def is_abstention(answer: str) -> bool:
     return bool(ABSTENTION_PATTERNS.search(answer or ""))
 
 
-def retrieval_rank(contexts: Sequence, source: str | None, page: int | None) -> int | None:
-    """1-based rank of the first chunk on the gold page, or None if absent."""
-    if not source or page is None:
+def retrieval_rank(contexts: Sequence, source: str | None, page: int | None,
+                   pages: Sequence[int] | None = None) -> int | None:
+    """1-based rank of the first chunk on the gold page, or None if absent.
+
+    ``pages`` lets a row name more than one acceptable page: some facts are stated in
+    the body and repeated in an appendix, and a retriever that lands on the appendix
+    has genuinely found the fact rather than missed it.
+    """
+    if not source:
+        return None
+    wanted = set(pages) if pages else ({page} if page is not None else set())
+    if not wanted:
         return None
     for index, chunk in enumerate(contexts, start=1):
-        if chunk.source == source and int(chunk.page) == int(page):
+        if chunk.source == source and int(chunk.page) in wanted:
             return index
     return None
 
 
 def score_record(row: dict, contexts: Sequence, answer: str, k: int) -> dict:
     """Turn one (question, contexts, answer) triple into one scoreable record."""
-    rank = retrieval_rank(contexts, row.get("source"), row.get("page"))
+    rank = retrieval_rank(contexts, row.get("source"), row.get("page"), row.get("pages"))
     cited = citations(answer)
     abstained = is_abstention(answer)
 
@@ -181,7 +197,10 @@ def aggregate(records: Sequence[dict]) -> dict:
             "any_citation_rate": _rate(len(cited_any), len(answered)),
         },
         "multihop": {
-            "accuracy": _rate(len([r for r in multi if r["status"] == "correct"]), len(multi)),
+            # None, not 0.0: a corpus set without multi-hop questions did not score
+            # zero on them, it never asked them, and a report must not say otherwise.
+            "accuracy": _rate(len([r for r in multi if r["status"] == "correct"]), len(multi))
+            if multi else None,
         },
     }
 
@@ -215,6 +234,14 @@ def metric_value(aggregate_doc: dict, path: str) -> float:
     for part in path.split("."):
         node = node.get(part, {}) if isinstance(node, dict) else {}
     return float(node) if isinstance(node, (int, float)) else 0.0
+
+
+def metric_absent(aggregate_doc: dict, path: str) -> bool:
+    """True when the report carries no number for this metric (``null``, not ``0``)."""
+    node = aggregate_doc
+    for part in path.split("."):
+        node = node.get(part, {}) if isinstance(node, dict) else None
+    return node is None
 
 
 def flip_rate(first: Sequence[dict], second: Sequence[dict]) -> dict:
@@ -279,7 +306,13 @@ def compare(baseline: dict, current: dict, tolerance: float = 0.08, band: dict |
     rows = []
     regressions = []
     improvements = []
+    skipped = []
     for path in GATE_METRICS:
+        if metric_absent(baseline, path) or metric_absent(current, path):
+            # A metric with no questions behind it is not a zero, it is a blank. Comparing
+            # a blank against a number would either invent a regression or hide one.
+            skipped.append(path)
+            continue
         before = metric_value(baseline, path)
         after = metric_value(current, path)
         delta = round(after - before, 4)
@@ -307,6 +340,7 @@ def compare(baseline: dict, current: dict, tolerance: float = 0.08, band: dict |
         "tolerance": tolerance if band is None else None,
         "band": band,
         "rows": rows,
+        "skipped": skipped,
         "regressions": regressions,
         "improvements": improvements,
         "passed": not regressions,

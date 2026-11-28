@@ -15,10 +15,21 @@ import json
 import time
 from pathlib import Path
 
-from . import corpus, metrics
+from . import corpus, metrics, real_corpus
 from .pipeline import Gate
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+# Defaults per corpus set. The fixture is 24 chunks of 250 characters and fits the
+# pipeline's usual settings; the real set is 8 arXiv papers (~300 chunks) where a
+# 250-character window cuts the sentence that carries the answer in half, so those
+# two numbers have to be chosen rather than inherited.
+DEFAULTS = {
+    "fixture": {"corpus_dir": PROJECT_ROOT / "corpus", "chroma": PROJECT_ROOT / "chroma_db",
+                "collection": "quality_gate", "budget": 250, "retrieve_k": 24},
+    "real": {"corpus_dir": PROJECT_ROOT / "corpus_real", "chroma": PROJECT_ROOT / "chroma_real",
+             "collection": "real", "budget": 900, "retrieve_k": 24},
+}
 
 
 def build_corpus(directory: Path) -> list[Path]:
@@ -28,12 +39,16 @@ def build_corpus(directory: Path) -> list[Path]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Answer-quality gate for the RAG pipeline")
-    parser.add_argument("--corpus-dir", default=str(PROJECT_ROOT / "corpus"))
-    parser.add_argument("--index", action="store_true", help="write the fixture PDFs and (re)index them")
+    parser.add_argument("--set", dest="corpus_set", default="fixture", choices=list(DEFAULTS),
+                        help="fixture = the synthetic 60-question set, real = the eight arXiv papers")
+    parser.add_argument("--corpus-dir", default=None)
+    parser.add_argument("--chroma", default=None, help="Chroma directory to read")
+    parser.add_argument("--collection", default=None)
+    parser.add_argument("--index", action="store_true", help="write/download the PDFs and (re)index them")
     parser.add_argument("--k", type=int, default=4, help="chunks sent to the model")
-    parser.add_argument("--retrieve-k", type=int, default=24,
+    parser.add_argument("--retrieve-k", type=int, default=None,
                         help="candidates pulled before reranking (24 = all chunks of the fixture)")
-    parser.add_argument("--budget", type=int, default=250, help="characters per context block")
+    parser.add_argument("--budget", type=int, default=None, help="characters per context block")
     parser.add_argument("--max-tokens", type=int, default=96)
     parser.add_argument("--model", default=None, help="Ollama model to use (default: the RAG project's own)")
     parser.add_argument("--offset", type=int, default=0, help="skip N questions first (debugging)")
@@ -49,7 +64,12 @@ def main() -> int:
     parser.add_argument("--flip-against", default=None, help="earlier report: report per-question flips only")
     args = parser.parse_args()
 
-    rows = corpus.questions()
+    defaults = DEFAULTS[args.corpus_set]
+    corpus_dir = Path(args.corpus_dir) if args.corpus_dir else defaults["corpus_dir"]
+    retrieval_k = args.retrieve_k or defaults["retrieve_k"]
+    budget = args.budget or defaults["budget"]
+
+    rows = real_corpus.questions() if args.corpus_set == "real" else corpus.questions()
     if args.kind != "all":
         rows = [row for row in rows if row["kind"] == args.kind]
     if args.offset:
@@ -59,14 +79,20 @@ def main() -> int:
 
     # The model is an argument, not a constant: "the same pipeline, a smaller model" is
     # the comparison most readers of a RAG repo actually want.
-    gate = Gate(budget=args.budget, retrieve_k=args.retrieve_k, model=args.model)
-    print(f"model: {gate.model}")
+    gate = Gate(budget=budget, retrieve_k=retrieval_k, model=args.model,
+                chroma_path=str(Path(args.chroma) if args.chroma else defaults["chroma"]),
+                collection=args.collection or defaults["collection"])
+    print(f"model: {gate.model}  corpus: {args.corpus_set}  budget: {budget}  chunks: {gate.chunks()}")
 
     corpus_info = None
     if args.index:
-        paths = build_corpus(Path(args.corpus_dir))
-        corpus_info = gate.index(Path(args.corpus_dir))
+        if args.corpus_set == "real":
+            paths = real_corpus.fetch(corpus_dir)
+        else:
+            paths = build_corpus(corpus_dir)
+        corpus_info = gate.index(corpus_dir)
         print(f"indexed {len(paths)} PDFs -> {corpus_info['chunks_total']} chunks")
+        corpus_info["total_chunks"] = gate.chunks()
 
     started = time.perf_counter()
     records = []
@@ -81,10 +107,13 @@ def main() -> int:
     aggregate = metrics.aggregate(records)
     report = {
         "config": {
+            "corpus_set": args.corpus_set,
+            "chroma": args.chroma or str(defaults["chroma"]),
+            "collection": args.collection or defaults["collection"],
             "model": gate.model,
             "k": args.k,
-            "retrieve_k": args.retrieve_k,
-            "budget": args.budget,
+            "retrieve_k": retrieval_k,
+            "budget": budget,
             "max_tokens": args.max_tokens,
             "rerank": not args.no_rerank,
             "questions": len(rows),

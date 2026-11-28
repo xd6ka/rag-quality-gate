@@ -11,7 +11,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import corpus, metrics
+from . import corpus, metrics, real_corpus
 
 
 @dataclass
@@ -23,9 +23,21 @@ class StoredChunk:
     score: float
 
 
+def labels_for(document: dict) -> dict:
+    """Which question set this report was scored against.
+
+    ``config.corpus_set`` is what decides it: re-scoring a real-corpus report against the
+    fixture would raise a KeyError on the first id, and re-scoring it against nothing at
+    all would leave the old verdicts in place while claiming they were recomputed.
+    """
+    if document.get("config", {}).get("corpus_set") == "real":
+        return {row["id"]: row for row in real_corpus.questions()}
+    return {row["id"]: row for row in corpus.questions()}
+
+
 def rescore_report(path: Path) -> tuple[dict, list[str]]:
     document = json.loads(path.read_text(encoding="utf-8"))
-    rows = {row["id"]: row for row in corpus.questions()}
+    rows = labels_for(document)
     config = document.get("config", {})
     k = config.get("k", 4)
 

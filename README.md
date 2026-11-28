@@ -55,6 +55,13 @@ is the heaviest?") sit at 0.500. Doubling the context to `k=8` does not move it 
 `reports/multihop_k8.json` is 5/10, the same as `k=4`. The facts are all retrievable; the 3B
 model cannot compare eight datasheets, and paying for more context does not fix that.
 
+**The fixture is too easy, and it took real papers to prove it.** A second set of eight
+open-access arXiv papers (1,005 chunks, 154 pages) drops accuracy 1.000 → 0.762, citation
+support 1.000 → 0.563, and refusal recall 0.700 → 0.500 — with one invention that carries a
+number, a benchmark name and a citation for a sentence no paper contains. Building that set
+also found a scorer bug: `\b57%\b` can never match, and five correct percentage answers were
+scored wrong until it was fixed. Details in [the real-corpus section](#the-same-gate-on-real-papers-and-what-the-fixture-was-hiding).
+
 ## Four models, four failure modes
 
 Same corpus, same `k=4`, same prompt, same 60 questions, four local models:
@@ -179,6 +186,84 @@ passages: `), and this pipeline's `embed_query` has no hook for it, so the chall
 measured slightly worse than it could be. That cuts both ways: an embedder that needs a
 prompt the pipeline cannot send is an embedder that needs a code change, not a config
 value.
+
+
+## The same gate on real papers (and what the fixture was hiding)
+
+The sixty questions above are asked of eight PDFs written for this repo: three pages each,
+one fact per page, no tables, no ligatures, no appendix. The gate scored 1.000 on them, and
+that number says more about the fixture than about the pipeline. So the second set is eight
+open-access arXiv papers on retrieval (1,005 chunks, ~154 pages) with 25 hand-written
+questions whose every label is a quoted sentence plus the page it prints on:
+
+| paper | id |
+|---|---|
+| Lewis et al. 2020, *Retrieval-Augmented Generation* | 2005.11401 |
+| Karpukhin et al. 2020, *Dense Passage Retrieval* | 2004.04906 |
+| Gao et al. 2023, *RAG for LLMs: a survey* | 2312.10997 |
+| Asai et al. 2023, *Self-RAG* | 2310.11511 |
+| Yan et al. 2024, *Corrective RAG* | 2401.15884 |
+| Gao et al. 2022, *HyDE* | 2212.10496 |
+| Liu et al. 2023, *Lost in the Middle* | 2307.03172 |
+| Edge et al. 2024, *GraphRAG* | 2404.16130 |
+
+`gate/real_corpus.py` holds the URLs and the labels; `python -m gate.real_corpus --verify`
+re-reads all eight PDFs and checks that each quote prints on the page it claims and that
+each gold value is printed there too. Nothing is trusted because it was written down.
+
+| metric | fixture, 60 q, 3B | **8 arXiv papers, 25 q, 3B** |
+|---|---|---|
+| retrieval hit rate (gold page in context) | 1.000 | **0.857 (18/21)** |
+| retrieval MRR | 1.000 | **0.786** |
+| answer accuracy (answerable) | 1.000 (40) | **0.762 (16/21)** |
+| false abstention on answerable | 0.000 | **0.095 (2)** |
+| abstention recall (unanswerable) | 0.700 (10) | **0.500 (2/4)** |
+| hallucination rate (answered anyway) | 0.300 | **0.500 (2/4)** |
+| citation support (cited the gold page) | 1.000 | **0.563 (9/16)** |
+| any citation at all | 1.000 | 1.000 |
+| wall clock | 1362.6 s | 1298.9 s |
+
+Config differs from the fixture table on purpose and is not comparable: `budget=900`
+characters instead of 250 (a 250-character window cuts the sentence carrying the answer
+roughly in half on a paper page), `retrieve_k=24` out of 1,005 chunks instead of out of 24.
+Both are the honest settings for a real corpus, and neither is the fixture's config, so the
+two columns are two different measurements, not a before-and-after.
+
+**Four things the fixture could not show.**
+
+1. **Refusal collapses to a coin toss.** On the fixture the 3B model refused 7 of 10
+   unanswerable questions. Here it refused 2 of 4 — and one of the two inventions is the
+   worst kind: *"GraphRAG reports an exact match score of 49.4 on the HotpotQA dev set [3]"*.
+   A number, a benchmark, a citation, and no such sentence anywhere in the eight papers
+   (`HotpotQA dev` is one of the checked-absent strings). The fixture's refusals were asked
+   of pages that never mentioned the topic; here retrieval always returns something
+   topically adjacent, and "the context talks about GraphRAG, so an exact-match score is
+   plausible" is enough for the model to fill the gap.
+2. **A right answer on the wrong page is a miss.** `rag-fever` answered *"within 4.3% of
+   state-of-the-art"* correctly with `rank=None`: the page that states it was never
+   retrieved, the model knew the fact anyway. Citation support 0.563 is the same failure
+   from the other side — 7 of 16 correct answers cited a block that is not the page holding
+   the fact. On a three-page document a neighbour page is usually harmless; across 154
+   pages "somewhere in the paper" is what an unsourced answer looks like.
+3. **Tables and near-misses.** `dpr-nq-top20` answered 78.1 where the paper says 59.1 —
+   a plausible number from a neighbouring table row, which the string check catches and a
+   net of human readers would not. `rag-generator` answered *"RAG uses LLaMA2"* where the
+   paper says BART-large: a real model name, in the right paper family, on the wrong page.
+4. **The scorer had a bug that only real data could find.** Five answers quoted the source
+   verbatim — `57%`, `30%`, `90%`, `50%`, `10%` — and were scored **wrong**, because
+   `fact_in` applied a `\b…\b` boundary to gold strings of three characters or fewer, and
+   `\b57%\b` can never match: `%` is already a non-word character, so there is no boundary
+   after it. The fixture never hit it: its short golds are units like `10 bar`, four
+   characters or more, which take the substring path. Accuracy on this run went 0.524 →
+   0.762 after fixing one regex and re-scoring the stored answers (`gate.rescore`), no
+   model re-run; five questions changed verdict, all of them from wrong to correct. The
+   lesson is not
+   "write better regexes" but that a scorer only exercised on synthetic text is a scorer
+   tested on the easy cases of its own assumptions.
+
+The report is `reports/real_run_3b.json`, marked `"rescored"` — verdicts recomputed from
+the stored answers by the fixed scorer. `multihop.accuracy` is `null`, not `0.000`: this
+set has no multi-hop questions, and a blank is not a zero.
 
 
 ## The gate: a band per metric, not one tolerance
@@ -344,13 +429,25 @@ sleep or a disconnect, and re-running 60 questions to recover slice 4 is not a p
   one index whose candidate window can hold the whole corpus. On a real corpus the dense
   stage has to earn its place, and a 0.125 dense hit-rate gap would matter much more than it
   does here.
+- The real-corpus column is 21 answerable and 4 unanswerable questions — one question is
+  0.048 on accuracy and 0.25 on refusal recall, so the 0.700 → 0.500 refusal drop is two
+  questions, not five. It is a signal strong enough to name a failure mode, not an estimate.
+- The two corpora are not comparable runs: `budget` is 900 characters instead of 250 and
+  `retrieve_k=24` is drawn from 1,005 chunks instead of from the whole corpus. The page-level
+  citation check also means something different at 154 pages than at 24: a neighbouring page
+  is harmless in a datasheet and is a different paper in a survey.
+- The arXiv labels were written by reading the extracted text, so a label is as good as
+  `pypdf`'s extraction: tables arrive as inline numbers (`p9: Accuracy ... 84.3`), and a
+  question about a table cell is asking about something the model never sees as a grid.
+  `--verify` checks that the quote prints on the page; it cannot check that the sentence
+  meant what the question implies.
 
 ## Reproduce
 
 ```bash
 python -m venv venv && venv\Scripts\activate
 pip install -r requirements.txt          # pytest only; the system under test is the RAG project's
-pytest -q                                # 23 scoring tests, no model, under a second
+pytest -q                                # 28 tests: 25 scoring, no model; 3 re-read the arXiv labels
 
 # real runs borrow the RAG project's interpreter (torch, chromadb, sentence-transformers)
 ..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --index --out reports\run_3b_1.json
@@ -363,14 +460,24 @@ python -m gate.rescore reports\run_1p5b.json --write
 
 # embedder ablation: retrieval only, one subprocess per model, about two minutes
 ..\rag-document-assistant\venv\Scripts\python.exe -m gate.embedder_ablation --modes "dense:24,full:24,full:12" --out reports\embedder_ablation.json
+
+# the real corpus: eight arXiv papers, ~12 MB, downloaded rather than committed
+..\rag-document-assistant\venv\Scripts\python.exe -m gate.real_corpus --download
+..\rag-document-assistant\venv\Scripts\python.exe -m gate.real_corpus --verify   # labels clean?
+..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --set real --index --out reports\real_run_3b.json
+python -m gate.rescore reports\real_run_3b.json --diff                            # scorer changed? re-score, don't re-run
 ```
+
+`--set real` picks the real corpus, its own `chroma_real/` collection and `budget=900`;
+`--set fixture` is the default and keeps 250. The papers are not committed (12 MB of
+third-party PDFs is a redistribution question), so `tests/test_real_corpus.py` skips while
+they are absent and CI downloads them first. The real run is 25 questions at ~52 s each.
 
 Needs `ollama serve` with the models pulled: `ollama pull qwen2.5:3b qwen2.5:1.5b
 qwen2.5:0.5b llama3.2:1b` (1.9 GB + 986 MB + 397 MB + 1.3 GB; the 0.5B run is four minutes,
 the 3B run twenty-two). `--index` writes the eight PDFs into `corpus/` and embeds them into
 this repo's own `chroma_db`, so the gate never touches the RAG project's collection. The
 ablation embeds into `chroma_ablation/`, one collection per cell, and needs no model at all.
-
 ## Licence
 
 MIT. See `LICENSE`.
