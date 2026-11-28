@@ -214,8 +214,14 @@ def score_record(row: dict, contexts: Sequence, answer: str, k: int) -> dict:
     }
 
 
-def _rate(numerator: int, denominator: int) -> float:
-    return round(numerator / denominator, 4) if denominator else 0.0
+def _rate(numerator: int, denominator: int) -> float | None:
+    """A rate over an empty set is a blank, not a zero.
+
+    ``multihop.accuracy = 0.0`` on a corpus with no multi-hop questions reads as "the
+    model failed them all", which is the opposite of what happened: they were never
+    asked. ``None`` travels through ``compare`` as a skipped metric.
+    """
+    return round(numerator / denominator, 4) if denominator else None
 
 
 def aggregate(records: Sequence[dict]) -> dict:
@@ -232,7 +238,8 @@ def aggregate(records: Sequence[dict]) -> dict:
         "questions": len(records),
         "retrieval": {
             "hit_rate": _rate(sum(1 for r in answerable if r["hit"]), len(answerable)),
-            "mrr": round(sum(r["mrr"] for r in answerable) / len(answerable), 4) if answerable else 0.0,
+            "mrr": (round(sum(r["mrr"] for r in answerable) / len(answerable), 4)
+                    if answerable else None),
         },
         "answer": {
             "accuracy": _rate(len(correct), len(answerable)),
@@ -250,10 +257,7 @@ def aggregate(records: Sequence[dict]) -> dict:
             "any_citation_rate": _rate(len(cited_any), len(answered)),
         },
         "multihop": {
-            # None, not 0.0: a corpus set without multi-hop questions did not score
-            # zero on them, it never asked them, and a report must not say otherwise.
-            "accuracy": _rate(len([r for r in multi if r["status"] == "correct"]), len(multi))
-            if multi else None,
+            "accuracy": _rate(len([r for r in multi if r["status"] == "correct"]), len(multi)),
         },
     }
 

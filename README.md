@@ -196,8 +196,10 @@ value.
 The sixty questions above are asked of eight PDFs written for this repo: three pages each,
 one fact per page, no tables, no ligatures, no appendix. The gate scored 1.000 on them, and
 that number says more about the fixture than about the pipeline. So the second set is eight
-open-access arXiv papers on retrieval (1,005 chunks, ~154 pages) with 25 hand-written
-questions whose every label is a quoted sentence plus the page it prints on:
+open-access arXiv papers on retrieval (1,005 chunks, ~154 pages) with 28 hand-written
+questions: 25 single-fact ones whose every label is a quoted sentence plus the page it
+prints on, and 3 two-fact ones that need numbers from two papers at once (run separately,
+`--kind multihop`, because the single-fact run predates them):
 
 | paper | id |
 |---|---|
@@ -304,6 +306,41 @@ along with the answer.
 Which is the same lesson as the fixture's recall depth, one layer down: the number that
 matters is not how much context you can afford but what a context block contains. A window
 is a unit of *claims*, not of characters.
+
+**Two facts are not one fact twice.** Three questions in the set need two numbers, two of
+them from two different papers (`multi-rag-vs-dpr`: RAG's FEVER gap and DPR's NQ top-20;
+`multi-hyde-vs-lost`: HyDE's BM25 gap on TREC-Covid and Lost-in-the-Middle's 20-point
+disparity; `multi-graphrag-two-rows`: GraphRAG's 57% and 64%). They are scored by token
+presence, not by a gold page — an answer has to carry both numbers, and the labels are
+checked against the corpus the same way (`--verify` refuses a token that prints in more
+than three papers, or in none).
+
+| | `k=4` | `k=8` |
+|---|---|---|
+| two-fact accuracy (3) | 1/3 | **1/3** |
+| wall clock | 156 s | 388 s |
+
+The one that passes is the same-paper pair, and it passes because both numbers sit in one
+sentence on one page: *"…win rates of 57% (p<.001) and 64% (p<.001)"*. The two cross-paper
+questions fail, and both fail the same way — retrieval never returns the second paper. At
+`k=4` all four blocks for the RAG-vs-DPR question came from `rag-lewis-2020.pdf`; at `k=8`,
+seven of eight did, and the one DPR block was page 12, not the page with the number.
+
+What the model does with that hole is worse than refusing: it fills it with a confident
+number. At `k=4`: *"DPR reports a top-20 accuracy of 89.7% on Natural Questions"*
+(the paper says 59.1%) and *"Contriever underperforms BM25 by more than 0.2"* (the paper
+says more than 50%). At `k=8`: *"76.1% on the development set"*, *"26.3 percentage points"*,
+*"48.0 percentage points"* — none of these numbers exists in any of the eight papers, and
+all four are formatted like the real ones.
+
+This is the fixture's multi-hop result with the cause relocated. On datasheets, 5/10 was a
+model limit: the facts were retrievable and the model could not compare eight of them.
+Here, `k=8` does not help either, but the reason is upstream — a question about two papers
+is one query, and the dense stage answers it with the paper the question leads with. MMR
+reranks for diversity *within* the candidate pool it was given, and it never saw the second
+document. Fixing that is a retrieval change (per-document quotas, or a query per claim, or
+a two-step retrieve-then-retrieve), and this repo can say so because the runs are committed:
+`reports/real_multihop.json`, `reports/real_multihop_k8.json`.
 
 
 ## The gate: a band per metric, not one tolerance
@@ -475,6 +512,10 @@ sleep or a disconnect, and re-running 60 questions to recover slice 4 is not a p
   The 900-vs-250 window comparison rests on the same 21 answerable questions: the 0.095
   accuracy move is exactly at the band, so it is reported as two questions and read together
   with the per-question flips, not as a rate difference.
+- Two-fact accuracy on the real set is **1 of 3**: one question is 0.333, so "multi-hop
+  fails on real papers" is a claim about two failures, each of which is readable in the
+  committed report. The k=4 vs k=8 comparison is three questions at two settings, enough to
+  show that doubling context did not add the missing paper, not enough to bound the effect.
 - The two corpora are not comparable runs: `budget` is 900 characters instead of 250 and
   `retrieve_k=24` is drawn from 1,005 chunks instead of from the whole corpus. The page-level
   citation check also means something different at 154 pages than at 24: a neighbouring page
@@ -508,6 +549,8 @@ python -m gate.rescore reports\run_1p5b.json --write
 ..\rag-document-assistant\venv\Scripts\python.exe -m gate.real_corpus --download
 ..\rag-document-assistant\venv\Scripts\python.exe -m gate.real_corpus --verify   # labels clean?
 ..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --set real --index --out reports\real_run_3b.json
+..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --set real --kind multihop --out reports\real_multihop.json
+..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --set real --kind multihop --k 8 --out reports\real_multihop_k8.json
 ..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --set real --budget 250 --out reports\real_run_3b_b250.json
 python -m gate.compare reports\real_run_3b.json reports\real_run_3b_b250.json --out reports\real_run_3b_b250.compare.json
 python -m gate.rescore reports\real_run_3b.json --diff                            # scorer changed? re-score, don't re-run

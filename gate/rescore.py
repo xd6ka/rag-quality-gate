@@ -50,8 +50,11 @@ def rescore_report(path: Path) -> tuple[dict, list[str]]:
         fresh["retrieve_ms"] = record.get("retrieve_ms")
         fresh["generate_ms"] = record.get("generate_ms")
         fresh["previous_status"] = record.get("previous_status", record["status"])
-        if fresh["previous_status"] != fresh["status"]:
-            changes.append(f"{record['id']}: {fresh['previous_status']} -> {fresh['status']}")
+        # Compare against what the report says *now*, not against the original: re-scoring
+        # a report twice must report nothing the second time, or the log claims changes
+        # that already happened.
+        if record["status"] != fresh["status"]:
+            changes.append(f"{record['id']}: {record['status']} -> {fresh['status']}")
         records.append(fresh)
 
     document["records"] = records

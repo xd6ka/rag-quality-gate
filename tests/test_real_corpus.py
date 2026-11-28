@@ -32,7 +32,8 @@ def test_the_set_has_the_shape_the_scorer_expects():
     kinds = [row["kind"] for row in rows]
     assert kinds.count("unanswerable") >= 3, "the gate is worthless without refusals to test"
     assert kinds.count("answerable") >= 20
-    assert set(kinds) == {"answerable", "unanswerable"}
+    assert kinds.count("multihop") >= 3, "two-fact questions are where quoting stops working"
+    assert set(kinds) <= {"answerable", "unanswerable", "multihop"}
     for row in rows:
         if row["kind"] == "answerable":
             assert row["source"] in real_corpus.PAPERS
@@ -40,6 +41,9 @@ def test_the_set_has_the_shape_the_scorer_expects():
             assert row["quote"] and row["gold"]
             assert row["gold"].lower() in row["quote"].lower(), \
                 f"{row['id']}: the quote must contain the gold value, or it proves nothing"
+        if row["kind"] == "multihop":
+            assert len(row["must_include"]) >= 2, f"{row['id']}: one token is a single-fact question"
+            assert not row.get("page"), f"{row['id']}: a multi-hop answer has no single gold page"
 
 
 def test_every_label_matches_the_paper():

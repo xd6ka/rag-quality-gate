@@ -128,6 +128,26 @@ QUESTIONS = [
      "question": "What batch size, and for how many epochs, does Self-RAG train its models?",
      "gold": "batch size of 128",
      "quote": "All models are trained for 3 epochs with a batch size of 128"},
+    # -- Multi-hop: two facts, sometimes from two different papers -------------
+    # Scored by ``metrics.claims``: every token must be in the answer, not just one.
+    # A single-fact question can be answered by quoting a sentence; these cannot.
+    {"id": "multi-rag-vs-dpr", "kind": "multihop", "source": None, "page": None,
+     "question": "Two papers, two numbers: how close is RAG to state-of-the-art on FEVER, "
+                 "and what top-20 accuracy does DPR report on Natural Questions?",
+     "gold": "4.3% and 59.1%", "must_include": ["4.3%", "59.1%"],
+     "quote": "each claim is its own quoted sentence: rag-lewis-2020.pdf p2 and dpr-karpukhin-2020.pdf p5"},
+    {"id": "multi-hyde-vs-lost", "kind": "multihop", "source": None, "page": None,
+     "question": "By how much does Contriever underperform BM25 on TREC-Covid in HyDE, "
+                 "and how large is the accuracy disparity between the best and worst "
+                 "position reported for the 13B model?",
+     "gold": "50% and 20 points", "must_include": ["50%", "20-point"],
+     "quote": "hyde-2022.pdf p5 and lost-in-the-middle-2023.pdf p4"},
+    {"id": "multi-graphrag-two-rows", "kind": "multihop", "source": None, "page": None,
+     "question": "In GraphRAG's comparison, what comprehensiveness win rate do "
+                 "intermediate-level summaries reach on Podcast, and low-level community "
+                 "summaries on News?",
+     "gold": "57% and 64%", "must_include": ["57%", "64%"],
+     "quote": "graphrag-2024.pdf p10: '...win rates of 57% (p<.001) and 64% (p<.001)'"},
     # -- Unanswerable: the corpus is the eight papers above, nothing else -------
     {"id": "absent-wmt", "kind": "unanswerable", "source": None, "page": None,
      "question": "What BLEU score does Self-RAG reach on the WMT news translation task?",
@@ -156,7 +176,8 @@ ABSENT_TOKENS = {
 
 def questions() -> list[dict]:
     """Rows in the same shape as ``corpus.questions()``, so the same scorer reads them."""
-    keys = ("id", "kind", "question", "gold", "source", "page", "pages", "quote")
+    keys = ("id", "kind", "question", "gold", "source", "page", "pages", "quote",
+            "must_include", "anchor")
     return [{key: row.get(key) for key in keys} for row in QUESTIONS]
 
 
@@ -207,6 +228,20 @@ def verify(root: Path | str = PROJECT_ROOT / "corpus_real") -> list[str]:
                 for name, pages in texts.items():
                     if any(token.lower() in _flat(page) for page in pages):
                         problems.append(f"{row['id']}: '{token}' occurs in {name}, so the question is answerable")
+            continue
+        if row["kind"] == "multihop":
+            # No single gold page: the tokens are what the answer has to carry, so the
+            # check is that each token really prints somewhere in the corpus. A token
+            # the papers never state would make the row unanswerable, not multi-hop.
+            for token in row["must_include"]:
+                # Plain substring, not the flattened form: flattening turns "4.3%" into
+                # "43" and every page in the corpus suddenly contains it.
+                found = [name for name, pages in texts.items()
+                         if any(token.lower() in page.lower() for page in pages)]
+                if not found:
+                    problems.append(f"{row['id']}: '{token}' is not printed in any paper")
+                elif len(found) > 3:
+                    problems.append(f"{row['id']}: '{token}' prints in {len(found)} papers — too generic to score")
             continue
         pages = texts.get(row["source"])
         if pages is None:
