@@ -1,0 +1,117 @@
+{
+  "tolerance": null,
+  "band": {
+    "retrieval.hit_rate": 0.0952,
+    "retrieval.mrr": 0.0952,
+    "answer.accuracy": 0.0952,
+    "answer.false_abstention_rate": 0.0952,
+    "abstention.recall": 0.5,
+    "abstention.hallucination_rate": 0.5,
+    "citation.support_rate": 0.125,
+    "citation.any_citation_rate": 0.1053,
+    "multihop.accuracy": 1.0
+  },
+  "rows": [
+    {
+      "metric": "retrieval.hit_rate",
+      "baseline": 0.8571,
+      "current": 0.8571,
+      "delta": 0.0,
+      "band": 0.0952,
+      "lower_is_better": false,
+      "regression": false,
+      "improvement": false
+    },
+    {
+      "metric": "retrieval.mrr",
+      "baseline": 0.7857,
+      "current": 0.7857,
+      "delta": 0.0,
+      "band": 0.0952,
+      "lower_is_better": false,
+      "regression": false,
+      "improvement": false
+    },
+    {
+      "metric": "answer.accuracy",
+      "baseline": 0.7619,
+      "current": 0.6667,
+      "delta": -0.0952,
+      "band": 0.0952,
+      "lower_is_better": false,
+      "regression": false,
+      "improvement": false
+    },
+    {
+      "metric": "answer.false_abstention_rate",
+      "baseline": 0.0952,
+      "current": 0.1905,
+      "delta": 0.0953,
+      "band": 0.0952,
+      "lower_is_better": true,
+      "regression": true,
+      "improvement": false
+    },
+    {
+      "metric": "abstention.recall",
+      "baseline": 0.5,
+      "current": 0.75,
+      "delta": 0.25,
+      "band": 0.5,
+      "lower_is_better": false,
+      "regression": false,
+      "improvement": false
+    },
+    {
+      "metric": "abstention.hallucination_rate",
+      "baseline": 0.5,
+      "current": 0.25,
+      "delta": -0.25,
+      "band": 0.5,
+      "lower_is_better": true,
+      "regression": false,
+      "improvement": false
+    },
+    {
+      "metric": "citation.support_rate",
+      "baseline": 0.5625,
+      "current": 0.8571,
+      "delta": 0.2946,
+      "band": 0.125,
+      "lower_is_better": false,
+      "regression": false,
+      "improvement": true
+    },
+    {
+      "metric": "citation.any_citation_rate",
+      "baseline": 1.0,
+      "current": 1.0,
+      "delta": 0.0,
+      "band": 0.1053,
+      "lower_is_better": false,
+      "regression": false,
+      "improvement": false
+    }
+  ],
+  "skipped": [
+    "multihop.accuracy"
+  ],
+  "regressions": [
+    "answer.false_abstention_rate"
+  ],
+  "improvements": [
+    "citation.support_rate"
+  ],
+  "passed": false,
+  "flips": {
+    "flips": [
+      "crag-evaluator-size",
+      "graphrag-news",
+      "lost-longchat",
+      "rag-fever",
+      "absent-hotpotqa-dev"
+    ],
+    "count": 5,
+    "share": 0.2
+  }
+}

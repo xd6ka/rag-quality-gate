@@ -58,9 +58,12 @@ model cannot compare eight datasheets, and paying for more context does not fix 
 **The fixture is too easy, and it took real papers to prove it.** A second set of eight
 open-access arXiv papers (1,005 chunks, 154 pages) drops accuracy 1.000 → 0.762, citation
 support 1.000 → 0.563, and refusal recall 0.700 → 0.500 — with one invention that carries a
-number, a benchmark name and a citation for a sentence no paper contains. Building that set
-also found a scorer bug: `\b57%\b` can never match, and five correct percentage answers were
-scored wrong until it was fixed. Details in [the real-corpus section](#the-same-gate-on-real-papers-and-what-the-fixture-was-hiding).
+number, a benchmark name and a citation for a sentence no paper contains. Halving the context
+block to the pipeline's shipped 250 characters then trades three answers for two refusals and
+citation support 0.563 → 0.857: on a paper, a block is a claim, not a paragraph. Building that
+set also found two scorer bugs: `\b57%\b` can never match, and `1,399` ≠ `1399` to a substring
+check — six verbatim-correct answers were scored wrong until both were fixed. Details in
+[the real-corpus section](#the-same-gate-on-real-papers-and-what-the-fixture-was-hiding).
 
 ## Four models, four failure modes
 
@@ -265,6 +268,43 @@ The report is `reports/real_run_3b.json`, marked `"rescored"` — verdicts recom
 the stored answers by the fixed scorer. `multihop.accuracy` is `null`, not `0.000`: this
 set has no multi-hop questions, and a blank is not a zero.
 
+**A second scorer fix, from the same corpus.** Re-running the set at the fixture's 250
+characters flipped two more verdicts that were formatting, not model behaviour: `1,399`
+answered as `1399`, and `20-point` answered as `20 points`. Both were quotes copied out of
+the page. `fact_in` now falls back to a token comparison that strips thousands separators
+and folds a plural, and refuses to match a number inside a longer number (`1,399` inside
+`1,3999`, `4.3%` inside `14.3%`). Two bugs in a scorer, both found by real text and neither
+visible on the fixture: that is the argument for a second corpus, and it is not the argument
+for a bigger one.
+
+**What the window is worth on a paper.** The same 25 questions, same retrieval, only the
+characters per context block changed — 900 against the pipeline's shipped 250. Retrieval
+cannot move (it never sees the budget); everything downstream does:
+
+| | budget 900 | budget 250 |
+|---|---|---|
+| answer accuracy (21 answerable) | **0.762 (16)** | 0.667 (14) |
+| false abstention | 0.095 (2) | 0.191 (4) |
+| refusal recall (4 unanswerable) | 0.500 (2) | 0.750 (3) |
+| hallucination rate | 0.500 (2) | 0.250 (1) |
+| citation support (cited the gold page) | 0.563 (9/16) | **0.857 (12/14)** |
+| retrieval hit / MRR | 0.857 / 0.786 | 0.857 / 0.786 |
+| wall clock | 1298.9 s | 622.5 s |
+
+The gate calls this a **FAIL** on `false_abstention_rate` alone (`real_run_3b_b250.compare.json`),
+and it is right to: three answers went to "I do not know" (crag-evaluator-size, lost-longchat,
+rag-fever) because the sentence carrying the number was cut in half. But the smaller window
+buys something for that money — citation support 0.563 → 0.857, because with 250 characters a
+block contains one claim instead of three, and the model stops quoting a neighbour. The
+single most instructive flip is `graphrag-news`: at 900 the block held *"…win rates of 57%
+(p<.001) and 64%…"* and the model answered 57% for the low-level summaries; at 250 that
+sentence did not fit, and it answered 64% correctly. Truncation removed the distractor
+along with the answer.
+
+Which is the same lesson as the fixture's recall depth, one layer down: the number that
+matters is not how much context you can afford but what a context block contains. A window
+is a unit of *claims*, not of characters.
+
 
 ## The gate: a band per metric, not one tolerance
 
@@ -432,6 +472,9 @@ sleep or a disconnect, and re-running 60 questions to recover slice 4 is not a p
 - The real-corpus column is 21 answerable and 4 unanswerable questions — one question is
   0.048 on accuracy and 0.25 on refusal recall, so the 0.700 → 0.500 refusal drop is two
   questions, not five. It is a signal strong enough to name a failure mode, not an estimate.
+  The 900-vs-250 window comparison rests on the same 21 answerable questions: the 0.095
+  accuracy move is exactly at the band, so it is reported as two questions and read together
+  with the per-question flips, not as a rate difference.
 - The two corpora are not comparable runs: `budget` is 900 characters instead of 250 and
   `retrieve_k=24` is drawn from 1,005 chunks instead of from the whole corpus. The page-level
   citation check also means something different at 154 pages than at 24: a neighbouring page
@@ -465,6 +508,8 @@ python -m gate.rescore reports\run_1p5b.json --write
 ..\rag-document-assistant\venv\Scripts\python.exe -m gate.real_corpus --download
 ..\rag-document-assistant\venv\Scripts\python.exe -m gate.real_corpus --verify   # labels clean?
 ..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --set real --index --out reports\real_run_3b.json
+..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --set real --budget 250 --out reports\real_run_3b_b250.json
+python -m gate.compare reports\real_run_3b.json reports\real_run_3b_b250.json --out reports\real_run_3b_b250.compare.json
 python -m gate.rescore reports\real_run_3b.json --diff                            # scorer changed? re-score, don't re-run
 ```
 

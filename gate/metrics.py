@@ -40,15 +40,68 @@ def fact_in(answer: str, gold: str | None) -> bool:
     only required where the gold's own edge is a word character — ``\\b57%\\b`` can
     never match, because ``%`` is already a non-word character, and that cost four
     correct percentage answers their pass before it was fixed.
+
+    A second chance is offered on token boundaries, because the same number is printed
+    several ways and all of them are the same fact: ``1,399`` and ``1399``, ``20-point``
+    and ``20 points``, ``4.3%`` and ``4.3 %``. Both flips in the budget comparison were
+    this, not a model regression — a quote copied verbatim was scored wrong because it
+    lost a thousands separator.
     """
     if not gold:
         return False
     answer_n, gold_n = normalize(answer), normalize(gold)
-    if len(gold_n) <= 3:
+    can_contain = len(gold_n) > 3      # shorter strings need boundaries; see below
+    if can_contain and _contains_whole(answer_n, gold_n):
+        return True
+    if not can_contain:
         left = r"\b" if re.match(r"\w", gold_n) else ""
         right = r"\b" if re.search(r"\w$", gold_n) else ""
-        return re.search(rf"{left}{re.escape(gold_n)}{right}", answer_n) is not None
-    return gold_n in answer_n
+        if re.search(rf"{left}{re.escape(gold_n)}{right}", answer_n):
+            return True
+    return _tokens_contain(answer_n, gold_n)
+
+
+TOKEN = re.compile(r"[a-z0-9]+(?:[.,][0-9]+)*%?")
+
+
+def _contains_whole(answer_n: str, gold_n: str) -> bool:
+    """Substring search that refuses to match inside a longer number.
+
+    ``1,399`` inside ``1,3999`` is a different number, and a substring check cannot see
+    that; the same for ``4.3%`` inside ``14.3%``. Letters are left alone, because there
+    the substring hit is usually a legitimate morphology ("points" in "pressure points").
+    """
+    for match in re.finditer(re.escape(gold_n), answer_n):
+        before = answer_n[match.start() - 1] if match.start() else ""
+        after = answer_n[match.end()] if match.end() < len(answer_n) else ""
+        if gold_n[0].isdigit() and before.isdigit():
+            continue
+        if gold_n[-1].isdigit() and after.isdigit():
+            continue
+        return True
+    return False
+
+
+def _tokens(text: str) -> list[str]:
+    """Numbers and words, with the formatting that does not change the fact removed."""
+    tokens = []
+    for raw in TOKEN.findall(text):
+        token = raw.replace(",", "")
+        if len(token) > 3 and token.endswith("s") and not token[-2].isdigit():
+            token = token[:-1]        # "points" -> "point"; "1,399" is left alone
+        tokens.append(token)
+    return tokens
+
+
+def _tokens_contain(answer_n: str, gold_n: str) -> bool:
+    haystack = _tokens(answer_n)
+    needle = _tokens(gold_n)
+    if not needle:
+        return False
+    for start in range(len(haystack) - len(needle) + 1):
+        if haystack[start : start + len(needle)] == needle:
+            return True
+    return False
 
 
 def claims(answer: str, token: str | None, anchor: str | None) -> bool:

@@ -51,6 +51,21 @@ def test_short_gold_ending_in_a_symbol_is_not_a_word_boundary():
     assert metrics.fact_in("achieves 57 % (p<.001)", "57%")
 
 
+def test_the_same_number_printed_differently_is_the_same_fact():
+    """Two budget-run flips were formatting, not model behaviour.
+
+    `1,399` answered as `1399`, and `20-point` answered as `20 points`: both quotes were
+    copied verbatim out of the page and both were scored wrong. String containment is the
+    wrong instrument for a number; the tokens are the same tokens.
+    """
+    assert metrics.fact_in("Of the 14k tests, 1399 were used.", "1,399")
+    assert metrics.fact_in("disparity is 20 points", "20-point")
+    assert metrics.fact_in("4.3 % of state of the art", "4.3%")
+    # ... while a different number with the same text is still wrong.
+    assert not metrics.fact_in("there were 1,3999 samples", "1,399")
+    assert not metrics.fact_in("disparity is 120 points", "20-point")
+
+
 def test_citations_are_deduped_and_ordered():
     assert metrics.citations("Answer [2]. More [1][2][3].") == [2, 1, 3]
     assert metrics.citations("No citations here") == []
