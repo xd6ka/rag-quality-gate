@@ -432,6 +432,37 @@ same table, and worse than before. Hand it only the two blocks that carry the tw
 table whenever a table is in the window; that is a model limit, not a retrieval one, and
 the two-block probe is what separates them.
 
+| per-block budget, same six blocks | verdict | what happened |
+|---|---|---|
+| 400 | 1/3 | the trimmer keeps sentences that match the question and cuts `59.1%` out of p5 |
+| 900 | 2/3 | four of six blocks fit; p5 is fifth |
+| 1400 | 2/3 | all six fit; the model reads Table 6 instead of the sentence |
+
+A bigger local model was tried rather than assumed. `qwen2.5:7b-instruct-q4_K_M` (4.7 GB,
+same CPU, 194 s per answer against 80 s) reads the same six blocks and answers *"the top-100
+retrieval accuracy for DPR is 85.0% and for BM25 84.4%"* — a different table row of the same
+page, still not the sentence. So the failure survives a model 2.3× larger, which moves it
+out of the "the 3B is too small" column and into "the prompt shows a table next to a
+sentence that says the same thing".
+
+**What the split costs the other questions.** The switch is off by default, and the price is
+the reason: with `QUERY_SPLIT=1` on the 21 answerable questions,
+
+| | split off, `real_run_3b.json` | split on |
+|---|---|---|
+| answer accuracy | 0.7619 | 0.7143 |
+| citation support | 0.5625 | 0.6667 |
+| retrieval hit / MRR | 0.857 / 0.786 | 0.857 / 0.790 |
+| wall clock | 1299 s for 25 questions | 1027 s for 21 |
+
+One question flips from correct to wrong (`crag-evaluator-size`, answered with a retrieved
+sentence about correcting irrelevant documents instead of the evaluator size) and citation
+support goes up by 0.10, which is the two-fact prompt shape doing what it was built for:
+one block per clause means fewer blocks quoting a neighbour. The accuracy loss is exactly
+one question, which is the width of the gate's own band (0.048 against 0.050), so this run
+says "no measurable regression, one measurable gain" and stops short of saying "free".
+`reports/real_answerable_split.json` keeps it side by side with the baseline.
+
 The label changed with it. The first version asked for "the top-20 accuracy BM25 reaches",
 and in the paper that number shares a sentence with DPR's own *"78.4% vs. 59.1% for top-20
 accuracy"*. Three probes returned the other half of that sentence. The question now asks
