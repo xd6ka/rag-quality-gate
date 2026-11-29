@@ -131,9 +131,19 @@ QUESTIONS = [
     # -- Multi-hop: two facts, sometimes from two different papers -------------
     # Scored by ``metrics.claims``: every token must be in the answer, not just one.
     # A single-fact question can be answered by quoting a sentence; these cannot.
+    # Each token also carries the subject it belongs to (``CLAIMS``): the first version
+    # of this row asked for DPR's top-20 on Natural Questions and demanded 59.1%, which
+    # is BM25's number in the same sentence — DPR's is 78.4%. A token-only validator
+    # cannot see that, and the run that "failed" was the retriever finding DPR's own
+    # table and the model reading a row of it.
+    # The wording asks for the pair as the paper prints it ("78.4% vs. 59.1%"). Asking
+    # only for BM25's half made a 3B model answer with the other half of the same
+    # sentence, three probes running, even when both numbers were in the context; the
+    # evidence was there and the question was a riddle about pronoun-like attribution.
     {"id": "multi-rag-vs-dpr", "kind": "multihop", "source": None, "page": None,
      "question": "Two papers, two numbers: how close is RAG to state-of-the-art on FEVER, "
-                 "and what top-20 accuracy does DPR report on Natural Questions?",
+                 "and what top-20 accuracies do DPR and BM25 each reach on Natural "
+                 "Questions in the DPR paper?",
      "gold": "4.3% and 59.1%", "must_include": ["4.3%", "59.1%"],
      "quote": "each claim is its own quoted sentence: rag-lewis-2020.pdf p2 and dpr-karpukhin-2020.pdf p5"},
     {"id": "multi-hyde-vs-lost", "kind": "multihop", "source": None, "page": None,
@@ -173,6 +183,21 @@ ABSENT_TOKENS = {
     "absent-finetune-budget": ["fine-tuning budget"],
 }
 
+# For a multi-hop row every number must sit next to the thing it is a number *of*.
+# 59.1% and 78.4% are neighbours in one sentence of the DPR paper and mean different
+# systems; a token-exists check accepts both, which is how a wrong question survived
+# a validator, two runs and a README paragraph.
+CLAIMS = {
+    "multi-rag-vs-dpr": [("4.3%", "FEVER"), ("59.1%", "BM25")],
+    "multi-hyde-vs-lost": [("50%", "Contriever"), ("20-point", "13B")],
+    "multi-graphrag-two-rows": [("57%", "Podcast"), ("64%", "News")],
+}
+
+# The subject may be in the sentence before the number ("DPR performs better than BM25
+# on all datasets. The gap is ... 78.4% vs. 59.1%"), so the check is a window, not a
+# sentence. 260 characters covers that pair and does not reach the next paragraph.
+CLAIM_WINDOW = 260
+
 
 def questions() -> list[dict]:
     """Rows in the same shape as ``corpus.questions()``, so the same scorer reads them."""
@@ -209,6 +234,26 @@ def _flat(text: str) -> str:
     return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", text).lower())
 
 
+def _subject_near(texts: dict[str, list[str]], token: str, subject: str) -> bool:
+    """Is ``subject`` printed within ``CLAIM_WINDOW`` characters of ``token`` anywhere?
+
+    Case-insensitive substring matching on the flattened page text would match half the
+    corpus, so this works on the raw text and only needs the neighbour, not the sentence:
+    the DPR sentence pair states the systems in one sentence and the numbers in the next.
+    """
+    pattern = re.compile(re.escape(token), re.IGNORECASE)
+    subject_lower = subject.lower()
+    for pages in texts.values():
+        for page in pages:
+            low = page.lower()
+            for match in pattern.finditer(page):
+                start = max(0, match.start() - CLAIM_WINDOW)
+                end = min(len(low), match.end() + CLAIM_WINDOW)
+                if subject_lower in low[start:end]:
+                    return True
+    return False
+
+
 def verify(root: Path | str = PROJECT_ROOT / "corpus_real") -> list[str]:
     """Every label checked against the PDFs. Returns a list of problems (empty = clean).
 
@@ -231,9 +276,11 @@ def verify(root: Path | str = PROJECT_ROOT / "corpus_real") -> list[str]:
             continue
         if row["kind"] == "multihop":
             # No single gold page: the tokens are what the answer has to carry, so the
-            # check is that each token really prints somewhere in the corpus. A token
-            # the papers never state would make the row unanswerable, not multi-hop.
-            for token in row["must_include"]:
+            # check is that each token really prints somewhere in the corpus, and that
+            # its subject is stated next to it. A token the papers never state would
+            # make the row unanswerable, not multi-hop; a token whose subject is elsewhere
+            # would make the row a trick question.
+            for token, subject in CLAIMS[row["id"]]:
                 # Plain substring, not the flattened form: flattening turns "4.3%" into
                 # "43" and every page in the corpus suddenly contains it.
                 found = [name for name, pages in texts.items()
@@ -242,6 +289,10 @@ def verify(root: Path | str = PROJECT_ROOT / "corpus_real") -> list[str]:
                     problems.append(f"{row['id']}: '{token}' is not printed in any paper")
                 elif len(found) > 3:
                     problems.append(f"{row['id']}: '{token}' prints in {len(found)} papers — too generic to score")
+                elif not _subject_near(texts, token, subject):
+                    problems.append(
+                        f"{row['id']}: '{token}' never appears within {CLAIM_WINDOW} characters "
+                        f"of '{subject}' — the number belongs to something else")
             continue
         pages = texts.get(row["source"])
         if pages is None:
