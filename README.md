@@ -394,8 +394,9 @@ This section stays as the record of why that is the next thing and not the last 
 **That change, built and measured.** `query_split.split_question` cuts a question only when
 the second half opens like a question of its own (`what / which / how / why / where / when /
 who / did / does / is / are / do / can`), at a semicolon, at ", and ", at ", whereas ",
-", while " or " and ". A question that continues a noun phrase ("chunking and overlap") and the GraphRAG
-one are not split at all, which is the point: a wrong split costs one clause's evidence.
+", while " or " and ". A question that continues a noun phrase ("chunking and overlap")
+and the GraphRAG one are not split at all, which is the point: a wrong split costs one
+clause's evidence.
 Retrieval sends each clause through its own embedding → per-document quota → cross-encoder
 pass (`_clause_pool`), then interleaves the clause lists block by block, three blocks per
 clause by default in this run. Thirteen tests cover the splitter and the switch.
@@ -675,7 +676,9 @@ sleep or a disconnect, and re-running 60 questions to recover slice 4 is not a p
 ```bash
 python -m venv venv && venv\Scripts\activate
 pip install -r requirements.txt          # pytest only; the system under test is the RAG project's
-pytest -q                                # 29 tests: 26 scoring, no model; 3 re-read the arXiv labels
+pytest -q                                # 34 tests: 26 scoring, no model; 5 check that a
+                                         # required number sits near its own system; 3 re-read
+                                         # the arXiv labels (skipped without pypdf)
 
 # real runs borrow the RAG project's interpreter (torch, chromadb, sentence-transformers)
 ..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --index --out reports\run_3b_1.json
