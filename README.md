@@ -330,8 +330,16 @@ What the model does with that hole is worse than refusing: it fills it with a co
 number. At `k=4`: *"DPR reports a top-20 accuracy of 89.7% on Natural Questions"*
 (the paper says 59.1%) and *"Contriever underperforms BM25 by more than 0.2"* (the paper
 says more than 50%). At `k=8`: *"76.1% on the development set"*, *"26.3 percentage points"*,
-*"48.0 percentage points"* — none of these numbers exists in any of the eight papers, and
-all four are formatted like the real ones.
+*"48.0 percentage points"*.
+
+An earlier version of this paragraph said none of those four numbers exists in any of the
+eight papers. A scan of the corpus says that was wrong for three of them: `76.1%` is on DPR
+page 12 (Table 6, L2-NLL top-20) and in Lost-in-the-Middle, `26.3` is in HyDE, `48.0` prints
+in four papers. Only `89.7%` is invented. The correction makes the failure *worse*, not
+better: the model was reading a neighbouring row of a real table and reporting a real metric
+of the wrong kind, which is harder to catch than a number that appears nowhere. The label
+validator grew a subject check because of this (`CLAIMS` in `gate/real_corpus.py`: every
+required token must print within 260 characters of the system it belongs to).
 
 This is the fixture's multi-hop result with the cause relocated. On datasheets, 5/10 was a
 model limit: the facts were retrievable and the model could not compare eight of them.
@@ -382,6 +390,65 @@ separately moves its own page — `20-point` from 23rd to 3rd inside Lost-in-the
 `59.1%` from 11th to 5th inside DPR, `4.3%` from 7th to 1st inside RAG. That is where the
 next change belongs: split the question, retrieve per clause, keep clause-local ranks.
 This section stays as the record of why that is the next thing and not the last one.
+
+**That change, built and measured.** `query_split.split_question` cuts a question only when
+the second half opens like a question of its own (`what / which / how / why / where / when /
+who / did / does / is / are / do / can`), at a semicolon, at ", and ", at ", whereas ",
+", while " or " and ". A question that continues a noun phrase ("chunking and overlap") and the GraphRAG
+one are not split at all, which is the point: a wrong split costs one clause's evidence.
+Retrieval sends each clause through its own embedding → per-document quota → cross-encoder
+pass (`_clause_pool`), then interleaves the clause lists block by block, three blocks per
+clause by default in this run. Thirteen tests cover the splitter and the switch.
+
+Retrieval alone, no model call, answers the question this section asked: all six required
+tokens are in the prompt for the first time.
+
+| question | blocks in order | tokens present |
+|---|---|---|
+| `multi-rag-vs-dpr` | rag p2, dpr p12, rag p18, dpr p12, crag p2, **dpr p5** | `4.3%` ✓ `59.1%` ✓ |
+| `multi-hyde-vs-lost` | **hyde p5**, **lost p16**, hyde p5, lost p16, hyde p5, lost p9 | `50%` ✓ `20-point` ✓ |
+| `multi-graphrag-two-rows` | one clause, 4 blocks, graphrag p10 | `57%` ✓ `64%` ✓ |
+
+The same three questions through the model, 800-character chunks:
+
+| | no quota, `k=4` | quota 3 | **split, quota 16, 3 blocks** |
+|---|---|---|---|
+| two-fact accuracy | 1/3 | 1/3 | **2/3** |
+| wall clock | 156 s | 261 s | 353 s |
+| blocks in the prompt | 4 | 4 | 6 |
+
+`multi-hyde-vs-lost` flips and it is the cleanest flip in this repo: *"Contriever
+underperforms BM25 by more than 50% on TREC-Covid [1]. The accuracy disparity between the
+best and worst position is 20 percentage points [2]"* — two papers, two numbers, both
+right. `multi-graphrag-two-rows` still passes.
+
+`multi-rag-vs-dpr` still fails, and the reason is now visible rather than guessed. At a
+900-character budget the prompt holds four of the six blocks and the one carrying both DPR
+numbers (`dpr p5`) is fifth, so `59.1%` never reaches the model; it answers `78.1%`, which
+is Table 6's row. At 1400 all six fit and it answers `78.1%` and `65.0%` — two rows of the
+same table, and worse than before. Hand it only the two blocks that carry the two facts
+(`rag p2` + `dpr p5`) and the same 3B model answers *"RAG … 4.3% [1] … DPR 78.4% … BM25
+59.1%"* correctly. So the retriever now supplies the sentence and the model still prefers a
+table whenever a table is in the window; that is a model limit, not a retrieval one, and
+the two-block probe is what separates them.
+
+The label changed with it. The first version asked for "the top-20 accuracy BM25 reaches",
+and in the paper that number shares a sentence with DPR's own *"78.4% vs. 59.1% for top-20
+accuracy"*. Three probes returned the other half of that sentence. The question now asks
+for the pair the page actually prints, and `CLAIMS` keeps `59.1%` tied to `BM25` within 260
+characters so a future edit cannot drift the label back to the ambiguous one. The rewording
+did not flip the verdict on the 3B — the table still wins — but it stops the gate from
+grading a question the corpus answers in a different shape.
+
+One dead end belongs here too. Reindexing at 300 characters (2931 chunks) improved the
+retriever and destroyed the answers: contexts were right, replies were fragments (`"0.2"`,
+`"72-83%"`, `"86.3%"`) because the claim was cut by a chunk boundary, 0/3 in 214 s
+(`reports/real_multihop_split.json`). A block has to hold a whole sentence; shrinking chunks
+to fit more of them is the wrong lever.
+
+What is left is either a table-aware context (drop numeric rows when a prose sentence
+carries the same claim) or a larger local model — the probe says both would work on this
+question, and neither is measured yet.
 
 
 ## The gate: a band per metric, not one tolerance
