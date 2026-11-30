@@ -446,6 +446,14 @@ page, still not the sentence. So the failure survives a model 2.3× larger, whic
 out of the "the 3B is too small" column and into "the prompt shows a table next to a
 sentence that says the same thing".
 
+Stripping the table out was tried as the obvious next move, and it fails in an instructive
+way: drop every line that is mostly numeric (`Gold 44.9 66.8 78.1 85.0`, `L2 NLL 43.5 …`)
+and the DPR blocks lose 164 of 785 characters — and the model then answers `86.5%` for DPR
+and `79.1%` for BM25. `86.5` prints in a *different* paper (`lost-in-the-middle-2023.pdf`
+p17), `79.1` prints nowhere. With the table gone the model stops reading rows and starts
+inventing a pair, which is the failure the gate exists to catch and the reason this is
+described as a probe rather than shipped as a filter.
+
 **What the split costs the other questions.** The switch is off by default, and the price is
 the reason: with `QUERY_SPLIT=1` on the 21 answerable questions,
 
