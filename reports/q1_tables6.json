@@ -1,0 +1,90 @@
+{
+  "config": {
+    "corpus_set": "real",
+    "chroma": "C:\\Users\\HP\\OneDrive\\Desktop\\my projects\\rag-quality-gate\\chroma_real",
+    "collection": "real",
+    "model": "qwen2.5:3b",
+    "k": 4,
+    "retrieve_k": 24,
+    "budget": 1400,
+    "source_quota": 0,
+    "sentences": 0,
+    "claim_ask": false,
+    "tables": true,
+    "max_tokens": 96,
+    "rerank": true,
+    "questions": 1
+  },
+  "corpus": null,
+  "seconds": 101.9,
+  "aggregate": {
+    "questions": 1,
+    "retrieval": {
+      "hit_rate": null,
+      "mrr": null
+    },
+    "answer": {
+      "accuracy": null,
+      "wrong": 0,
+      "false_abstention_rate": null
+    },
+    "abstention": {
+      "recall": null,
+      "hallucination_rate": null
+    },
+    "citation": {
+      "support_rate": null,
+      "any_citation_rate": null
+    },
+    "multihop": {
+      "accuracy": 1.0
+    }
+  },
+  "records": [
+    {
+      "id": "multi-rag-vs-dpr",
+      "kind": "multihop",
+      "question": "Two papers, two numbers: how close is RAG to state-of-the-art on FEVER, and what top-20 accuracies do DPR and BM25 each reach on the Natural Questions test set in the DPR paper?",
+      "gold": "4.3%, 78.4% and 59.1%",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "RAG achieves results within 4.3% of the state-of-the-art accuracy on FEVER [56]. On the Natural Questions test set, DPR reaches Top-20 accuracies of 78.4%, and BM25 reaches 59.1%. [2][1]",
+      "cited": [
+        56,
+        2,
+        1
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "rag-lewis-2020.pdf",
+          "page": 2,
+          "score": 0.277
+        },
+        {
+          "source": "dpr-karpukhin-2020.pdf",
+          "page": 12,
+          "score": 0.556
+        },
+        {
+          "source": "rag-lewis-2020.pdf",
+          "page": 18,
+          "score": 0.504
+        },
+        {
+          "source": "dpr-karpukhin-2020.pdf",
+          "page": 5,
+          "score": 0.641
+        }
+      ],
+      "answerable": false,
+      "claim": null,
+      "retrieve_ms": 59833.1,
+      "generate_ms": 42035.0
+    }
+  ]
+}

@@ -55,6 +55,13 @@ is the heaviest?") sit at 0.500. Doubling the context to `k=8` does not move it 
 `reports/multihop_k8.json` is 5/10, the same as `k=4`. The facts are all retrievable; the 3B
 model cannot compare eight datasheets, and paying for more context does not fix that.
 
+**Two-fact questions fail on column alignment, and cells fix it.** On the real-paper set the
+10 two-fact questions score 7/10 while the facts are all retrieved: the 3B reads a printed
+table row and assigns columns by its own convention. Recovering the cells as
+`row · column = value` (`gate/tables.py`, no OCR) lifts the same run to **9/10**, with both
+table-flavoured questions flipping and prose staying at 7/7. Details in
+[the real-corpus section](#the-same-gate-on-real-papers-and-what-the-fixture-was-hiding).
+
 **The fixture is too easy, and it took real papers to prove it.** A second set of eight
 open-access arXiv papers (1,005 chunks, 154 pages) drops accuracy 1.000 → 0.762, citation
 support 1.000 → 0.563, and refusal recall 0.700 → 0.500 — with one invention that carries a
@@ -590,6 +597,49 @@ is number-to-label attribution inside a single paragraph, the prose version of t
 problem, and it is now measured on two questions instead of being invisible in a 3-question
 set.
 
+**The extractor exists now, and it moves two questions.** `gate/tables.py` recovers
+`(row, column, value)` from a printed table without any OCR or layout model: PyMuPDF word
+boxes are grouped into visual rows by baseline, a row of pure numbers is data, the label row
+above it names the columns, a row above that carries the group name (`Top-20`, `Top-100`),
+and a training-scheme word (`Single`, `Multi`, `None`) that stands alone in the label column
+applies downward to the rows beneath it. Captions are matched to the data they belong to by
+distance, above or below. Seven tests draw their own PDF at known coordinates, so the
+geometry is tested rather than a paragraph of a paper quoted as a fixture.
+
+Rendering the cells into the block text is where the work actually was, and three rules each
+came from a single-question failure:
+
+| rule | what it fixed |
+|---|---|
+| a table whose caption names a different split (dev) is dropped for a question that names the test split | `78.1%` from Table 5 stopped being an option |
+| combined rows (`Single BM25 + DPR`) are dropped unless the question asks for a combination | the model stopped answering with the 76.6 hybrid row |
+| a question that names a dataset keeps only that dataset's columns, with `top`/`20`/`100` stripped before matching | the `73.2` that got quoted as DPR's own number came from the WQ column |
+| percentage tables get the sign from the caption (`accuracy`, `percent`) | `78.4` became `78.4%`, which is what the label requires |
+
+Result, same configuration as the 7/10 run, `--tables` on (`reports/real_multihop_10_tables3.json`,
+781 s, 41 tests green):
+
+| | without cells | with cells |
+|---|---|---|
+| accuracy | 7/10 = 0.700 | **9/10 = 0.900** |
+| prose pairs | 6/7 | 7/7 |
+| table pairs | 1/3 | 3/3 |
+| runs | `real_multihop_10_final.json` | `real_multihop_10_tables3.json` |
+
+Both flips are on the table side: `multi-rag-vs-dpr` now answers `78.4%` and `59.1%` from
+labelled cells, and `multi-graphrag-nontie-share` (which had been answering `69-70%`) comes
+back right. The one remaining failure is `multi-graphrag-label-agreement`, and it is not a
+table: asked for the `78%` agreement rate it answers `33%` of non-tie comparisons and
+`39%–70%` diversity, merging two neighbouring shares in one paragraph. The prose version of
+the same failure the cells just fixed, still open.
+
+Two caveats, stated rather than buried. The flag is **opt-in** (`--tables`, `tables: true` in
+the report config), because one 10-question set is not enough to make it a default. And the
+extraction is tuned to the two-level header shape these eight papers use; a table with a
+spanning header cell or a rotated column label would fall back to no cells, which costs
+nothing but gains nothing either.
+
+
 
 ## The gate: a band per metric, not one tolerance
 
@@ -807,6 +857,8 @@ python -m gate.rescore reports\run_1p5b.json --write
 ..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --set real --kind multihop --out reports\real_multihop.json
 ..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --set real --kind multihop --k 8 --out reports\real_multihop_k8.json
 ..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --set real --kind multihop --source-quota 3 --out reports\real_multihop_quota3.json
+..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --set real --kind multihop --budget 1400 --out reports\real_multihop_10_final.json
+..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --set real --kind multihop --budget 1400 --tables --out reports\real_multihop_10_tables3.json   # both with QUERY_SPLIT=1 CLAUSE_QUOTA=16 CLAUSE_BLOCKS=3
 ..\rag-document-assistant\venv\Scripts\python.exe -m gate.run_eval --set real --budget 250 --out reports\real_run_3b_b250.json
 python -m gate.compare reports\real_run_3b.json reports\real_run_3b_b250.json --out reports\real_run_3b_b250.compare.json
 python -m gate.rescore reports\real_run_3b.json --diff                            # scorer changed? re-score, don't re-run

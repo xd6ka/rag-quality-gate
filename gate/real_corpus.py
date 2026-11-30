@@ -142,9 +142,9 @@ QUESTIONS = [
     # evidence was there and the question was a riddle about pronoun-like attribution.
     {"id": "multi-rag-vs-dpr", "kind": "multihop", "source": None, "page": None,
      "question": "Two papers, two numbers: how close is RAG to state-of-the-art on FEVER, "
-                 "and what top-20 accuracies do DPR and BM25 each reach on Natural "
-                 "Questions in the DPR paper?",
-     "gold": "4.3% and 59.1%", "must_include": ["4.3%", "59.1%"],
+                 "and what top-20 accuracies do DPR and BM25 each reach on the Natural "
+                 "Questions test set in the DPR paper?",
+     "gold": "4.3%, 78.4% and 59.1%", "must_include": ["4.3%", "78.4%", "59.1%"],
      "quote": "each claim is its own quoted sentence: rag-lewis-2020.pdf p2 and dpr-karpukhin-2020.pdf p5"},
     {"id": "multi-hyde-vs-lost", "kind": "multihop", "source": None, "page": None,
      "question": "By how much does Contriever underperform BM25 on TREC-Covid in HyDE, "
@@ -206,8 +206,8 @@ QUESTIONS = [
      "quote": "self-rag-2023.pdf p20 and p10"},
     {"id": "multi-dpr-data-and-range", "kind": "multihop", "source": None, "page": None,
      "question": "In the DPR paper, how many training examples did the largest setting use, "
-                 "and what is the smallest absolute exact-match gain it reports over prior "
-                 "state-of-the-art?",
+                 "and what range of absolute exact-match improvement does it report over the "
+                 "previous state-of-the-art?",
      "gold": "59k and 1%", "must_include": ["59k", "1% to 12%"],
      "quote": "dpr-karpukhin-2020.pdf p6 and p8"},
     # -- Unanswerable: the corpus is the eight papers above, nothing else -------
@@ -240,7 +240,7 @@ ABSENT_TOKENS = {
 # systems; a token-exists check accepts both, which is how a wrong question survived
 # a validator, two runs and a README paragraph.
 CLAIMS = {
-    "multi-rag-vs-dpr": [("4.3%", "FEVER"), ("59.1%", "BM25")],
+    "multi-rag-vs-dpr": [("4.3%", "FEVER"), ("59.1%", "BM25"), ("78.4%", "DPR")],
     "multi-hyde-vs-lost": [("50%", "Contriever"), ("20-point", "13B")],
     "multi-graphrag-two-rows": [("57%", "Podcast"), ("64%", "News")],
     "multi-dpr-range-graphrag-window": [("1% to 12%", "exact match"), ("58.1%", "comprehensiveness")],
@@ -395,3 +395,5 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+

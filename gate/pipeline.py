@@ -71,6 +71,7 @@ class Gate:
         source_quota: int | None = None,
         sentences: int | None = None,
         claim_ask: bool = False,
+        tables: bool = False,
     ):
         _prepare(budget, retrieve_k, model, chroma_path, collection, embedding_model, source_quota,
                  sentences)
@@ -84,6 +85,8 @@ class Gate:
         self.source_quota = SOURCE_QUOTA
         self.sentences = SENTENCES_PER_BLOCK
         self.claim_ask = claim_ask
+        self.tables = tables
+        self.pdf_root = PROJECT_ROOT / "corpus_real"
         self._DocumentStore = DocumentStore
         self._answer_question = answer_question
         self._Retriever = Retriever
@@ -114,11 +117,40 @@ class Gate:
         return retriever.retrieve(question, k=k, rerank=mmr, cross_encoder=cross_encoder)
 
     # -- one question ---------------------------------------------------------
+    def _with_table_cells(self, question: str, chunk):
+        """Append `row · column = value` cells recovered from the page the block came from.
+
+        The raw block keeps its place in the prompt: the model is not asked to read a table
+        row from ten undelimited floats, but it still sees the prose around the table.
+        """
+        from gate.tables import tables_for  # noqa: PLC0415
+
+        pdf = self.pdf_root / chunk.source
+        rendered = []
+        for table in tables_for(pdf, chunk.page):
+            text = table.render(question, max_cells=8)
+            if text:
+                rendered.append(text)
+        if not rendered:
+            return chunk
+        from src.store import RetrievedChunk  # noqa: PLC0415
+
+        return RetrievedChunk(
+            text=chunk.text + "\n\n" + "\n\n".join(rendered),
+            source=chunk.source,
+            page=chunk.page,
+            score=chunk.score,
+            embedding=getattr(chunk, "embedding", None),
+            rerank_score=getattr(chunk, "rerank_score", None),
+        )
+
     def ask(self, question: str, *, k: int = 4, rerank: bool = True, max_tokens: int = 96) -> dict:
         store = self._DocumentStore()
         retriever = self._Retriever(store)
         started = time.perf_counter()
         contexts = retriever.retrieve(question, k=k, rerank=rerank)
+        if self.tables:
+            contexts = [self._with_table_cells(question, chunk) for chunk in contexts]
         retrieve_ms = (time.perf_counter() - started) * 1000
         started = time.perf_counter()
         claim_info = None

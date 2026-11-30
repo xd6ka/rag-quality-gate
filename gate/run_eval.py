@@ -53,6 +53,8 @@ def main() -> int:
                         help="candidates taken from each document instead of one global top-k (0 = off)")
     parser.add_argument("--sentences", type=int, default=None,
                         help="sentences kept per context block (0 = the whole block)")
+    parser.add_argument("--tables", action="store_true",
+                        help="append row · column = value cells recovered from the block's page")
     parser.add_argument("--claim-ask", action="store_true",
                         help="answer each clause of a two-part question from its own evidence sentence")
     parser.add_argument("--max-tokens", type=int, default=96)
@@ -89,7 +91,7 @@ def main() -> int:
                 chroma_path=str(Path(args.chroma) if args.chroma else defaults["chroma"]),
                 collection=args.collection or defaults["collection"],
                 source_quota=args.source_quota, sentences=args.sentences,
-                claim_ask=args.claim_ask)
+                claim_ask=args.claim_ask, tables=args.tables)
     print(f"model: {gate.model}  corpus: {args.corpus_set}  budget: {budget}  "
           f"quota: {gate.source_quota}  chunks: {gate.chunks()}")
 
@@ -127,6 +129,7 @@ def main() -> int:
             "source_quota": gate.source_quota,
             "sentences": gate.sentences,
             "claim_ask": gate.claim_ask,
+            "tables": gate.tables,
             "max_tokens": args.max_tokens,
             "rerank": not args.no_rerank,
             "questions": len(rows),
@@ -172,4 +175,5 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 
