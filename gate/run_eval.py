@@ -53,6 +53,8 @@ def main() -> int:
                         help="candidates taken from each document instead of one global top-k (0 = off)")
     parser.add_argument("--sentences", type=int, default=None,
                         help="sentences kept per context block (0 = the whole block)")
+    parser.add_argument("--claim-ask", action="store_true",
+                        help="answer each clause of a two-part question from its own evidence sentence")
     parser.add_argument("--max-tokens", type=int, default=96)
     parser.add_argument("--model", default=None, help="Ollama model to use (default: the RAG project's own)")
     parser.add_argument("--offset", type=int, default=0, help="skip N questions first (debugging)")
@@ -86,7 +88,8 @@ def main() -> int:
     gate = Gate(budget=budget, retrieve_k=retrieval_k, model=args.model,
                 chroma_path=str(Path(args.chroma) if args.chroma else defaults["chroma"]),
                 collection=args.collection or defaults["collection"],
-                source_quota=args.source_quota, sentences=args.sentences)
+                source_quota=args.source_quota, sentences=args.sentences,
+                claim_ask=args.claim_ask)
     print(f"model: {gate.model}  corpus: {args.corpus_set}  budget: {budget}  "
           f"quota: {gate.source_quota}  chunks: {gate.chunks()}")
 
@@ -105,6 +108,7 @@ def main() -> int:
     for number, row in enumerate(rows, start=1):
         outcome = gate.ask(row["question"], k=args.k, rerank=not args.no_rerank, max_tokens=args.max_tokens)
         record = metrics.score_record(row, outcome["contexts"], outcome["answer"], args.k)
+        record["claim"] = outcome.get("claim")
         record["retrieve_ms"] = outcome["retrieve_ms"]
         record["generate_ms"] = outcome["generate_ms"]
         records.append(record)
@@ -122,6 +126,7 @@ def main() -> int:
             "budget": budget,
             "source_quota": gate.source_quota,
             "sentences": gate.sentences,
+            "claim_ask": gate.claim_ask,
             "max_tokens": args.max_tokens,
             "rerank": not args.no_rerank,
             "questions": len(rows),

@@ -70,6 +70,7 @@ class Gate:
         embedding_model: str | None = None,
         source_quota: int | None = None,
         sentences: int | None = None,
+        claim_ask: bool = False,
     ):
         _prepare(budget, retrieve_k, model, chroma_path, collection, embedding_model, source_quota,
                  sentences)
@@ -82,6 +83,7 @@ class Gate:
         self.embedding_model = EMBEDDING_MODEL
         self.source_quota = SOURCE_QUOTA
         self.sentences = SENTENCES_PER_BLOCK
+        self.claim_ask = claim_ask
         self._DocumentStore = DocumentStore
         self._answer_question = answer_question
         self._Retriever = Retriever
@@ -119,11 +121,23 @@ class Gate:
         contexts = retriever.retrieve(question, k=k, rerank=rerank)
         retrieve_ms = (time.perf_counter() - started) * 1000
         started = time.perf_counter()
-        answer = self._answer_question(question, contexts, temperature=0.2, max_tokens=max_tokens) if contexts else ""
+        claim_info = None
+        if self.claim_ask and contexts:
+            from src.claim_ask import decomposed_answer  # noqa: PLC0415
+            from src.query_split import split_question  # noqa: PLC0415
+
+            clauses = split_question(question)
+            if len(clauses) > 1:
+                answer, claim_info = decomposed_answer(question, contexts, model=self.model)
+            else:
+                answer = self._answer_question(question, contexts, temperature=0.2, max_tokens=max_tokens)
+        else:
+            answer = self._answer_question(question, contexts, temperature=0.2, max_tokens=max_tokens) if contexts else ""
         generate_ms = (time.perf_counter() - started) * 1000
         return {
             "contexts": contexts,
             "answer": answer,
+            "claim": claim_info,
             "retrieve_ms": round(retrieve_ms, 1),
             "generate_ms": round(generate_ms, 1),
         }

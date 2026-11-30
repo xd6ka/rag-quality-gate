@@ -474,7 +474,8 @@ So the honest stop is 2/3 on these three questions. Retrieval supplies both fact
 without a model), the block budget decides whether the fact reaches the prompt, and past
 that the limit is a 3B model that prefers a table row — and a 7B model that prefers the one
 under it. What is left is a scoring function that ranks *claims* rather than passages, which
-is a different project, not another knob here.
+is a different project, not another knob here — and the cheap approximation of it, asking one
+clause at a time, is measured in the next subsection and rejected.
 
 **What the split costs the other questions.** The switch is off by default, and the price is
 the reason: with `QUERY_SPLIT=1` on the 21 answerable questions,
@@ -508,9 +509,36 @@ retriever and destroyed the answers: contexts were right, replies were fragments
 (`reports/real_multihop_split.json`). A block has to hold a whole sentence; shrinking chunks
 to fit more of them is the wrong lever.
 
-What is left is either a table-aware context (drop numeric rows when a prose sentence
-carries the same claim) or a larger local model — the probe says both would work on this
-question, and neither is measured yet.
+**Claims instead of passages, attempted and rejected.** The paragraph above promised a
+scoring function over claims; the cheap version of it is a *claim-scoped re-ask*: split the
+two-fact question, then ask the model one clause at a time, so it cannot answer "the
+question it sees" (FEVER) instead of the one it was asked (Natural Questions). Implemented as
+`src/claim_ask.py` in the pipeline (six tests) behind `--claim-ask`, and measured at three
+scopes, each with the same budget 1400 and split on:
+
+| scope given to the model | verdict | wall clock | what the model did |
+|---|---|---|---|
+| one sentence per clause | 1/3 | 13 s then 5 s | refused both questions: `not in the sentence` |
+| one block per clause | 1/3 | 272 s | refused; on HyDE the number and its system are in *different* blocks |
+| all blocks, one clause per call, strict prompt | 1/3 | 266 s | refused FEVER, and on NQ read `78.1%` / `43.9%` — the wrong table columns |
+| all blocks, one clause per call, must-answer prompt | 1/3 | 241 s | `DPR 78.1%, BM25 43.9%`; HyDE `69.1-96.4`, `70.5-20.5=50.0` |
+
+Two things follow, and both are negative. The first is that narrowing the *evidence* always
+loses a fact: the one-sentence scope makes a correct refusal, because the subject of a number
+and the number itself are neighbours, not the same sentence; the one-block scope makes the
+same refusal one level up. The second is that narrowing the *question* does not touch the
+failure that actually remains — the model is not confusing the two sub-questions, it is
+reading a table row and assigning columns by convention it invented. Asked only about DPR's
+Natural Questions accuracy, with all six blocks in front of it and a prompt that forbids
+abstention, the 3B answered `78.1%` and `43.9%`: Table 5's DPR column is 78.1% and the BM25
+column is 43.9%, in rows labelled Gold and Dist. Sup. — the model picked a row and split the
+cells the way a reader would if the header were missing.
+
+So `--claim-ask` stays off by default and the report carries `claim_ask: false`. It is in the
+repo with the plumbing and the tests because the measurement is the deliverable: three
+scopes, four runs, 1/3 each, against 2/3 without it. The honest stop remains 2/3, and the
+remaining lever is what this section said it was — a table-aware context that keeps the
+header with the row, or a model that reads tables — not another prompt.
 
 
 ## The gate: a band per metric, not one tolerance
