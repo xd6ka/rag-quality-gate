@@ -557,7 +557,38 @@ makes the remaining lever a table extraction step (recover `(row, column, value)
 render them as labelled cells), not a prompt and not a model, and it is the only one of the
 four attempts here that a measurement says would work.
 
-The honest stop remains 2/3 until that extractor exists.
+The honest stop remains 2/3 on the three table-adjacent questions until that extractor
+exists.
+
+**Three questions cannot pin a rate, so the set is ten now.** 2/3 is ±33 points: a single
+answer moves the number by a third, and the gate's own band for a 10-question denominator is
+two questions. Seven more two-fact rows were added, each asking for two facts that print in
+**prose** rather than in a table cell, and every label went through `--verify`
+(`labels clean` first try): DPR's `1% to 12%` exact-match range with GraphRAG's `58.1%`
+small-window win rate, RAG's `71%` / `90%` retrieval-hit shares, its `42.7%` / `7.1%`
+human-factual pair, GraphRAG's `78%` / `69-70%` label agreement and its `33%` / `39%`
+non-tie shares, Self-RAG's `20%` / `150k`, and DPR's `59k` / `1% to 12%`. The original
+three stay, because a set of only prose facts would stop measuring the table problem the
+cell probe just isolated.
+
+Result, same configuration (split on, quota 16, three blocks per clause, budget 1400,
+`reports/real_multihop_10.json`, 719 s):
+
+| | |
+|---|---|
+| accuracy | **7/10 = 0.700** |
+| prose pairs | 6/7 |
+| table pairs | 1/3 |
+| first three (old set) | 2/3, as before |
+
+The three failures are two different things and neither is retrieval. `multi-rag-vs-dpr`
+is the old table row: `78.1%` and `65.0%`, Table 5 again. The two GraphRAG rows fail
+*against each other* — both numbers sit in one paragraph, `33%` and `39%` are how many
+comparisons were not ties, `78%` and `69-70%` are how often the labels agreed, and the model
+answers `33%` when asked for agreement and `69-70%` when asked for the non-tie share. That
+is number-to-label attribution inside a single paragraph, the prose version of the table
+problem, and it is now measured on two questions instead of being invisible in a 3-question
+set.
 
 
 ## The gate: a band per metric, not one tolerance

@@ -158,6 +158,58 @@ QUESTIONS = [
                  "summaries on News?",
      "gold": "57% and 64%", "must_include": ["57%", "64%"],
      "quote": "graphrag-2024.pdf p10: '...win rates of 57% (p<.001) and 64% (p<.001)'"},
+    # Seven more multi-hop rows, added after the first three showed that 3 questions
+    # cannot pin a rate down (±33 points). Every one of them asks for two facts that
+    # print in *prose*, not in a table cell: the three originals sit on or next to
+    # tables, and the cell-by-cell probe in the README shows a 3B model reads a table
+    # row by column order it invents. Prose pairs measure prompt and retrieval; table
+    # pairs measure table extraction, which is a different component. The set needs
+    # both, so the old three stay.
+    {"id": "multi-dpr-range-graphrag-window", "kind": "multihop", "source": None, "page": None,
+     "question": "Across two papers: what absolute exact-match range does DPR report over "
+                 "the previous state-of-the-art on its datasets, and what average "
+                 "comprehensiveness win rate does GraphRAG get from the smallest 8k "
+                 "context window?",
+     "gold": "1% to 12% and 58.1%", "must_include": ["1% to 12%", "58.1%"],
+     "quote": "dpr-karpukhin-2020.pdf p8 and graphrag-2024.pdf p19"},
+    {"id": "multi-rag-retrieval-hit", "kind": "multihop", "source": None, "page": None,
+     "question": "In RAG, in what share of questions does the top retrieved document come "
+                 "from a gold article, and in what share is a gold article somewhere in "
+                 "the top 10?",
+     "gold": "71% and 90%", "must_include": ["71%", "90%"],
+     "quote": "rag-lewis-2020.pdf p7: 'top retrieved document is from a gold article in 71% "
+              "... in the top 10 retrieved articles in 90%'"},
+    {"id": "multi-rag-factual-judgement", "kind": "multihop", "source": None, "page": None,
+     "question": "In RAG's human evaluation against BART, in what share of cases was RAG "
+                 "judged more factual, and in what share was BART judged more factual?",
+     "gold": "42.7% and 7.1%", "must_include": ["42.7%", "7.1%"],
+     "quote": "rag-lewis-2020.pdf p6: 'BART was more factual than RAG in only 7.1% of cases, "
+              "while RAG was more factual in 42.7%'"},
+    {"id": "multi-graphrag-label-agreement", "kind": "multihop", "source": None, "page": None,
+     "question": "In GraphRAG's claim-based evaluation, in what share of non-tie pairwise "
+                 "comparisons did the LLM label agree on comprehensiveness, and what range "
+                 "of agreement did it reach for diversity?",
+     "gold": "78% and 69-70%", "must_include": ["78%", "69-70%"],
+     "quote": "graphrag-2024.pdf p11: 'matched ... in 78% of pairwise comparisons for "
+              "comprehensiveness and 69-70% for diversity'"},
+    {"id": "multi-graphrag-nontie-share", "kind": "multihop", "source": None, "page": None,
+     "question": "In GraphRAG, what share of pairwise comparisons were not ties for "
+                 "comprehensiveness, and what share for diversity?",
+     "gold": "33% and 39%", "must_include": ["33%", "39%"],
+     "quote": "graphrag-2024.pdf p11: 'representing 33% and 39% of pairwise comparisons for "
+              "comprehensiveness and diversity'"},
+    {"id": "multi-selfrag-evidence-and-data", "kind": "multihop", "source": None, "page": None,
+     "question": "In Self-RAG's analysis, what share of Alpaca 30B's correct predictions are "
+                 "not included in the provided passage, and how many training instances was "
+                 "the final Self-RAG trained on?",
+     "gold": "20% and 150k", "must_include": ["20%", "150k"],
+     "quote": "self-rag-2023.pdf p20 and p10"},
+    {"id": "multi-dpr-data-and-range", "kind": "multihop", "source": None, "page": None,
+     "question": "In the DPR paper, how many training examples did the largest setting use, "
+                 "and what is the smallest absolute exact-match gain it reports over prior "
+                 "state-of-the-art?",
+     "gold": "59k and 1%", "must_include": ["59k", "1% to 12%"],
+     "quote": "dpr-karpukhin-2020.pdf p6 and p8"},
     # -- Unanswerable: the corpus is the eight papers above, nothing else -------
     {"id": "absent-wmt", "kind": "unanswerable", "source": None, "page": None,
      "question": "What BLEU score does Self-RAG reach on the WMT news translation task?",
@@ -191,6 +243,13 @@ CLAIMS = {
     "multi-rag-vs-dpr": [("4.3%", "FEVER"), ("59.1%", "BM25")],
     "multi-hyde-vs-lost": [("50%", "Contriever"), ("20-point", "13B")],
     "multi-graphrag-two-rows": [("57%", "Podcast"), ("64%", "News")],
+    "multi-dpr-range-graphrag-window": [("1% to 12%", "exact match"), ("58.1%", "comprehensiveness")],
+    "multi-rag-retrieval-hit": [("71%", "gold article"), ("90%", "gold article")],
+    "multi-rag-factual-judgement": [("42.7%", "factual"), ("7.1%", "BART")],
+    "multi-graphrag-label-agreement": [("78%", "comprehensiveness"), ("69-70%", "diversity")],
+    "multi-graphrag-nontie-share": [("33%", "comprehensiveness"), ("39%", "diversity")],
+    "multi-selfrag-evidence-and-data": [("20%", "Alpaca"), ("150k", "instances")],
+    "multi-dpr-data-and-range": [("59k", "training"), ("1% to 12%", "exact match")],
 }
 
 # The subject may be in the sentence before the number ("DPR performs better than BM25

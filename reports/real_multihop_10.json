@@ -1,0 +1,479 @@
+{
+  "config": {
+    "corpus_set": "real",
+    "chroma": "C:\\Users\\HP\\OneDrive\\Desktop\\my projects\\rag-quality-gate\\chroma_real",
+    "collection": "real",
+    "model": "qwen2.5:3b",
+    "k": 4,
+    "retrieve_k": 24,
+    "budget": 1400,
+    "source_quota": 0,
+    "sentences": 0,
+    "claim_ask": false,
+    "max_tokens": 96,
+    "rerank": true,
+    "questions": 10
+  },
+  "corpus": null,
+  "seconds": 718.7,
+  "aggregate": {
+    "questions": 10,
+    "retrieval": {
+      "hit_rate": null,
+      "mrr": null
+    },
+    "answer": {
+      "accuracy": null,
+      "wrong": 0,
+      "false_abstention_rate": null
+    },
+    "abstention": {
+      "recall": null,
+      "hallucination_rate": null
+    },
+    "citation": {
+      "support_rate": null,
+      "any_citation_rate": null
+    },
+    "multihop": {
+      "accuracy": 0.7
+    }
+  },
+  "records": [
+    {
+      "id": "multi-rag-vs-dpr",
+      "kind": "multihop",
+      "question": "Two papers, two numbers: how close is RAG to state-of-the-art on FEVER, and what top-20 accuracies do DPR and BM25 each reach on Natural Questions in the DPR paper?",
+      "gold": "4.3% and 59.1%",
+      "status": "wrong",
+      "correct": false,
+      "abstained": false,
+      "answer": "RAG achieves results within 4.3% of state-of-the-art on FEVER [1]. On the development set of Natural Questions, DPR reaches Top-20 accuracy of 78.1%, and BM25 reaches 65.0%. [2][3]",
+      "cited": [
+        1,
+        2,
+        3
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "rag-lewis-2020.pdf",
+          "page": 2,
+          "score": 0.277
+        },
+        {
+          "source": "dpr-karpukhin-2020.pdf",
+          "page": 12,
+          "score": 0.511
+        },
+        {
+          "source": "rag-lewis-2020.pdf",
+          "page": 18,
+          "score": 0.504
+        },
+        {
+          "source": "dpr-karpukhin-2020.pdf",
+          "page": 12,
+          "score": 0.581
+        }
+      ],
+      "answerable": false,
+      "claim": null,
+      "retrieve_ms": 103787.6,
+      "generate_ms": 75510.7
+    },
+    {
+      "id": "multi-hyde-vs-lost",
+      "kind": "multihop",
+      "question": "By how much does Contriever underperform BM25 on TREC-Covid in HyDE, and how large is the accuracy disparity between the best and worst position reported for the 13B model?",
+      "gold": "50% and 20 points",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "Contriever underperforms BM25 by more than 50% on TREC-Covid [1]. The accuracy disparity between the best and worst position for the 13B model is a 20-point difference in accuracy [4].",
+      "cited": [
+        1,
+        4
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "hyde-2022.pdf",
+          "page": 5,
+          "score": 0.479
+        },
+        {
+          "source": "lost-in-the-middle-2023.pdf",
+          "page": 16,
+          "score": 0.449
+        },
+        {
+          "source": "hyde-2022.pdf",
+          "page": 5,
+          "score": 0.442
+        },
+        {
+          "source": "lost-in-the-middle-2023.pdf",
+          "page": 16,
+          "score": 0.557
+        }
+      ],
+      "answerable": false,
+      "claim": null,
+      "retrieve_ms": 16560.4,
+      "generate_ms": 73559.0
+    },
+    {
+      "id": "multi-graphrag-two-rows",
+      "kind": "multihop",
+      "question": "In GraphRAG's comparison, what comprehensiveness win rate do intermediate-level summaries reach on Podcast, and low-level community summaries on News?",
+      "gold": "57% and 64%",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "For intermediate-level summaries in Podcast dataset, the comprehensiveness win rate is 57% (p<.001) [2]. For low-level community summaries in News dataset, it is also 64% (p<.001) [2].",
+      "cited": [
+        2
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "graphrag-2024.pdf",
+          "page": 10,
+          "score": 0.817
+        },
+        {
+          "source": "graphrag-2024.pdf",
+          "page": 10,
+          "score": 0.821
+        },
+        {
+          "source": "graphrag-2024.pdf",
+          "page": 9,
+          "score": 0.687
+        },
+        {
+          "source": "graphrag-2024.pdf",
+          "page": 10,
+          "score": 0.548
+        }
+      ],
+      "answerable": false,
+      "claim": null,
+      "retrieve_ms": 1061.5,
+      "generate_ms": 35347.4
+    },
+    {
+      "id": "multi-dpr-range-graphrag-window",
+      "kind": "multihop",
+      "question": "Across two papers: what absolute exact-match range does DPR report over the previous state-of-the-art on its datasets, and what average comprehensiveness win rate does GraphRAG get from the smallest 8k context window?",
+      "gold": "1% to 12% and 58.1%",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "DPR reports an absolute exact-match range of 1% to 12% over the previous state-of-the-art on its datasets [1]. GraphRAG gets an average comprehensiveness win rate of 58.1% from the smallest 8k context window size tested [2].",
+      "cited": [
+        1,
+        2
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "dpr-karpukhin-2020.pdf",
+          "page": 8,
+          "score": 0.548
+        },
+        {
+          "source": "graphrag-2024.pdf",
+          "page": 19,
+          "score": 0.592
+        },
+        {
+          "source": "dpr-karpukhin-2020.pdf",
+          "page": 8,
+          "score": 0.463
+        },
+        {
+          "source": "graphrag-2024.pdf",
+          "page": 10,
+          "score": 0.499
+        }
+      ],
+      "answerable": false,
+      "claim": null,
+      "retrieve_ms": 15656.0,
+      "generate_ms": 58717.2
+    },
+    {
+      "id": "multi-rag-retrieval-hit",
+      "kind": "multihop",
+      "question": "In RAG, in what share of questions does the top retrieved document come from a gold article, and in what share is a gold article somewhere in the top 10?",
+      "gold": "71% and 90%",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "In RAG, the top retrieved document comes from a gold article in 71% of cases [2]. In RAG, a gold article is present in the top 10 retrieved articles in 90% of cases [2].",
+      "cited": [
+        2
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "rag-lewis-2020.pdf",
+          "page": 7,
+          "score": 0.6
+        },
+        {
+          "source": "rag-lewis-2020.pdf",
+          "page": 4,
+          "score": 0.471
+        },
+        {
+          "source": "rag-lewis-2020.pdf",
+          "page": 6,
+          "score": 0.537
+        },
+        {
+          "source": "rag-survey-gao-2023.pdf",
+          "page": 3,
+          "score": 0.469
+        }
+      ],
+      "answerable": false,
+      "claim": null,
+      "retrieve_ms": 1135.4,
+      "generate_ms": 38911.1
+    },
+    {
+      "id": "multi-rag-factual-judgement",
+      "kind": "multihop",
+      "question": "In RAG's human evaluation against BART, in what share of cases was RAG judged more factual, and in what share was BART judged more factual?",
+      "gold": "42.7% and 7.1%",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "In RAG's human evaluation against BART, RAG was judged more factual in 42.7% of cases [1]. BART was judged more factual in 7.1% of cases [1].",
+      "cited": [
+        1
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "rag-lewis-2020.pdf",
+          "page": 6,
+          "score": 0.587
+        },
+        {
+          "source": "rag-lewis-2020.pdf",
+          "page": 8,
+          "score": 0.411
+        },
+        {
+          "source": "rag-lewis-2020.pdf",
+          "page": 6,
+          "score": 0.513
+        },
+        {
+          "source": "rag-lewis-2020.pdf",
+          "page": 10,
+          "score": 0.482
+        }
+      ],
+      "answerable": false,
+      "claim": null,
+      "retrieve_ms": 1223.5,
+      "generate_ms": 46483.5
+    },
+    {
+      "id": "multi-graphrag-label-agreement",
+      "kind": "multihop",
+      "question": "In GraphRAG's claim-based evaluation, in what share of non-tie pairwise comparisons did the LLM label agree on comprehensiveness, and what range of agreement did it reach for diversity?",
+      "gold": "78% and 69-70%",
+      "status": "wrong",
+      "correct": false,
+      "abstained": false,
+      "answer": "In GraphRAG's claim-based evaluation, in 33% of non-tie pairwise comparisons for comprehensiveness, the LLM label agreed on the winner. For diversity, it reached a range of 69-70%. [2]",
+      "cited": [
+        2
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "graphrag-2024.pdf",
+          "page": 11,
+          "score": 0.557
+        },
+        {
+          "source": "graphrag-2024.pdf",
+          "page": 11,
+          "score": 0.653
+        },
+        {
+          "source": "self-rag-2023.pdf",
+          "page": 17,
+          "score": 0.168
+        },
+        {
+          "source": "graphrag-2024.pdf",
+          "page": 11,
+          "score": 0.559
+        }
+      ],
+      "answerable": false,
+      "claim": null,
+      "retrieve_ms": 15008.5,
+      "generate_ms": 45909.4
+    },
+    {
+      "id": "multi-graphrag-nontie-share",
+      "kind": "multihop",
+      "question": "In GraphRAG, what share of pairwise comparisons were not ties for comprehensiveness, and what share for diversity?",
+      "gold": "33% and 39%",
+      "status": "wrong",
+      "correct": false,
+      "abstained": false,
+      "answer": "In GraphRAG, 33% of pairwise comparisons were not ties for comprehensiveness [2][4]. For diversity, it was between 69-70% [4].",
+      "cited": [
+        2,
+        4
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "graphrag-2024.pdf",
+          "page": 11,
+          "score": 0.457
+        },
+        {
+          "source": "graphrag-2024.pdf",
+          "page": 20,
+          "score": 0.423
+        },
+        {
+          "source": "graphrag-2024.pdf",
+          "page": 11,
+          "score": 0.457
+        },
+        {
+          "source": "graphrag-2024.pdf",
+          "page": 11,
+          "score": 0.344
+        }
+      ],
+      "answerable": false,
+      "claim": null,
+      "retrieve_ms": 13600.4,
+      "generate_ms": 42025.0
+    },
+    {
+      "id": "multi-selfrag-evidence-and-data",
+      "kind": "multihop",
+      "question": "In Self-RAG's analysis, what share of Alpaca 30B's correct predictions are not included in the provided passage, and how many training instances was the final Self-RAG trained on?",
+      "gold": "20% and 150k",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "In Self-RAG's analysis, 20% of Alpaca 30B's correct predictions are not included in the provided passages [1]. The final Self-RAG was trained on 150k instances [1].",
+      "cited": [
+        1
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "self-rag-2023.pdf",
+          "page": 20,
+          "score": 0.578
+        },
+        {
+          "source": "self-rag-2023.pdf",
+          "page": 10,
+          "score": 0.563
+        },
+        {
+          "source": "self-rag-2023.pdf",
+          "page": 10,
+          "score": 0.495
+        },
+        {
+          "source": "self-rag-2023.pdf",
+          "page": 10,
+          "score": 0.438
+        }
+      ],
+      "answerable": false,
+      "claim": null,
+      "retrieve_ms": 11892.4,
+      "generate_ms": 56476.0
+    },
+    {
+      "id": "multi-dpr-data-and-range",
+      "kind": "multihop",
+      "question": "In the DPR paper, how many training examples did the largest setting use, and what is the smallest absolute exact-match gain it reports over prior state-of-the-art?",
+      "gold": "59k and 1%",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "The largest setting used 59k training examples [3]. The smallest absolute exact-match gain reported is 1% to 12% [3].",
+      "cited": [
+        3
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "dpr-karpukhin-2020.pdf",
+          "page": 5,
+          "score": 0.391
+        },
+        {
+          "source": "hyde-2022.pdf",
+          "page": 4,
+          "score": 0.306
+        },
+        {
+          "source": "dpr-karpukhin-2020.pdf",
+          "page": 8,
+          "score": 0.496
+        },
+        {
+          "source": "rag-lewis-2020.pdf",
+          "page": 6,
+          "score": 0.263
+        }
+      ],
+      "answerable": false,
+      "claim": null,
+      "retrieve_ms": 14316.6,
+      "generate_ms": 51256.2
+    }
+  ]
+}
