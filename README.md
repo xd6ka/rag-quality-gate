@@ -536,9 +536,28 @@ cells the way a reader would if the header were missing.
 
 So `--claim-ask` stays off by default and the report carries `claim_ask: false`. It is in the
 repo with the plumbing and the tests because the measurement is the deliverable: three
-scopes, four runs, 1/3 each, against 2/3 without it. The honest stop remains 2/3, and the
-remaining lever is what this section said it was — a table-aware context that keeps the
-header with the row, or a model that reads tables — not another prompt.
+scopes, four runs, 1/3 each, against 2/3 without it.
+
+**Where the failure actually is, tested cell by cell.** Three more prompts, each one block of
+text and the same question, isolate the variable:
+
+| what the model is given | answer |
+|---|---|
+| Table 2 rows exactly as `pypdf` extracts them, plus the caption `Table 2: … test sets` | `BM25 68.8% top-100`, `DPR 79.4% top-20` |
+| the same rows as tab-separated cells under a `NQ \| TriviaQA \| WQ \| TREC \| SQuAD` header | `DPR 78.4` — correct — and BM25 dropped entirely |
+| cells written out as `BM25 = 59.1%` / `DPR (single-dataset) = 78.4%` | both facts correct, both cited |
+| the same labelled cells with the two values **swapped** as a control | follows the labels: `BM25 78.4%`, `DPR 59.1%` |
+
+The control is the part that matters. The model is not remembering this paper and it is not
+guessing: it answers whatever the labels say, and it answers correctly when every cell carries
+its row name and column name. A raw row like `None BM25 59.1 66.9 55.0 70.9 68.8` is
+ten floats with no delimiter and two header levels above them, so 68.8 (TREC) and 79.4
+(Multi DPR) are not mistakes in reading prose — they are a column-alignment failure. That
+makes the remaining lever a table extraction step (recover `(row, column, value)` triples and
+render them as labelled cells), not a prompt and not a model, and it is the only one of the
+four attempts here that a measurement says would work.
+
+The honest stop remains 2/3 until that extractor exists.
 
 
 ## The gate: a band per metric, not one tolerance
