@@ -1,0 +1,954 @@
+{
+  "config": {
+    "corpus_set": "real",
+    "chroma": "C:\\Users\\HP\\OneDrive\\Desktop\\my projects\\rag-quality-gate\\chroma_real",
+    "collection": "real",
+    "model": "qwen2.5:3b",
+    "k": 4,
+    "retrieve_k": 24,
+    "budget": 1400,
+    "source_quota": 0,
+    "sentences": 0,
+    "claim_ask": false,
+    "tables": true,
+    "max_tokens": 96,
+    "rerank": true,
+    "questions": 21
+  },
+  "corpus": null,
+  "seconds": 1106.3,
+  "aggregate": {
+    "questions": 21,
+    "retrieval": {
+      "hit_rate": 0.8571,
+      "mrr": 0.7897
+    },
+    "answer": {
+      "accuracy": 0.7143,
+      "wrong": 4,
+      "false_abstention_rate": 0.0952
+    },
+    "abstention": {
+      "recall": null,
+      "hallucination_rate": null
+    },
+    "citation": {
+      "support_rate": 0.6667,
+      "any_citation_rate": 0.9474
+    },
+    "multihop": {
+      "accuracy": null
+    }
+  },
+  "records": [
+    {
+      "id": "crag-evaluator-size",
+      "kind": "answerable",
+      "question": "How large is the retrieval evaluator that Corrective RAG trains?",
+      "gold": "0.77B",
+      "status": "wrong",
+      "correct": false,
+      "abstained": false,
+      "answer": "Our objective is to correct the retrieved documents if they are irrelevant. Specifically, T5-large (Raffel et al., 2020) is adopted for initializing the retrieval evaluator and fine-tuned. Its parameter size is much smaller than the most current LLMs (Touvron et al., 2023a,b; Chowdhery et al., 2023; Anil et al., 2023; Brown et",
+      "cited": [],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "crag-2024.pdf",
+          "page": 4,
+          "score": 0.499
+        },
+        {
+          "source": "rag-survey-gao-2023.pdf",
+          "page": 15,
+          "score": 0.587
+        },
+        {
+          "source": "crag-2024.pdf",
+          "page": 4,
+          "score": 0.497
+        },
+        {
+          "source": "rag-lewis-2020.pdf",
+          "page": 18,
+          "score": 0.49
+        }
+      ],
+      "answerable": true,
+      "claim": null,
+      "retrieve_ms": 52891.1,
+      "generate_ms": 60082.8
+    },
+    {
+      "id": "crag-memory",
+      "kind": "answerable",
+      "question": "How much memory does LLaMA-2 7B generation occupy during inference, in the CRAG appendix?",
+      "gold": "40GB",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "LLaMA-2 7B generation occupies over 40GB memory during inference [2].",
+      "cited": [
+        2
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "crag-2024.pdf",
+          "page": 15,
+          "score": 0.532
+        },
+        {
+          "source": "crag-2024.pdf",
+          "page": 15,
+          "score": 0.557
+        },
+        {
+          "source": "lost-in-the-middle-2023.pdf",
+          "page": 16,
+          "score": 0.509
+        },
+        {
+          "source": "crag-2024.pdf",
+          "page": 8,
+          "score": 0.409
+        }
+      ],
+      "answerable": true,
+      "claim": null,
+      "retrieve_ms": 1973.4,
+      "generate_ms": 53496.9
+    },
+    {
+      "id": "crag-popqa-test",
+      "kind": "answerable",
+      "question": "Of the 14k PopQA samples, how many were used for testing?",
+      "gold": "1,399",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "Of the 14k PopQA samples, 1,399 were used for testing [1].",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "crag-2024.pdf",
+          "page": 15,
+          "score": 0.424
+        },
+        {
+          "source": "crag-2024.pdf",
+          "page": 15,
+          "score": 0.36
+        },
+        {
+          "source": "self-rag-2023.pdf",
+          "page": 7,
+          "score": 0.313
+        },
+        {
+          "source": "self-rag-2023.pdf",
+          "page": 10,
+          "score": 0.337
+        }
+      ],
+      "answerable": true,
+      "claim": null,
+      "retrieve_ms": 1936.3,
+      "generate_ms": 46616.3
+    },
+    {
+      "id": "dpr-top5",
+      "kind": "answerable",
+      "question": "What top-5 retrieval accuracy does DPR reach, against BM25's 42.9%?",
+      "gold": "65.2%",
+      "status": "false_abstention",
+      "correct": false,
+      "abstained": true,
+      "answer": "[1] The correct answer is not provided directly in the given context. [1]",
+      "cited": [
+        1
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "dpr-karpukhin-2020.pdf",
+          "page": 12,
+          "score": 0.545
+        },
+        {
+          "source": "dpr-karpukhin-2020.pdf",
+          "page": 5,
+          "score": 0.554
+        },
+        {
+          "source": "dpr-karpukhin-2020.pdf",
+          "page": 6,
+          "score": 0.686
+        },
+        {
+          "source": "dpr-karpukhin-2020.pdf",
+          "page": 5,
+          "score": 0.547
+        }
+      ],
+      "answerable": true,
+      "claim": null,
+      "retrieve_ms": 2012.7,
+      "generate_ms": 62019.8
+    },
+    {
+      "id": "dpr-nq-top20",
+      "kind": "answerable",
+      "question": "What top-20 accuracy does DPR report on Natural Questions?",
+      "gold": "59.1%",
+      "status": "wrong",
+      "correct": false,
+      "abstained": false,
+      "answer": "[DPR reports a Top-20 accuracy of 78.4% on Natural Questions in Table 2.] [2] [3]",
+      "cited": [
+        2,
+        3
+      ],
+      "hit": true,
+      "rank": 4,
+      "mrr": 0.25,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "dpr-karpukhin-2020.pdf",
+          "page": 12,
+          "score": 0.571
+        },
+        {
+          "source": "dpr-karpukhin-2020.pdf",
+          "page": 6,
+          "score": 0.493
+        },
+        {
+          "source": "dpr-karpukhin-2020.pdf",
+          "page": 12,
+          "score": 0.496
+        },
+        {
+          "source": "dpr-karpukhin-2020.pdf",
+          "page": 5,
+          "score": 0.658
+        }
+      ],
+      "answerable": true,
+      "claim": null,
+      "retrieve_ms": 1174.1,
+      "generate_ms": 48385.0
+    },
+    {
+      "id": "dpr-em-range",
+      "kind": "answerable",
+      "question": "What range of absolute exact-match gains does DPR report over the previous state of the art?",
+      "gold": "1% to 12%",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "DPR outperforms the previous state-of-the-art results on four out of the five datasets, with 1% to 12% absolute differences in exact match accuracy. [1]",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "dpr-karpukhin-2020.pdf",
+          "page": 8,
+          "score": 0.443
+        },
+        {
+          "source": "dpr-karpukhin-2020.pdf",
+          "page": 8,
+          "score": 0.382
+        },
+        {
+          "source": "dpr-karpukhin-2020.pdf",
+          "page": 6,
+          "score": 0.396
+        },
+        {
+          "source": "dpr-karpukhin-2020.pdf",
+          "page": 12,
+          "score": 0.361
+        }
+      ],
+      "answerable": true,
+      "claim": null,
+      "retrieve_ms": 1598.5,
+      "generate_ms": 53736.0
+    },
+    {
+      "id": "graphrag-podcast",
+      "kind": "answerable",
+      "question": "What comprehensiveness win rate do GraphRAG's intermediate-level summaries achieve on the Podcast dataset?",
+      "gold": "57%",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "GraphRAG's intermediate-level summaries in the Podcast dataset achieved a comprehensiveness win rate of 57% (p<.001) [2].",
+      "cited": [
+        2
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "graphrag-2024.pdf",
+          "page": 10,
+          "score": 0.79
+        },
+        {
+          "source": "graphrag-2024.pdf",
+          "page": 10,
+          "score": 0.779
+        },
+        {
+          "source": "graphrag-2024.pdf",
+          "page": 9,
+          "score": 0.64
+        },
+        {
+          "source": "graphrag-2024.pdf",
+          "page": 10,
+          "score": 0.576
+        }
+      ],
+      "answerable": true,
+      "claim": null,
+      "retrieve_ms": 1284.6,
+      "generate_ms": 38656.2
+    },
+    {
+      "id": "graphrag-news",
+      "kind": "answerable",
+      "question": "What comprehensiveness win rate do GraphRAG's low-level community summaries achieve on the News dataset?",
+      "gold": "64%",
+      "status": "wrong",
+      "correct": false,
+      "abstained": false,
+      "answer": "[1] level community summaries in the News dataset achieved comprehensiveness win rates of 57% (p<.001).",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "graphrag-2024.pdf",
+          "page": 10,
+          "score": 0.81
+        },
+        {
+          "source": "graphrag-2024.pdf",
+          "page": 10,
+          "score": 0.836
+        },
+        {
+          "source": "graphrag-2024.pdf",
+          "page": 9,
+          "score": 0.708
+        },
+        {
+          "source": "graphrag-2024.pdf",
+          "page": 10,
+          "score": 0.605
+        }
+      ],
+      "answerable": true,
+      "claim": null,
+      "retrieve_ms": 1218.8,
+      "generate_ms": 17131.7
+    },
+    {
+      "id": "hyde-contriever",
+      "kind": "answerable",
+      "question": "On TREC-Covid, by how much does the underlying Contriever underperform BM25, next to HyDE's 0.2 margin?",
+      "gold": "50%",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "On TREC-Covid, the underlying Contriever underperforms BM25 by more than 50%, next to HyDE's 0.2 margin. [1]",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "hyde-2022.pdf",
+          "page": 5,
+          "score": 0.398
+        },
+        {
+          "source": "hyde-2022.pdf",
+          "page": 5,
+          "score": 0.448
+        },
+        {
+          "source": "hyde-2022.pdf",
+          "page": 5,
+          "score": 0.365
+        },
+        {
+          "source": "dpr-karpukhin-2020.pdf",
+          "page": 6,
+          "score": 0.438
+        }
+      ],
+      "answerable": true,
+      "claim": null,
+      "retrieve_ms": 1806.9,
+      "generate_ms": 57034.5
+    },
+    {
+      "id": "hyde-dl20",
+      "kind": "answerable",
+      "question": "On DL20, how much lower are HyDE's MAP and nDCG@10 than ContrieverFT's?",
+      "gold": "10%",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "[4] On DL20, HyDE gets around 10% lower map and ndcg@10 than ContrieverFT. [4]",
+      "cited": [
+        4
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "hyde-2022.pdf",
+          "page": 5,
+          "score": 0.409
+        },
+        {
+          "source": "hyde-2022.pdf",
+          "page": 5,
+          "score": 0.42
+        },
+        {
+          "source": "hyde-2022.pdf",
+          "page": 6,
+          "score": 0.38
+        },
+        {
+          "source": "hyde-2022.pdf",
+          "page": 5,
+          "score": 0.306
+        }
+      ],
+      "answerable": true,
+      "claim": null,
+      "retrieve_ms": 1710.6,
+      "generate_ms": 70208.2
+    },
+    {
+      "id": "lost-13b-disparity",
+      "kind": "answerable",
+      "question": "How large is the accuracy disparity between best and worst case for the 13B base model?",
+      "gold": "20-point",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "[1] The 13B base model has a dramatic primacy and recency bias—there is a 20-point accuracy disparity between the best- and worst-case performance. [1]",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "lost-in-the-middle-2023.pdf",
+          "page": 16,
+          "score": 0.445
+        },
+        {
+          "source": "lost-in-the-middle-2023.pdf",
+          "page": 9,
+          "score": 0.455
+        },
+        {
+          "source": "lost-in-the-middle-2023.pdf",
+          "page": 16,
+          "score": 0.554
+        },
+        {
+          "source": "self-rag-2023.pdf",
+          "page": 8,
+          "score": 0.516
+        }
+      ],
+      "answerable": true,
+      "claim": null,
+      "retrieve_ms": 1541.3,
+      "generate_ms": 45274.3
+    },
+    {
+      "id": "lost-finetune",
+      "kind": "answerable",
+      "question": "By how many points does additional fine-tuning reduce the worst-case degradation of the 13B model?",
+      "gold": "10-point",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "[1] Additional fine-tuning seems to slightly reduce this bias (10-point worst-case degradation). [2]",
+      "cited": [
+        1,
+        2
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "lost-in-the-middle-2023.pdf",
+          "page": 16,
+          "score": 0.595
+        },
+        {
+          "source": "lost-in-the-middle-2023.pdf",
+          "page": 16,
+          "score": 0.446
+        },
+        {
+          "source": "lost-in-the-middle-2023.pdf",
+          "page": 9,
+          "score": 0.495
+        },
+        {
+          "source": "lost-in-the-middle-2023.pdf",
+          "page": 9,
+          "score": 0.423
+        }
+      ],
+      "answerable": true,
+      "claim": null,
+      "retrieve_ms": 1722.6,
+      "generate_ms": 47690.2
+    },
+    {
+      "id": "lost-longchat",
+      "kind": "answerable",
+      "question": "To how many tokens does LongChat-13B extend LLaMA-13B's context window?",
+      "gold": "16384",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "LongChat-13B extends LLaMA-13B’s context window from 2048 to 16384 tokens [3].",
+      "cited": [
+        3
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "lost-in-the-middle-2023.pdf",
+          "page": 4,
+          "score": 0.562
+        },
+        {
+          "source": "lost-in-the-middle-2023.pdf",
+          "page": 16,
+          "score": 0.366
+        },
+        {
+          "source": "lost-in-the-middle-2023.pdf",
+          "page": 2,
+          "score": 0.447
+        },
+        {
+          "source": "lost-in-the-middle-2023.pdf",
+          "page": 6,
+          "score": 0.518
+        }
+      ],
+      "answerable": true,
+      "claim": null,
+      "retrieve_ms": 1567.3,
+      "generate_ms": 44184.5
+    },
+    {
+      "id": "rag-fever",
+      "kind": "answerable",
+      "question": "How close is RAG to state-of-the-art pipeline models on FEVER?",
+      "gold": "4.3%",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "RAG scores are within 4.3% of state-of-the-art models [2].",
+      "cited": [
+        2
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "rag-lewis-2020.pdf",
+          "page": 6,
+          "score": 0.295
+        },
+        {
+          "source": "rag-lewis-2020.pdf",
+          "page": 7,
+          "score": 0.346
+        },
+        {
+          "source": "crag-2024.pdf",
+          "page": 15,
+          "score": 0.306
+        },
+        {
+          "source": "rag-lewis-2020.pdf",
+          "page": 5,
+          "score": 0.395
+        }
+      ],
+      "answerable": true,
+      "claim": null,
+      "retrieve_ms": 1527.3,
+      "generate_ms": 46420.6
+    },
+    {
+      "id": "rag-generator",
+      "kind": "answerable",
+      "question": "Which generator does RAG use, and how many parameters does it have?",
+      "gold": "400M",
+      "status": "wrong",
+      "correct": false,
+      "abstained": false,
+      "answer": "RAG uses LLaMA2 for generation [1][6]. It has 770M parameters [3].",
+      "cited": [
+        1,
+        6,
+        3
+      ],
+      "hit": true,
+      "rank": 3,
+      "mrr": 0.3333333333333333,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "crag-2024.pdf",
+          "page": 15,
+          "score": 0.532
+        },
+        {
+          "source": "rag-lewis-2020.pdf",
+          "page": 19,
+          "score": 0.402
+        },
+        {
+          "source": "rag-lewis-2020.pdf",
+          "page": 3,
+          "score": 0.498
+        },
+        {
+          "source": "rag-lewis-2020.pdf",
+          "page": 18,
+          "score": 0.33
+        }
+      ],
+      "answerable": true,
+      "claim": null,
+      "retrieve_ms": 16958.4,
+      "generate_ms": 65372.4
+    },
+    {
+      "id": "rag-index-vectors",
+      "kind": "answerable",
+      "question": "How many vectors does RAG's non-parametric memory index hold?",
+      "gold": "21M",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "RAG's non-parametric memory index holds 21M 728 dimensional vectors [3][1]",
+      "cited": [
+        3,
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "rag-lewis-2020.pdf",
+          "page": 19,
+          "score": 0.578
+        },
+        {
+          "source": "rag-lewis-2020.pdf",
+          "page": 17,
+          "score": 0.508
+        },
+        {
+          "source": "rag-lewis-2020.pdf",
+          "page": 2,
+          "score": 0.479
+        },
+        {
+          "source": "rag-lewis-2020.pdf",
+          "page": 8,
+          "score": 0.477
+        }
+      ],
+      "answerable": true,
+      "claim": null,
+      "retrieve_ms": 1325.5,
+      "generate_ms": 49313.5
+    },
+    {
+      "id": "survey-irrelevant-docs",
+      "kind": "answerable",
+      "question": "According to the survey, by how much can including irrelevant documents unexpectedly increase accuracy?",
+      "gold": "30%",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "Including irrelevant documents can unexpectedly increase accuracy by over 30% [1].",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "rag-survey-gao-2023.pdf",
+          "page": 14,
+          "score": 0.566
+        },
+        {
+          "source": "lost-in-the-middle-2023.pdf",
+          "page": 3,
+          "score": 0.467
+        },
+        {
+          "source": "crag-2024.pdf",
+          "page": 5,
+          "score": 0.543
+        },
+        {
+          "source": "crag-2024.pdf",
+          "page": 2,
+          "score": 0.42
+        }
+      ],
+      "answerable": true,
+      "claim": null,
+      "retrieve_ms": 1085.4,
+      "generate_ms": 38270.9
+    },
+    {
+      "id": "survey-llmlingua",
+      "kind": "answerable",
+      "question": "Which small language models does LLMLingua use to detect and remove unimportant tokens?",
+      "gold": "GPT-2 Small",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "LLMLingua utilizes small language models such as GPT-2 Small or LLaMA-7B to detect and remove unimportant tokens [1].",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "rag-survey-gao-2023.pdf",
+          "page": 10,
+          "score": 0.507
+        },
+        {
+          "source": "lost-in-the-middle-2023.pdf",
+          "page": 2,
+          "score": 0.439
+        },
+        {
+          "source": "lost-in-the-middle-2023.pdf",
+          "page": 11,
+          "score": 0.443
+        },
+        {
+          "source": "lost-in-the-middle-2023.pdf",
+          "page": 10,
+          "score": 0.459
+        }
+      ],
+      "answerable": true,
+      "claim": null,
+      "retrieve_ms": 1675.1,
+      "generate_ms": 44344.9
+    },
+    {
+      "id": "selfrag-critic-agreement",
+      "kind": "answerable",
+      "question": "What agreement does Self-RAG's critic reach with GPT-4 predictions on most reflection token categories?",
+      "gold": "90%",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "Self-RAG's critic reaches a higher than 90% agreement with GPT-4-based predictions on most reflection token categories [1].",
+      "cited": [
+        1
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "self-rag-2023.pdf",
+          "page": 5,
+          "score": 0.664
+        },
+        {
+          "source": "self-rag-2023.pdf",
+          "page": 5,
+          "score": 0.526
+        },
+        {
+          "source": "self-rag-2023.pdf",
+          "page": 10,
+          "score": 0.633
+        },
+        {
+          "source": "self-rag-2023.pdf",
+          "page": 5,
+          "score": 0.499
+        }
+      ],
+      "answerable": true,
+      "claim": null,
+      "retrieve_ms": 1364.1,
+      "generate_ms": 40848.6
+    },
+    {
+      "id": "selfrag-training-data",
+      "kind": "answerable",
+      "question": "How large is the training data that Self-RAG limits itself to?",
+      "gold": "150k",
+      "status": "correct",
+      "correct": true,
+      "abstained": false,
+      "answer": "Self-RAG limits its training data size to 150k [1][2][3][4].",
+      "cited": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "hit": true,
+      "rank": 1,
+      "mrr": 1.0,
+      "supported": true,
+      "contexts": [
+        {
+          "source": "self-rag-2023.pdf",
+          "page": 10,
+          "score": 0.586
+        },
+        {
+          "source": "self-rag-2023.pdf",
+          "page": 10,
+          "score": 0.653
+        },
+        {
+          "source": "self-rag-2023.pdf",
+          "page": 10,
+          "score": 0.562
+        },
+        {
+          "source": "self-rag-2023.pdf",
+          "page": 9,
+          "score": 0.548
+        }
+      ],
+      "answerable": true,
+      "claim": null,
+      "retrieve_ms": 1181.0,
+      "generate_ms": 40402.6
+    },
+    {
+      "id": "selfrag-batch",
+      "kind": "answerable",
+      "question": "What batch size, and for how many epochs, does Self-RAG train its models?",
+      "gold": "batch size of 128",
+      "status": "false_abstention",
+      "correct": false,
+      "abstained": true,
+      "answer": "I do not know [1].",
+      "cited": [
+        1
+      ],
+      "hit": false,
+      "rank": null,
+      "mrr": 0.0,
+      "supported": false,
+      "contexts": [
+        {
+          "source": "self-rag-2023.pdf",
+          "page": 10,
+          "score": 0.563
+        },
+        {
+          "source": "self-rag-2023.pdf",
+          "page": 1,
+          "score": 0.553
+        },
+        {
+          "source": "crag-2024.pdf",
+          "page": 15,
+          "score": 0.491
+        },
+        {
+          "source": "self-rag-2023.pdf",
+          "page": 8,
+          "score": 0.464
+        }
+      ],
+      "answerable": true,
+      "claim": null,
+      "retrieve_ms": 1127.5,
+      "generate_ms": 37703.5
+    }
+  ]
+}

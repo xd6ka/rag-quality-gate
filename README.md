@@ -634,7 +634,11 @@ table: asked for the `78%` agreement rate it answers `33%` of non-tie comparison
 the same failure the cells just fixed, still open.
 
 Two caveats, stated rather than buried. The flag is **opt-in** (`--tables`, `tables: true` in
-the report config), because one 10-question set is not enough to make it a default. And the
+the report config), and on the 21 answerable questions it changes nothing at the set level:
+accuracy 0.7143, citation support 0.6667, hit rate 0.8571 and MRR 0.7897 are identical with
+the cells on (`reports/real_answerable_tables.json`), the same six questions fail, one of
+them switching from a wrong answer to a refusal. So the reason it is still not the default is
+the size of the multihop set (ten questions, two flips), not a regression. And the
 extraction is tuned to the two-level header shape these eight papers use; a table with a
 spanning header cell or a rotated column label would fall back to no cells, which costs
 nothing but gains nothing either.
