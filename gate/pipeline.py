@@ -25,6 +25,7 @@ def _prepare(
     collection: str | None = None,
     embedding_model: str | None = None,
     source_quota: int | None = None,
+    sentences: int | None = None,
 ) -> None:
     """Environment must be set before project one's config module is imported."""
     if not RAG_ROOT.exists():
@@ -38,6 +39,9 @@ def _prepare(
     if source_quota is not None:
         # Chunks per document in the candidate pool; 0 restores the global top-k.
         os.environ["SOURCE_QUOTA"] = str(source_quota)
+    if sentences is not None:
+        # Sentences kept per block; 0 keeps the whole block.
+        os.environ["SENTENCES_PER_BLOCK"] = str(sentences)
     if model:
         os.environ["LLM_MODEL"] = model
     if embedding_model:
@@ -65,9 +69,11 @@ class Gate:
         collection: str | None = None,
         embedding_model: str | None = None,
         source_quota: int | None = None,
+        sentences: int | None = None,
     ):
-        _prepare(budget, retrieve_k, model, chroma_path, collection, embedding_model, source_quota)
-        from src.config import EMBEDDING_MODEL, LLM_MODEL, SOURCE_QUOTA  # noqa: PLC0415
+        _prepare(budget, retrieve_k, model, chroma_path, collection, embedding_model, source_quota,
+                 sentences)
+        from src.config import EMBEDDING_MODEL, LLM_MODEL, SENTENCES_PER_BLOCK, SOURCE_QUOTA  # noqa: PLC0415
         from src.generation import answer_question  # noqa: PLC0415
         from src.retrieval import Retriever  # noqa: PLC0415
         from src.store import DocumentStore  # noqa: PLC0415
@@ -75,6 +81,7 @@ class Gate:
         self.model = LLM_MODEL
         self.embedding_model = EMBEDDING_MODEL
         self.source_quota = SOURCE_QUOTA
+        self.sentences = SENTENCES_PER_BLOCK
         self._DocumentStore = DocumentStore
         self._answer_question = answer_question
         self._Retriever = Retriever

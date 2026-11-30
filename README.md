@@ -454,6 +454,28 @@ p17), `79.1` prints nowhere. With the table gone the model stops reading rows an
 inventing a pair, which is the failure the gate exists to catch and the reason this is
 described as a probe rather than shipped as a filter.
 
+**Sentences instead of blocks, which is the more principled version of the same idea.** The
+pipeline grew `SENTENCES_PER_BLOCK`: rank a block's sentences lexically against the question
+and keep the best *n* (`src/generation.py:keep_sentences`, five tests). Same three questions,
+budget 1400, split on:
+
+| sentences per block | verdict | what broke |
+|---|---|---|
+| the whole block | 2/3 | the number reaches the prompt and the table wins |
+| 3 | 1/3 | HyDE loses the "50%" sentence; DPR still reads 78.1% |
+| 1 | 0/3 | GraphRAG answers 57% and **60%** — the 64% sentence lost the lexical race |
+
+The graphrag row is the diagnosis in one line: the sentence that carries the number is not
+the sentence that resembles the question, and a lexical ranker cannot tell them apart. On
+`hyde-vs-lost` it also breaks the *good* case, which is the argument against shipping this
+knob on by default — it is in the repo with tests and a measured cost, not as a default.
+
+So the honest stop is 2/3 on these three questions. Retrieval supplies both facts (proven
+without a model), the block budget decides whether the fact reaches the prompt, and past
+that the limit is a 3B model that prefers a table row — and a 7B model that prefers the one
+under it. What is left is a scoring function that ranks *claims* rather than passages, which
+is a different project, not another knob here.
+
 **What the split costs the other questions.** The switch is off by default, and the price is
 the reason: with `QUERY_SPLIT=1` on the 21 answerable questions,
 

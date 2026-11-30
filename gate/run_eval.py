@@ -51,6 +51,8 @@ def main() -> int:
     parser.add_argument("--budget", type=int, default=None, help="characters per context block")
     parser.add_argument("--source-quota", type=int, default=None,
                         help="candidates taken from each document instead of one global top-k (0 = off)")
+    parser.add_argument("--sentences", type=int, default=None,
+                        help="sentences kept per context block (0 = the whole block)")
     parser.add_argument("--max-tokens", type=int, default=96)
     parser.add_argument("--model", default=None, help="Ollama model to use (default: the RAG project's own)")
     parser.add_argument("--offset", type=int, default=0, help="skip N questions first (debugging)")
@@ -84,7 +86,7 @@ def main() -> int:
     gate = Gate(budget=budget, retrieve_k=retrieval_k, model=args.model,
                 chroma_path=str(Path(args.chroma) if args.chroma else defaults["chroma"]),
                 collection=args.collection or defaults["collection"],
-                source_quota=args.source_quota)
+                source_quota=args.source_quota, sentences=args.sentences)
     print(f"model: {gate.model}  corpus: {args.corpus_set}  budget: {budget}  "
           f"quota: {gate.source_quota}  chunks: {gate.chunks()}")
 
@@ -119,6 +121,7 @@ def main() -> int:
             "retrieve_k": retrieval_k,
             "budget": budget,
             "source_quota": gate.source_quota,
+            "sentences": gate.sentences,
             "max_tokens": args.max_tokens,
             "rerank": not args.no_rerank,
             "questions": len(rows),
